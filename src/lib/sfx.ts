@@ -1,9 +1,11 @@
-import {asset} from "@/lib/asset"
+import { asset } from "@/lib/asset"
 import type { Celebration } from "@/lib/progress"
 
 const FILES = {
   tap: "sfx/tap.wav",
   correct: "sfx/correct.wav",
+  correctThree: "sfx/correct-three.wav",
+  correctFive: "sfx/correct-five.wav",
   wrong: "sfx/wrong.wav",
   lesson: "sfx/lesson.wav",
   streak: "sfx/streak.wav",
@@ -18,6 +20,7 @@ const clips = new Map<EffectName, HTMLAudioElement>()
 
 export function setEffectsEnabled(on: boolean): void {
   enabled = on
+  if (!on) for (const clip of clips.values()) clip.pause()
 }
 
 function element(name: EffectName): HTMLAudioElement | null {
@@ -40,18 +43,21 @@ export function primeEffects(): void {
     audio.dataset.primed = "1"
     audio.muted = true
     audio.volume = 0
-    audio.play()?.then(() => {
-      if (audio.dataset.live === "1") return
-      audio.pause()
-      try {
-        audio.currentTime = 0
-      } catch {
-        // Metadata may not be ready yet.
-      }
-      audio.volume = VOLUME
-    }).catch(() => {
-      audio.volume = VOLUME
-    })
+    audio
+      .play()
+      ?.then(() => {
+        if (audio.dataset.live === "1") return
+        audio.pause()
+        try {
+          audio.currentTime = 0
+        } catch {
+          // Metadata may not be ready yet.
+        }
+        audio.volume = VOLUME
+      })
+      .catch(() => {
+        audio.volume = VOLUME
+      })
   }
 }
 
@@ -85,8 +91,9 @@ export function playTap(): void {
   play("tap", 8)
 }
 
-export function playCorrect(): void {
-  play("correct", [12, 30, 12])
+export function playCorrect(run: number): void {
+  const chime = run >= 5 ? "correctFive" : run >= 3 ? "correctThree" : "correct"
+  play(chime, [10, 59, 12])
 }
 
 export function playWrong(): void {
@@ -95,12 +102,12 @@ export function playWrong(): void {
 
 export function playSessionEnd(celebration: Celebration | null, completed: boolean): void {
   if (celebration?.type === "milestone") {
-    play("milestone", [20, 40, 20, 40, 30, 50, 40])
+    play("milestone", [15, 141, 15, 149, 20, 250, 22, 148, 18, 302, 38])
     return
   }
-  if (celebration) {
-    play("streak", [16, 36, 16, 36, 28])
+  if (celebration?.type === "goal") {
+    play("streak", [15, 141, 15, 149, 20, 250, 22, 148, 34])
     return
   }
-  if (completed) play("lesson", [14, 36, 14, 36, 24])
+  if (completed || celebration?.type === "quests") play("lesson", [12, 168, 12, 148, 25])
 }

@@ -5,13 +5,17 @@ const worker = readFileSync("public/sw.js", "utf8")
 const shell = readdirSync("dist/assets")
   .filter((name) => !name.endsWith(".map"))
   .map((name) => "assets/" + name)
-const version = createHash("sha256")
+// Include every cue in the cache and update installed apps when only the audio changes.
+const sounds = readdirSync("dist/sfx")
+  .filter((name) => name.endsWith(".wav"))
+  .sort()
+shell.push(...sounds.map((name) => "sfx/" + name))
+const hash = createHash("sha256")
   .update(shell.join("|"))
   .update(worker)
   .update(readFileSync("dist/tiger.webp"))
-  .update(readFileSync("dist/sfx/tap.wav"))
-  .digest("hex")
-  .slice(0, 12)
+for (const name of sounds) hash.update(readFileSync("dist/sfx/" + name))
+const version = hash.digest("hex").slice(0, 12)
 writeFileSync(
   "dist/sw.js",
   worker

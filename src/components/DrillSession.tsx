@@ -53,6 +53,7 @@ export function DrillSession({
   const [confirmExit, setConfirmExit] = useState(false)
   const [round, setRound] = useState(0)
   const gradedThisRound = useRef(new Map<string, boolean>())
+  const correctRun = useRef(0)
   const reported = useRef(false)
   const timer = useRef<number | null>(null)
 
@@ -119,14 +120,28 @@ export function DrillSession({
         setXp((value) => value + xpEach)
       }
     }
-    if (correct) playCorrect()
-    else playWrong()
-    if (correct && state.sound) playPronunciation(clipText(exercise))
+    correctRun.current = correct ? correctRun.current + 1 : 0
+    if (correct) {
+      playCorrect(correctRun.current)
+      if (state.sound) playPronunciation(clipText(exercise))
+    } else playWrong()
     setQueue((items) =>
       items.map((item, index) =>
         index === 0 ? { ...item, graded: true, misses: correct ? item.misses : item.misses + 1 } : item,
       ),
     )
+  }
+
+  function advanceAfterFeedback() {
+    clearTimer()
+    let delay = exercise.kind === "build" ? 900 : 700
+    // The MP3s include trailing silence. Leave room for the spoken part before the fanfare.
+    if (queue.length === 1 && state.sound && state.effects) {
+      const text = clipText(exercise)
+      const syllables = (audioClips[text]?.speak ?? text).length
+      delay = syllables <= 1 ? 900 : syllables <= 3 ? 1100 : 1250
+    }
+    timer.current = window.setTimeout(() => advance(true), delay)
   }
 
   function answerChoice(id: string) {
@@ -135,10 +150,7 @@ export function DrillSession({
     setPicked(id)
     gradeFirst(correct)
     setStatus(correct ? "correct" : "wrong")
-    if (correct) {
-      clearTimer()
-      timer.current = window.setTimeout(() => advance(true), 700)
-    }
+    if (correct) advanceAfterFeedback()
   }
 
   function checkBuild() {
@@ -147,10 +159,7 @@ export function DrillSession({
     const correct = built === exercise.character
     gradeFirst(correct)
     setStatus(correct ? "correct" : "wrong")
-    if (correct) {
-      clearTimer()
-      timer.current = window.setTimeout(() => advance(true), 900)
-    }
+    if (correct) advanceAfterFeedback()
   }
 
   const buildReady = Boolean(

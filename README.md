@@ -21,7 +21,7 @@ Open [Maeil on localhost](http://127.0.0.1:4731/maeil-hangul/). The base path is
 
 ## Appearance and sound
 
-Maeil opens in dark mode by default. Choose Dark or Light under Settings → Appearance. The local preference uses `maeil-theme` independently of learning progress. Sound effects control the soft tap and answer tones separately from Korean pronunciation.
+Maeil opens in dark mode by default. Choose Dark or Light under Settings → Appearance. The local preference uses `maeil-theme` independently of learning progress. Sound effects control taps, answer tones and celebrations separately from Korean pronunciation. The answer chime rises at three and five correct answers in a row and resets on a miss. Streak extensions and milestones have distinct fanfares. Run `python scripts/generate-sfx.py` to regenerate the original WAVs.
 
 ## Progress
 
