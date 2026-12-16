@@ -48,11 +48,16 @@ def add_note(samples: list[float], start: float, freq: float, length: float, dec
 
 
 def tap() -> list[float]:
-    samples = render(0.055)
+    # A round pluck with a quick pitch drop, soft octave and a short wooden knock.
+    samples = render(0.125)
     for i in range(len(samples)):
         t = i / SR
-        noise = ((i * 17) % 100) / 100 - 0.5
-        samples[i] = (0.35 * noise + tone(2100, t, 55) * 0.7) * math.exp(-70 * t)
+        phase = math.tau * (440 * t + 5.1 * (1 - math.exp(-105 * t)))
+        pop = math.sin(phase) + 0.18 * math.sin(2 * phase) * math.exp(-41 * t)
+        body = 0.32 * tone(294, t, 52) + 0.13 * tone(1410, t, 125)
+        attack = 1 - math.exp(-1300 * t)
+        fade = min(1.0, (len(samples) - 1 - i) / (0.012 * SR))
+        samples[i] = attack * fade * (pop * math.exp(-44 * t) + body)
     return samples
 
 
@@ -102,7 +107,7 @@ def milestone() -> list[float]:
 
 
 def main() -> None:
-    write("tap.wav", tap(), 0.55)
+    write("tap.wav", tap(), 0.43)
     write("correct.wav", correct(), 0.72)
     write("wrong.wav", wrong(), 0.5)
     write("lesson.wav", lesson(), 0.75)

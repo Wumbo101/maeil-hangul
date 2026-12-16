@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%icon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#6840ed" />
+    <meta name="theme-color" content="#191a2b" />
+    <script>
+      // Apply the preference before the first paint, including offline visits.
+      try {
+        if (localStorage.getItem("maeil-theme") === "light") {
+          document.documentElement.classList.remove("dark")
+          document.querySelector('meta[name="theme-color"]').content = "#ffffff"
+        }
+      } catch { /* Storage may be blocked. Keep the dark default. */ }
+    </script>
+    <style>html.dark { background: #111220; color-scheme: dark }</style>
     <meta name="description" content="Maeil — a daily Hangul reader. Learn the Korean alphabet in short lessons and keep a streak." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Maeil" />

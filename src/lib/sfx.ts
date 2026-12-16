@@ -33,10 +33,12 @@ function element(name: EffectName): HTMLAudioElement | null {
 
 /** Play each effect once at zero volume so later playback works outside the tap on iOS. */
 export function primeEffects(): void {
+  if (!enabled) return
   for (const name of Object.keys(FILES) as EffectName[]) {
     const audio = element(name)
     if (!audio || audio.dataset.primed === "1") continue
     audio.dataset.primed = "1"
+    audio.muted = true
     audio.volume = 0
     audio.play()?.then(() => {
       if (audio.dataset.live === "1") return
@@ -68,6 +70,7 @@ function play(name: EffectName, pattern: number | number[]): void {
   const audio = element(name)
   if (!audio) return
   audio.dataset.live = "1"
+  audio.muted = false
   audio.volume = VOLUME
   try {
     audio.currentTime = 0

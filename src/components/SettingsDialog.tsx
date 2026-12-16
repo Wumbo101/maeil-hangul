@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Settings } from "lucide-react"
+import { Moon, Settings, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -10,6 +10,37 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { useProgress } from "@/lib/progress"
+
+function ThemePicker() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"))
+  function choose(next: boolean) {
+    setDark(next)
+    document.documentElement.classList.toggle("dark", next)
+    const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (bar) bar.content = next ? "#191a2b" : "#ffffff"
+    try {
+      localStorage.setItem("maeil-theme", next ? "dark" : "light")
+    } catch {
+      // Keep the choice in this window when storage is unavailable.
+    }
+  }
+
+  return (
+    <fieldset className="theme-picker">
+      <legend>Appearance</legend>
+      <div>
+        <button type="button" aria-pressed={dark} onClick={() => choose(true)}>
+          <Moon size={18} />
+          Dark
+        </button>
+        <button type="button" aria-pressed={!dark} onClick={() => choose(false)}>
+          <Sun size={18} />
+          Light
+        </button>
+      </div>
+    </fieldset>
+  )
+}
 
 export function SettingsDialog() {
   const { state, setSound, setEffects, reset } = useProgress()
@@ -25,11 +56,9 @@ export function SettingsDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Settings</DialogTitle>
-          <DialogDescription>
-            Progress stays in this browser. Automatic audio uses Korean text-to-speech recordings. You can
-            always tap a speaker to listen.
-          </DialogDescription>
+          <DialogDescription>Your preferences and progress stay in this browser.</DialogDescription>
         </DialogHeader>
+        <ThemePicker />
         <Button
           type="button"
           variant="secondary"

@@ -293,7 +293,7 @@ export function DrillSession({
       )}
 
       {status === "correct" ? (
-        <p role="status" className="mt-5 rounded-2xl bg-[#e5f6ea] px-4 py-3 font-extrabold text-[#146c38]">
+        <p role="status" className="mt-5 rounded-2xl bg-[#e5f6ea] dark:bg-[#15392f] dark:text-[#8df2bc] px-4 py-3 font-extrabold text-[#146c38]">
           {current.misses === 0 ? `That's it. +${xpEach} XP` : "Got it."}
         </p>
       ) : null}
@@ -303,9 +303,9 @@ export function DrillSession({
           ref={(node) => {
             node?.scrollIntoView({ block: "nearest" })
           }}
-          className="mt-5 rounded-2xl bg-[#fde8e6] px-4 py-3"
+          className="mt-5 rounded-2xl bg-[#fde8e6] dark:bg-[#472332] px-4 py-3"
         >
-          <p className="font-extrabold text-[#9f1d2c]">{exercise.explain}</p>
+          <p className="font-extrabold text-[#9f1d2c] dark:text-[#ffafba]">{exercise.explain}</p>
           <Button
             type="button"
             className="mt-3 h-12 w-full rounded-2xl font-extrabold"

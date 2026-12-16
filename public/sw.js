@@ -7,6 +7,7 @@ const shell = [
   "404.html",
   "favicon.svg",
   "tiger.webp",
+  "sfx/tap.wav",
   "icon-192.png",
   "icon-512.png",
   "manifest.webmanifest",
@@ -20,7 +21,7 @@ async function precache() {
   const clips = await (await store.match(url("audio/manifest.json"))).json()
   const queue = [
     ...new Set(Object.values(clips).map(({ file }) => "audio/" + file)),
-    ...["tap", "wrong", "correct", "lesson", "streak", "milestone"].map((name) => "sfx/" + name + ".wav"),
+    ...["wrong", "correct", "lesson", "streak", "milestone"].map((name) => "sfx/" + name + ".wav"),
   ]
   async function download() {
     while (queue.length) {

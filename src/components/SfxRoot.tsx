@@ -17,7 +17,7 @@ export function SfxRoot() {
     const onClick = (event: MouseEvent) => {
       const target = event.target
       if (!(target instanceof Element)) return
-      const control = target.closest("button, a")
+      const control = target.closest("button, a, summary")
       if (!control || control.closest("[data-sfx='result']")) return
       playTap()
     }

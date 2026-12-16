@@ -9,6 +9,7 @@ const version = createHash("sha256")
   .update(shell.join("|"))
   .update(worker)
   .update(readFileSync("dist/tiger.webp"))
+  .update(readFileSync("dist/sfx/tap.wav"))
   .digest("hex")
   .slice(0, 12)
 writeFileSync(

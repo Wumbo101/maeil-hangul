@@ -19,6 +19,10 @@ Open [Maeil on localhost](http://127.0.0.1:4731/maeil-hangul/). The base path is
 - `npm run preview` serves the production build for testing. Stop the dev server first.
 - `npm run standalone` generates a single file in `dist/Maeil.html`. It embeds fonts, art and all audio, and uses hash navigation. Open it directly in a desktop browser. A phone should use the hosted app.
 
+## Appearance and sound
+
+Maeil opens in dark mode by default. Choose Dark or Light under Settings → Appearance. The local preference uses `maeil-theme` independently of learning progress. Sound effects control the soft tap and answer tones separately from Korean pronunciation.
+
 ## Progress
 
 One finished lesson or 20 XP extends the streak once per local date. A freeze covers one missed day if the entire gap can be covered. Earn one every seven streak days and hold up to two. Milestones occur at 3, 7, 14, 30, 60 and 100 days.
