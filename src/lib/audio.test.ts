@@ -8,7 +8,7 @@ import { LESSONS } from "../data/lessons"
 const audioDir = resolve(process.cwd(), "public/audio")
 
 describe("pronunciation clips", () => {
-  it("has a real recording for every letter, taught syllable, and word", () => {
+  it("has a bundled recording for every letter, taught syllable, and word", () => {
     const needed = new Set<string>(JAMO.map((jamo) => jamo.char))
     for (const lesson of LESSONS) {
       for (const word of lesson.words) needed.add(word.hangul)
@@ -23,12 +23,12 @@ describe("pronunciation clips", () => {
     }
   })
 
-  it("speaks letters as sounds, not letter names", () => {
+  it("plays syllable examples for each letter", () => {
     expect(audioClips["ㅏ"].speak).toBe("아")
     expect(audioClips["ㅓ"].speak).toBe("어")
-    expect(audioClips["ㄱ"].speak).toBe("그")
-    expect(audioClips["ㅋ"].speak).toBe("크")
-    expect(audioClips["ㅇ"].speak).toBe("응")
+    expect(audioClips["ㄱ"].speak).toBe("가")
+    expect(audioClips["ㅋ"].speak).toBe("카")
+    expect(audioClips["ㅇ"].speak).toBe("아")
     expect(audioClips["나무"].speak).toBe("나무")
     expect(audioClips["안녕하세요"].speak).toBe("안녕하세요")
   })

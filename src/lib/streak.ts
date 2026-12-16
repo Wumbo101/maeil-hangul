@@ -5,11 +5,21 @@ export const DRILL_XP = 10
 export const REVIEW_XP = 5
 export const LESSON_BONUS = 15
 export const FREEZE_CAP = 2
-export const MILESTONES = [7, 30, 100] as const
+export const MILESTONES = [3, 7, 14, 30, 60, 100] as const
 
 export type Milestone = (typeof MILESTONES)[number]
 
+export const QUEST_BONUS = 25
+export function dailyQuests(streak: StreakData, date: string) {
+  return [
+    { label: "Earn " + DAILY_GOAL_XP + " XP", value: xpToday(streak, date), max: DAILY_GOAL_XP },
+    { label: "Get 5 answers right", value: streak.correctByDate?.[date] ?? 0, max: 5 },
+    { label: "Finish a lesson", value: lessonsToday(streak, date), max: 1 },
+  ]
+}
+
 export type StreakData = {
+  correctByDate?: Record<string, number>
   current: number
   longest: number
   lastGoalDate: string | null
@@ -22,6 +32,7 @@ export type StreakData = {
 
 export type PracticeResult = {
   streak: StreakData
+  bonus: number
   goalJustMet: boolean
   milestone: Milestone | null
   freezeAwarded: boolean
@@ -97,8 +108,10 @@ export function recordPractice(
   today: string,
   xp: number,
   lessonCompleted: boolean,
+  correct = false,
 ): PracticeResult {
   let streak = reconcileStreak(input, today)
+  const alreadyComplete = dailyQuests(streak, today).every((q) => q.value >= q.max)
   const prevXp = streak.xpByDate[today] ?? 0
   const prevLessons = streak.lessonsByDate[today] ?? 0
   const wasMet = isGoalMet(prevXp, prevLessons)
@@ -108,12 +121,19 @@ export function recordPractice(
 
   streak = {
     ...streak,
+    correctByDate: {
+      ...streak.correctByDate,
+      [today]: (streak.correctByDate?.[today] ?? 0) + Number(correct),
+    },
     xpByDate: { ...streak.xpByDate, [today]: nextXp },
     lessonsByDate: { ...streak.lessonsByDate, [today]: nextLessons },
   }
 
+  const bonus =
+    !alreadyComplete && dailyQuests(streak, today).every((q) => q.value >= q.max) ? QUEST_BONUS : 0
+  if (bonus) streak.xpByDate[today] += bonus
   if (!nowMet || streak.lastGoalDate === today) {
-    return { streak, goalJustMet: false, milestone: null, freezeAwarded: false }
+    return { streak, bonus, goalJustMet: false, milestone: null, freezeAwarded: false }
   }
 
   const nextCurrent = streak.current + 1
@@ -131,6 +151,7 @@ export function recordPractice(
 
   return {
     streak,
+    bonus,
     goalJustMet: !wasMet,
     milestone,
     freezeAwarded,

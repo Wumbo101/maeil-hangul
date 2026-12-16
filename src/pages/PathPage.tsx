@@ -1,72 +1,91 @@
 import { Link } from "react-router-dom"
-import { Check, Lock } from "lucide-react"
-import { LESSONS, isLessonUnlocked, nextLesson } from "@/data/lessons"
+import { Check, LockKeyhole, Play, ChevronRight, Clock3 } from "lucide-react"
+import { LESSONS, nextLesson, isLessonUnlocked } from "@/data/lessons"
 import { useProgress } from "@/lib/progress"
 
-export function PathPage() {
-  const { state } = useProgress()
-  const current = nextLesson(state.completedLessonIds)
-  const sections: { name: string; lessons: typeof LESSONS }[] = []
-  for (const lesson of LESSONS) {
-    const last = sections[sections.length - 1]
-    if (!last || last.name !== lesson.section) sections.push({ name: lesson.section, lessons: [lesson] })
-    else last.lessons.push(lesson)
-  }
-
+export function PathList({ preview = false }: { preview?: boolean }) {
+  const {
+    state: { completedLessonIds: done },
+  } = useProgress()
+  const next = nextLesson(done)
+  const start = preview ? Math.min(next ? LESSONS.indexOf(next) : LESSONS.length, LESSONS.length - 4) : 0
+  const lessons = preview ? LESSONS.slice(start, start + 4) : LESSONS
   return (
-    <div className="px-5 pt-6 pb-10">
-      <p className="text-sm font-extrabold tracking-[0.16em] text-flame uppercase">Your path</p>
-      <h1 className="mt-1 font-display text-4xl text-ink">Thirteen short lessons</h1>
-      <p className="mt-2 font-bold text-ink/75">New letters unlock the next block. Misses come back in review.</p>
-
-      <div className="mt-6 space-y-8">
-        {sections.map((section) => (
-          <section key={section.name}>
-            <h2 className="text-xs font-extrabold tracking-[0.16em] text-muted-foreground uppercase">{section.name}</h2>
-            <ol className="mt-3 space-y-3">
-              {section.lessons.map((lesson) => {
-                const done = state.completedLessonIds.includes(lesson.id)
-                const unlocked = isLessonUnlocked(state.completedLessonIds, lesson.id)
-                const active = current?.id === lesson.id
-                const body = (
-                  <span className="flex items-center gap-3">
-                    <span className={[
-                      "flex size-14 shrink-0 items-center justify-center rounded-2xl font-display text-2xl",
-                      done ? "bg-[#14804a] text-white" : active ? "bg-flame text-white" : "bg-[#f3e6d8] text-ink/50",
-                    ].join(" ")}>
-                      {done ? <Check /> : unlocked ? lesson.hero : <Lock className="size-5" />}
-                    </span>
-                    <span className="min-w-0 text-left">
-                      <span className="block font-display text-xl text-ink">{lesson.title}</span>
-                      <span className="block text-sm font-bold text-muted-foreground">{lesson.blurb}</span>
-                    </span>
-                  </span>
-                )
-                if (!unlocked) {
-                  return (
-                    <li key={lesson.id}>
-                      <div className="w-full rounded-3xl bg-white/70 px-3 py-3 opacity-70">{body}</div>
-                    </li>
-                  )
-                }
-                return (
-                  <li key={lesson.id}>
-                    <Link
-                      to={`/lesson/${lesson.id}`}
-                      className={[
-                        "block rounded-3xl bg-white px-3 py-3 shadow-sm",
-                        active ? "ring-2 ring-flame" : "",
-                      ].join(" ")}
-                    >
-                      {body}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        ))}
+    <section className="path">
+      <div className="heading">
+        {preview ? (
+          <>
+            <h2>Learning path</h2>
+            <Link className="more" to="/learn">
+              View all <ChevronRight />
+            </Link>
+          </>
+        ) : (
+          <>
+            <h1>Learning path</h1>
+            <span>
+              {done.length} of {LESSONS.length} complete
+            </span>
+          </>
+        )}
       </div>
+      {!preview && (
+        <div className="track">
+          <i style={{ width: (done.length / LESSONS.length) * 100 + "%" }} />
+        </div>
+      )}
+      <ol>
+        {lessons.map((lesson, i) => {
+          const current = lesson === next
+          const open = isLessonUnlocked(done, lesson.id)
+          const inner = (
+            <>
+              <span className={"glyph tone" + ((start + i) % 5)} lang="ko">
+                {lesson.hero}
+              </span>
+              <span className="row-copy">
+                <small>Lesson {start + i + 1}</small>
+                <b>{lesson.title}</b>
+              </span>
+              <span className="time">
+                <Clock3 />
+                {lesson.minutes} min
+              </span>
+              <span className="row-icon">
+                {current ? <Play fill="currentColor" /> : open ? <Check /> : <LockKeyhole />}
+              </span>
+            </>
+          )
+          return (
+            <li key={lesson.id}>
+              {open ? (
+                <Link
+                  className={"path-row " + (current ? "current" : "done")}
+                  to={"/lesson/" + lesson.id}
+                  aria-label={(current ? "Start " : "Replay ") + lesson.title}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <div
+                  className="path-row locked"
+                  aria-label="Locked"
+                  title="Complete the previous lesson to unlock"
+                >
+                  {inner}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+export function PathPage() {
+  return (
+    <div className="narrow">
+      <PathList />
     </div>
   )
 }

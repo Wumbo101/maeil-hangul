@@ -1,115 +1,179 @@
-import { useMemo, useState } from "react"
+import { useState } from "react"
+import { Link } from "react-router-dom"
+import { ArrowRight, ChevronRight, Headphones, Layers, Timer, RotateCw } from "lucide-react"
 import { jamoById } from "@/data/jamo"
-import { LESSONS } from "@/data/lessons"
+import { LESSONS, nextLesson } from "@/data/lessons"
 import { DrillSession } from "@/components/DrillSession"
-import { Button } from "@/components/ui/button"
-import { buildReviewExercises } from "@/lib/exercises"
+import { AudioButton } from "@/components/AudioButton"
+import { audioClips } from "@/data/audio-manifest"
+import { buildLessonExercises, buildReviewExercises, type Exercise } from "@/lib/exercises"
+import { hashSeed, mulberry32, shuffle } from "@/lib/rng"
 import { useProgress } from "@/lib/progress"
 import { upcomingCards, type SrsCard } from "@/lib/srs"
 import { REVIEW_XP } from "@/lib/streak"
 import { playSessionEnd } from "@/lib/sfx"
+import { romanize } from "@/lib/hangul"
 
-function describeCard(card: SrsCard): { title: string; detail: string } {
+function cardText(card: SrsCard) {
+  const id = card.id.split(":")[1]
   if (card.id.startsWith("jamo:")) {
-    const jamo = jamoById(card.id.slice("jamo:".length))
-    return { title: jamo.char, detail: `${jamo.romanization} · ${jamo.hint}` }
+    const j = jamoById(id)
+    return { hangul: j.char, detail: j.romanization + " · " + audioClips[j.char].speak }
   }
-  const hangul = card.id.slice(card.id.indexOf(":") + 1)
-  const word = LESSONS.flatMap((lesson) => lesson.words).find((item) => item.hangul === hangul)
-  const build = LESSONS.flatMap((lesson) => lesson.builds).find((item) => item.hangul === hangul)
-  const meaning = word?.meaning ?? build?.meaning
-  const reading = word?.romanization
+  const word = LESSONS.flatMap((l) => [...l.words, ...l.builds]).find((w) => w.hangul === id)
   return {
-    title: hangul,
-    detail: [reading, meaning].filter(Boolean).join(" · ") || "Practice again",
+    hangul: id,
+    detail:
+      (word && "romanization" in word ? word.romanization : romanize(id)) +
+      (word ? " · " + word.meaning : ""),
   }
 }
 
 export function ReviewPage() {
   const { state, today, due, presentCelebration } = useProgress()
-  const [playing, setPlaying] = useState(false)
-  const [attempt, setAttempt] = useState(0)
+  const [round, setRound] = useState<Exercise[] | null>(null)
   const [summary, setSummary] = useState<{ correct: number; total: number; xp: number } | null>(null)
   const upcoming = upcomingCards(state.cards, today)
-  const exercises = useMemo(() => buildReviewExercises(due, attempt), [attempt, due])
-
-  if (playing) {
-    return (
-      <DrillSession
-        exercises={exercises}
-        xpEach={REVIEW_XP}
-        onExit={() => {
-          playSessionEnd(presentCelebration(), false)
-          setPlaying(false)
-        }}
-        onFinish={(result) => {
-          playSessionEnd(presentCelebration(), true)
-          setSummary(result)
-          setPlaying(false)
-        }}
-      />
-    )
+  const lessons = LESSONS.filter((l) => state.completedLessonIds.includes(l.id))
+  if (!lessons.length) lessons.push(LESSONS[0])
+  const next = nextLesson(state.completedLessonIds)
+  function start(review: boolean) {
+    const seed = hashSeed(today + ":" + state.xp + ":" + Date.now())
+    const pool = review
+      ? buildReviewExercises(due, seed, next ? LESSONS.indexOf(next) : LESSONS.length - 1)
+      : shuffle(
+          lessons.flatMap((l) => buildLessonExercises(l, seed)),
+          mulberry32(seed),
+        ).slice(0, 5)
+    setRound(pool)
+    setSummary(null)
+    window.scrollTo(0, 0)
   }
-
+  if (round)
+    return (
+      <div className="session practice-round">
+        <DrillSession
+          exercises={round}
+          xpEach={REVIEW_XP}
+          onExit={() => {
+            playSessionEnd(presentCelebration(), false)
+            setRound(null)
+          }}
+          onFinish={(result) => {
+            playSessionEnd(presentCelebration(), true)
+            setSummary(result)
+            setRound(null)
+            window.scrollTo(0, 0)
+          }}
+        />
+      </div>
+    )
   return (
-    <div className="px-5 pt-6 pb-10">
-      <p className="text-sm font-extrabold tracking-[0.16em] text-flame uppercase">Review</p>
-      <h1 className="mt-1 font-display text-4xl text-ink">Letters that slipped</h1>
-      <p className="mt-2 font-bold text-ink/75">
-        Miss something in a lesson and it comes back here. A correct answer waits a day, then three, then a week.
-      </p>
-
-      {summary ? (
-        <p className="mt-4 rounded-2xl bg-white px-4 py-3 font-extrabold text-ink shadow-sm">
-          {summary.correct} of {summary.total} on the first try · +{summary.xp} XP
-        </p>
-      ) : null}
-
-      {due.length === 0 ? (
-        <div className="mt-6 rounded-3xl bg-white px-5 py-6 shadow-sm">
-          <p className="font-display text-3xl text-ink">You’re clear.</p>
-          <p className="mt-2 font-bold text-muted-foreground">
-            Nothing is due. When a letter or word gives you trouble, it will wait on this page.
-          </p>
+    <div className="narrow practice">
+      <h1>Practice</h1>
+      {summary && (
+        <div className="review-nudge" role="status">
+          {summary.correct} of {summary.total} right on the first try · +{summary.xp} XP{" "}
+          <Link to="/">Home →</Link>
         </div>
-      ) : (
-        <>
-          <ul className="mt-5 space-y-2">
-            {due.map((card) => {
-              const described = describeCard(card)
-              return (
-                <li key={card.id} className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm">
-                  <span>
-                    <span className="font-display text-3xl text-ink">{described.title}</span>
-                    <span className="mt-0.5 block text-sm font-bold text-muted-foreground">{described.detail}</span>
-                  </span>
-                  <span className="text-sm font-extrabold text-[#9f1d2c]">{card.wrong} miss{card.wrong === 1 ? "" : "es"}</span>
-                </li>
-              )
-            })}
-          </ul>
-          <Button type="button" className="mt-4 h-14 w-full rounded-2xl text-base font-extrabold" onClick={() => { setSummary(null); setAttempt((value) => value + 1); setPlaying(true) }}>
-            Review {Math.min(8, exercises.length)} {exercises.length === 1 ? "card" : "cards"}
-          </Button>
-        </>
       )}
-
-      {upcoming.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="text-xs font-extrabold tracking-[0.16em] text-muted-foreground uppercase">Coming back later</h2>
-          <ul className="mt-3 space-y-2">
-            {upcoming.slice(0, 6).map((card) => {
-              const described = describeCard(card)
+      <section className="panel">
+        <h2>
+          <Timer />
+          Quick round
+        </h2>
+        <p>
+          Five questions from{" "}
+          {state.completedLessonIds.length ? "your completed lessons" : "the first lesson"}. Earn 5 XP for
+          each answer you get right on the first try.
+        </p>
+        <button className="action" onClick={() => start(false)}>
+          Start quick round <ArrowRight size={19} />
+        </button>
+      </section>
+      <section className="panel">
+        <h2>
+          <RotateCw />
+          Review {due.length > 0 ? "· " + due.length + " due" : ""}
+        </h2>
+        <p>
+          {due.length
+            ? "Retry missed items. Each success moves the next review out to 1, 3 or 7 days."
+            : "You’re caught up. Missed letters and words will appear here."}
+        </p>
+        {due.length > 0 && (
+          <>
+            <button className="action" onClick={() => start(true)}>
+              Start review <ArrowRight size={19} />
+            </button>
+            {due.map((card) => {
+              const { hangul, detail } = cardText(card)
               return (
-                <li key={card.id} className="flex items-center justify-between rounded-2xl bg-white/80 px-4 py-3">
-                  <span className="font-display text-2xl text-ink">{described.title}</span>
-                  <span className="text-sm font-extrabold text-muted-foreground">{card.due}</span>
-                </li>
+                <div className="sample" key={card.id}>
+                  <span>
+                    <b lang="ko">{hangul}</b>
+                    {detail}
+                  </span>
+                  <AudioButton text={hangul} />
+                </div>
               )
             })}
-          </ul>
-        </section>
-      ) : null}
+          </>
+        )}
+        {upcoming.length > 0 && (
+          <details>
+            <summary>Upcoming reviews ({upcoming.length})</summary>
+            {upcoming.map((card) => (
+              <div className="batchim" key={card.id}>
+                <b lang="ko">{cardText(card).hangul}</b>
+                {card.due}
+              </div>
+            ))}
+          </details>
+        )}
+      </section>
+      <section className="panel">
+        <h2>
+          <Headphones />
+          Sound library
+        </h2>
+        <p>Tap to hear an example. Consonants pair with ㅏ. English sounds are approximate.</p>
+        {LESSONS.map((l) => (
+          <details key={l.id}>
+            <summary>
+              <Layers size={17} />
+              {l.title}
+              <ChevronRight size={17} />
+            </summary>
+            {l.newJamo.map((id) => {
+              const j = jamoById(id)
+              return (
+                <div className="sample" key={id}>
+                  <span>
+                    <b lang="ko">{j.char}</b>
+                    {j.romanization} · Hear {audioClips[j.char].speak}
+                  </span>
+                  <AudioButton text={j.char} />
+                </div>
+              )
+            })}
+            {l.words.map((w) => (
+              <div className="sample" key={w.hangul}>
+                <span>
+                  <b lang="ko">{w.hangul}</b>
+                  {w.romanization} · {w.meaning}
+                </span>
+                <AudioButton text={w.hangul} />
+              </div>
+            ))}
+          </details>
+        ))}
+      </section>
+      {next && (
+        <Link to={"/lesson/" + next.id} className="subaction">
+          Learn · {next.title} →
+        </Link>
+      )}
     </div>
   )
 }

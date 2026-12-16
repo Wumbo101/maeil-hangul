@@ -1,79 +1,75 @@
-const CACHE = "maeil-v4"
-const BASE = new URL("./", self.location)
-
-function scoped(path) {
-  return new URL(path, BASE).href
-}
-
-self.addEventListener("install", (event) => {
-  self.skipWaiting()
-  event.waitUntil(precache())
-})
-
+const CACHE = "maeil-v5"
+const base = new URL("./", self.location)
+const url = (path) => new URL(path, base).href
+const shell = [
+  "./",
+  "index.html",
+  "404.html",
+  "favicon.svg",
+  "tiger.webp",
+  "icon-192.png",
+  "icon-512.png",
+  "manifest.webmanifest",
+  "audio/manifest.json",
+  "__BUILD_ASSETS__",
+]
+self.addEventListener("install", (event) => event.waitUntil(precache()))
 async function precache() {
-  const cache = await caches.open(CACHE)
-  const urls = [
-    scoped("./"),
-    scoped("index.html"),
-    scoped("404.html"),
-    scoped("manifest.webmanifest"),
-    scoped("audio/manifest.json"),
-    scoped("sfx/tap.wav"),
-    scoped("sfx/correct.wav"),
-    scoped("sfx/wrong.wav"),
-    scoped("sfx/lesson.wav"),
-    scoped("sfx/streak.wav"),
-    scoped("sfx/milestone.wav"),
+  const store = await caches.open(CACHE)
+  await store.addAll(shell.map((path) => new Request(url(path), { cache: "reload" })))
+  const clips = await (await store.match(url("audio/manifest.json"))).json()
+  const queue = [
+    ...new Set(Object.values(clips).map(({ file }) => "audio/" + file)),
+    ...["tap", "wrong", "correct", "lesson", "streak", "milestone"].map((name) => "sfx/" + name + ".wav"),
   ]
-  try {
-    const response = await fetch(scoped("audio/manifest.json"))
-    if (response.ok) {
-      const manifest = await response.json()
-      const files = new Set(Object.values(manifest).map((entry) => entry.file || entry))
-      for (const file of files) urls.push(scoped(`audio/${file}`))
-    }
-  } catch {
-    // The page still works online if precache of the manifest fails.
-  }
-  await Promise.all(
-    urls.map(async (url) => {
+  async function download() {
+    while (queue.length) {
+      const path = queue.pop()
       try {
-        const response = await fetch(url)
-        if (response.ok) await cache.put(url, response)
+        await store.add(url(path))
       } catch {
-        // Skip a single missing file instead of aborting the update.
+        /* Fetch missing clips on demand. */
       }
-    }),
-  )
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, download))
+  await self.skipWaiting()
 }
-
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", (event) =>
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  )
-})
-
-self.addEventListener("message", (event) => {
-  if (event.data === "skip-waiting") self.skipWaiting()
-})
-
+    (async () => {
+      const keys = await caches.keys()
+      await Promise.all(
+        keys.filter((key) => key.startsWith("maeil-v") && key !== CACHE).map((key) => caches.delete(key)),
+      )
+      await self.clients.claim()
+    })(),
+  ),
+)
 self.addEventListener("fetch", (event) => {
-  const request = event.request
-  if (request.method !== "GET") return
-  const url = new URL(request.url)
-  if (url.origin !== self.location.origin) return
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {})
-        }
-        return response
-      })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match(scoped("index.html")))),
-  )
+  const req = event.request
+  if (req.method !== "GET" || !req.url.startsWith(base.href)) return
+  event.respondWith(serve(req))
 })
+async function serve(req) {
+  const store = await caches.open(CACHE)
+  const cached = await store.match(req.mode === "navigate" ? url("index.html") : req.url)
+  if (!cached) return fetch(req)
+  const range = req.headers.get("range")?.match(/^bytes=(\d+)-(\d*)$/)
+  if (!range) return cached
+  // Safari uses byte ranges for HTML audio, including for fully cached clips.
+  const data = await cached.arrayBuffer()
+  const start = Number(range[1])
+  const end = range[2] ? Math.min(Number(range[2]), data.byteLength - 1) : data.byteLength - 1
+  if (start > end)
+    return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + data.byteLength } })
+  return new Response(data.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      "Content-Type": cached.headers.get("Content-Type") || "audio/mpeg",
+      "Content-Length": String(end - start + 1),
+      "Accept-Ranges": "bytes",
+      "Content-Range": "bytes " + start + "-" + end + "/" + data.byteLength,
+    },
+  })
+}

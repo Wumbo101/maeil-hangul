@@ -17,15 +17,17 @@ export const JAMO: Jamo[] = [
     romanization: "a",
     kind: "vowel",
     hint: "a in father",
-    detail: "Open your mouth and say “ah”. ㅏ is written to the right of a consonant.",
+    detail:
+      "Hangul is the Korean alphabet. Open your mouth and say “ah”. Write ㅏ to the right of silent ㅇ to form the syllable 아.",
   },
   {
     id: "eo",
     char: "ㅓ",
     romanization: "eo",
     kind: "vowel",
-    hint: "u in up",
-    detail: "Say the u in “up”. Your mouth is more open than for ㅗ, and your lips stay relaxed.",
+    hint: "roughly like the u in up",
+    detail:
+      "Try the vowel in “up” as a starting point. Your mouth is more open than for ㅗ, and your lips stay relaxed.",
   },
   {
     id: "o",
@@ -49,7 +51,8 @@ export const JAMO: Jamo[] = [
     romanization: "eu",
     kind: "vowel",
     hint: "oo said with flat lips",
-    detail: "Start to say “oo”, then spread your lips wide. English has no exact match. ㅡ is a flat horizontal line.",
+    detail:
+      "Keep your tongue high as for “oo” and relax your lips so they aren’t rounded. English has no exact match. ㅡ is a flat horizontal line.",
   },
   {
     id: "i",
@@ -64,8 +67,9 @@ export const JAMO: Jamo[] = [
     char: "ㅐ",
     romanization: "ae",
     kind: "vowel",
-    hint: "a in cat",
-    detail: "Say the a in “cat”. In modern Seoul speech, ㅐ and ㅔ sound almost the same.",
+    hint: "an open “eh” sound",
+    detail:
+      "Open a little wider than for ㅔ. Many Seoul speakers pronounce both alike. Remember the shape as ㅏ plus ㅣ.",
   },
   {
     id: "e",
@@ -73,7 +77,8 @@ export const JAMO: Jamo[] = [
     romanization: "e",
     kind: "vowel",
     hint: "e in bed",
-    detail: "Say the e in “bed”. You’ll be understood if ㅐ and ㅔ sound alike — many Koreans don’t split them.",
+    detail:
+      "Try a steady “eh” with your tongue a little higher than for ㅐ. Remember the shape as ㅓ plus ㅣ.",
   },
   {
     id: "ya",
@@ -89,7 +94,7 @@ export const JAMO: Jamo[] = [
     romanization: "yeo",
     kind: "vowel",
     hint: "yu in yuck",
-    detail: "ㅓ with a y-glide. “Yeo”, close to the start of “young”.",
+    detail: "Add a quick y sound to ㅓ, as at the start of “young”.",
   },
   {
     id: "yo",
@@ -97,7 +102,7 @@ export const JAMO: Jamo[] = [
     romanization: "yo",
     kind: "vowel",
     hint: "yo in yoga",
-    detail: "ㅗ with a y-glide. Two ticks on ㅗ make “yo”.",
+    detail: "ㅗ with a y-glide. Add a second stroke to ㅗ to make ㅛ.",
   },
   {
     id: "yu",
@@ -105,14 +110,14 @@ export const JAMO: Jamo[] = [
     romanization: "yu",
     kind: "vowel",
     hint: "the word you",
-    detail: "ㅜ with a y-glide. Say “you”.",
+    detail: "Add a quick y sound to ㅜ. Listen for 유 at the start of 유리 (yuri), meaning glass.",
   },
   {
     id: "yae",
     char: "ㅒ",
     romanization: "yae",
     kind: "vowel",
-    hint: "ya in yak, more open",
+    hint: "y + an open “eh”",
     detail: "ㅐ with a y-glide. Rare on its own. Recognize the extra tick and read it “yae”.",
   },
   {
@@ -121,7 +126,7 @@ export const JAMO: Jamo[] = [
     romanization: "ye",
     kind: "vowel",
     hint: "ye in yes",
-    detail: "ㅔ with a y-glide. You’ll meet it in 세계 (segye), world.",
+    detail: "ㅔ with a y-glide. In 세계 (segye), meaning world, 계 can sound like 게.",
   },
   {
     id: "wa",
@@ -185,15 +190,17 @@ export const JAMO: Jamo[] = [
     romanization: "silent / ng",
     kind: "consonant",
     hint: "silent, or ng in sing",
-    detail: "At the start of a block, ㅇ is silent. It only holds the vowel’s place. At the bottom, it is “ng” as in “sing”.",
+    detail:
+      "At the start of 아, ㅇ is silent. At the bottom of 강, it sounds like the “ng” in “sing”. Listen to both examples.",
   },
   {
     id: "g",
     char: "ㄱ",
     romanization: "g",
     kind: "consonant",
-    hint: "g in go",
-    detail: "A light g, with no puff of air. At the bottom of a block it stops like an unreleased k.",
+    hint: "plain g, often k-like at first",
+    detail:
+      "At the start of a word, ㄱ can sound closer to k. Between vowels it often sounds like g. At the end of a word, stop the k without a burst of air.",
   },
   {
     id: "n",
@@ -201,15 +208,16 @@ export const JAMO: Jamo[] = [
     romanization: "n",
     kind: "consonant",
     hint: "n in no",
-    detail: "The same n as English, at the start or the bottom of a block.",
+    detail: "Touch the ridge behind your upper teeth. Let air flow through your nose.",
   },
   {
     id: "d",
     char: "ㄷ",
     romanization: "d",
     kind: "consonant",
-    hint: "d in dog",
-    detail: "A light d, with no puff of air. At the bottom of a block it stops like an unreleased t.",
+    hint: "plain d, often t-like at first",
+    detail:
+      "ㄷ can sound like t at the start of a word and more like d between vowels. A final ㄷ ends in an unreleased t.",
   },
   {
     id: "r",
@@ -217,7 +225,8 @@ export const JAMO: Jamo[] = [
     romanization: "r/l",
     kind: "consonant",
     hint: "tt in butter, or l",
-    detail: "Between vowels, a quick flap — the American “tt” in “butter”, or a Spanish r. At the bottom of a block it is l, as in “feel”.",
+    detail:
+      "Between vowels, a quick flap — the American “tt” in “butter”, or a Spanish r. At the end of a word it is l, as in “feel”.",
   },
   {
     id: "m",
@@ -225,15 +234,16 @@ export const JAMO: Jamo[] = [
     romanization: "m",
     kind: "consonant",
     hint: "m in mom",
-    detail: "The same m as English, at the start or the bottom of a block.",
+    detail: "Bring your lips together and let air flow through your nose.",
   },
   {
     id: "b",
     char: "ㅂ",
     romanization: "b",
     kind: "consonant",
-    hint: "b in boy",
-    detail: "A light b, with no puff of air. At the bottom of a block it stops like an unreleased p.",
+    hint: "plain b, often p-like at first",
+    detail:
+      "ㅂ can sound like p at the start of a word and more like b between vowels. A final ㅂ ends in an unreleased p.",
   },
   {
     id: "s",
@@ -241,15 +251,17 @@ export const JAMO: Jamo[] = [
     romanization: "s",
     kind: "consonant",
     hint: "s in sun",
-    detail: "A relaxed s. Before ㅣ it sounds like “sh”, so 시 is written si and sounds like “shee”. At the bottom of a block, ㅅ is an unreleased t.",
+    detail:
+      "A relaxed s. Before ㅣ it sounds like “sh”, so 시 is written si and sounds like “shee”. At the end of a word, ㅅ is an unreleased t.",
   },
   {
     id: "j",
     char: "ㅈ",
     romanization: "j",
     kind: "consonant",
-    hint: "j in jam",
-    detail: "A soft j, with little puff of air. At the bottom of a block it is an unreleased t.",
+    hint: "plain j, often ch-like at first",
+    detail:
+      "Listen for a softer onset than ㅊ. Between vowels it often sounds like j. At the end of a word it sounds like an unreleased t.",
   },
   {
     id: "h",
@@ -296,24 +308,26 @@ export const JAMO: Jamo[] = [
     char: "ㄲ",
     romanization: "kk",
     kind: "consonant",
-    hint: "k in ski",
-    detail: "A tense ㄱ. Tighten your throat and don’t puff air — like the k in “ski”.",
+    hint: "tense kk, little air",
+    detail:
+      "Start with a firm closure and release straight into the vowel. The k in “ski” is a rough guide to how little air comes out.",
   },
   {
     id: "tt",
     char: "ㄸ",
     romanization: "tt",
     kind: "consonant",
-    hint: "t in stop",
-    detail: "A tense ㄷ, like the t in “stop”. No puff of air.",
+    hint: "tense tt, little air",
+    detail:
+      "A tense ㄷ. Press the tip of your tongue firmly behind your upper teeth, then release with very little air.",
   },
   {
     id: "pp",
     char: "ㅃ",
     romanization: "pp",
     kind: "consonant",
-    hint: "p in spy",
-    detail: "A tense ㅂ, like the p in “spy”.",
+    hint: "tense pp, little air",
+    detail: "A tense ㅂ. Press your lips firmly together and release with very little air.",
   },
   {
     id: "ss",

@@ -1,57 +1,36 @@
 # 매일 Maeil
 
-A small daily app for learning to read Hangul. Short lessons take you from the basic vowels through consonants, syllable blocks, compound vowels, batchim, and real words. A streak sits in the middle: finish one lesson or earn 20 XP each day, or the flame goes out.
+Maeil teaches the Korean alphabet in 13 short lessons. It includes all 40 modern initial consonants and vowels, 124 vocabulary entries and 41 syllable building targets. It works in a desktop browser and as an installable mobile web app.
 
-Readings use Revised Romanization. Every word is shown with its English meaning. The speaker button plays a bundled Korean recording (letters as their sound, words read naturally). The device’s Korean voice is only a fallback. Button taps, right and wrong answers, and lesson or streak celebrations use separate, quieter sound effects. Turn either kind off in Settings.
+## Run locally
 
-Progress is stored in `localStorage` on this device (`maeil-progress-v1`). There is no account. Days follow the clock on the device, not UTC.
+Use Node.js 22.12+ or 24 and npm.
 
-## Run it
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4731/maeil-hangul/ . The dev server uses the same `/maeil-hangul/` base path as GitHub Pages.
+Open [Maeil on localhost](http://127.0.0.1:4731/maeil-hangul/). The base path is configured for the existing GitHub Pages repository.
 
-```bash
-npm test
-npm run build
-npm run preview
-```
+- `npm test` runs all tests and repeats date and streak tests in New York and Seoul time zones.
+- `npm run lint` checks the source.
+- `npm run build` generates the website in `dist`, including a 404 fallback for GitHub Pages and a versioned offline cache.
+- `npm run preview` serves the production build for testing. Stop the dev server first.
+- `npm run standalone` generates a single file in `dist/Maeil.html`. It embeds fonts, art and all audio, and uses hash navigation. Open it directly in a desktop browser. A phone should use the hosted app.
 
-The hosted app is [https://wumbo101.github.io/maeil-hangul/](https://wumbo101.github.io/maeil-hangul/). Pushes to `main` on GitHub build and deploy it with GitHub Actions. Direct links such as `/learn` and `/streak` work because the build copies `index.html` to `404.html`, which GitHub Pages serves for unknown paths, and the client router uses that base path.
+## Progress
 
-`npm test` runs the streak, calendar-date, Hangul, and curriculum checks, then repeats the date and streak tests in `America/New_York` and `Asia/Seoul`.
+One finished lesson or 20 XP extends the streak once per local date. A freeze covers one missed day if the entire gap can be covered. Earn one every seven streak days and hold up to two. Milestones occur at 3, 7, 14, 30, 60 and 100 days.
 
-## What’s in the path
+Earn 10 XP per first-try lesson answer and 15 XP for the first completion of a lesson. Practice and review give 5 XP per first-try answer. Complete all three daily quests for an automatic 25 XP bonus once per local day. Replaying a lesson counts toward the lesson quest. A missed item stays in review even if the same lesson asks the reverse question. Successful reviews schedule it for 1, 3 and then 7 days later.
 
-1. Four vowels — ㅏ ㅓ ㅗ ㅜ
-2. ㅣ and ㅡ
-3. The silent ㅇ, and how blocks are built
-4. ㄱ ㄴ ㅁ
-5. ㄷ ㄹ ㅂ ㅅ
-6. ㅈ and ㅎ
-7. Aspirated ㅊ ㅋ ㅌ ㅍ
-8. ㅐ and ㅔ
-9. Y vowels
-10. W vowels and ㅢ
-11. Batchim, the final consonant
-12. Tense doubles ㄲ ㄸ ㅃ ㅆ ㅉ
-13. Real words — greetings, food, places
+Progress uses the existing `maeil-progress-v1` browser storage key. Existing lesson IDs and streak records carry over on the same site and browser profile. The new daily answer counter starts at zero for older saves. Progress does not sync between browsers, devices, local files and the website. Private browsing and clearing site data can remove progress.
 
-Each lesson teaches, then practices: character to sound, sound to character, build-a-syllable, and read-a-word. A miss is saved for review and comes back today, then after 1, 3, and 7 days.
+## GitHub Pages
 
-## The streak
+The repository's existing workflow publishes pushes to `main` to [the hosted site](https://wumbo101.github.io/maeil-hangul/). Review changes on a branch first. For the supplied patch, start with a clean checkout of revision `e5de6d1aa880238c672f668ce7fed9754144aa09`, then use `git apply --check path/to/Maeil.patch` followed by `git apply path/to/Maeil.patch`. The source ZIP already has the changes applied.
 
-- The daily goal is one finished lesson **or** 20 XP.
-- Practicing again the same day does not add another day.
-- If you miss a day, the streak resets the next time the app looks at the calendar.
-- A streak freeze covers one missed day. It is spent only when the freezes you hold can cover the whole gap. You start with one and can hold two. Every 7-day streak earns one back, up to that cap.
-- Reaching 7, 30, or 100 days plays a short celebration.
-- The calendar marks goal days, days you practiced without hitting the goal, and days a freeze covered.
+On a phone, load the HTTPS site and use Add to Home Screen or Install. Allow the first connected session to finish caching before going offline. The web app bundles Korean speech, sound effects, the typefaces and the artwork. The device's Korean voice is a fallback.
 
-## Install
-
-The production build is a PWA. Run `npm run build && npm run preview`, then use the browser’s install prompt. The dev server does not register the service worker.
+See [the curriculum and audio review](REVIEW.md) for the language references and limitations. [Artwork notes](ARTWORK.md) document the source of the banner.

@@ -1,3 +1,4 @@
+import {asset} from "@/lib/asset"
 import type { Celebration } from "@/lib/progress"
 
 const FILES = {
@@ -23,7 +24,7 @@ function element(name: EffectName): HTMLAudioElement | null {
   if (typeof Audio === "undefined") return null
   let audio = clips.get(name)
   if (!audio) {
-    audio = new Audio(`${import.meta.env.BASE_URL}${FILES[name]}`)
+    audio = new Audio(asset(FILES[name]))
     audio.preload = "auto"
     clips.set(name, audio)
   }

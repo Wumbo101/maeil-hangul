@@ -26,7 +26,8 @@ export function SettingsDialog() {
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Settings</DialogTitle>
           <DialogDescription>
-            Progress stays on this device. Readings use Revised Romanization. Pronunciation plays a recording. Sound effects are quieter taps and chimes.
+            Progress stays in this browser. Automatic audio uses Korean text-to-speech recordings. You can
+            always tap a speaker to listen.
           </DialogDescription>
         </DialogHeader>
         <Button
@@ -35,7 +36,7 @@ export function SettingsDialog() {
           className="h-12 justify-between rounded-2xl font-extrabold"
           onClick={() => setSound(!state.sound)}
         >
-          Pronunciation
+          Automatic pronunciation
           <span>{state.sound ? "On" : "Off"}</span>
         </Button>
         <Button
@@ -49,16 +50,36 @@ export function SettingsDialog() {
         </Button>
         {confirming ? (
           <div className="grid gap-2">
-            <p className="text-sm font-bold text-ink">This wipes your streak, XP, and lessons on this device.</p>
-            <Button type="button" variant="destructive" className="h-12 rounded-2xl font-extrabold" onClick={reset}>
+            <p className="text-sm font-bold text-ink">
+              This wipes your streak, XP, and lessons on this device.
+            </p>
+            <Button
+              type="button"
+              variant="destructive"
+              className="h-12 rounded-2xl font-extrabold"
+              onClick={() => {
+                reset()
+                setConfirming(false)
+              }}
+            >
               Reset everything
             </Button>
-            <Button type="button" variant="ghost" className="h-12 rounded-2xl font-extrabold" onClick={() => setConfirming(false)}>
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-12 rounded-2xl font-extrabold"
+              onClick={() => setConfirming(false)}
+            >
               Keep my progress
             </Button>
           </div>
         ) : (
-          <Button type="button" variant="ghost" className="h-12 rounded-2xl font-extrabold" onClick={() => setConfirming(true)}>
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-12 rounded-2xl font-extrabold"
+            onClick={() => setConfirming(true)}
+          >
             Reset progress
           </Button>
         )}

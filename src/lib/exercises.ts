@@ -1,12 +1,5 @@
 import { jamoByChar, jamoById, type Jamo } from "../data/jamo"
-import {
-  learnedJamo,
-  lessonIndex,
-  LESSONS,
-  type BuildTarget,
-  type Lesson,
-  type Vocab,
-} from "../data/lessons"
+import { learnedJamo, lessonIndex, LESSONS, type BuildTarget, type Lesson, type Vocab } from "../data/lessons"
 import { composeSyllable, decomposeSyllable, isValidFinal, romanize } from "./hangul"
 import { hashSeed, mulberry32, shuffle } from "./rng"
 import { jamoCardId, syllableCardId, wordCardId, type SrsCard } from "./srs"
@@ -50,7 +43,7 @@ function pickChoices(answer: string, pool: string[], count: number, rng: () => n
 function sameKindFirst(jamo: Jamo, pool: Jamo[], rng: () => number, count: number): Jamo[] {
   const same = pool.filter((item) => item.id !== jamo.id && item.kind === jamo.kind)
   const other = pool.filter((item) => item.id !== jamo.id && item.kind !== jamo.kind)
-  const distractors = shuffle([...same, ...other], rng).slice(0, count - 1)
+  const distractors = [...shuffle(same, rng), ...shuffle(other, rng)].slice(0, count - 1)
   return shuffle([jamo, ...distractors], rng)
 }
 
@@ -59,7 +52,7 @@ function charToSound(jamo: Jamo, pool: Jamo[], rng: () => number, id: string): E
   return {
     id,
     kind: "char-to-sound",
-    prompt: "What sound is this?",
+    prompt: "Which reading matches this letter?",
     character: jamo.char,
     romanization: jamo.romanization,
     choices: options.map((item) => ({
@@ -78,7 +71,7 @@ function soundToChar(jamo: Jamo, pool: Jamo[], rng: () => number, id: string): E
   return {
     id,
     kind: "sound-to-char",
-    prompt: `Which letter is «${jamo.romanization}»?`,
+    prompt: `Which letter is “${jamo.romanization}”?`,
     note: jamo.hint,
     romanization: jamo.romanization,
     choices: options.map((item) => ({
@@ -101,7 +94,7 @@ function buildExercise(target: BuildTarget, pool: Jamo[], rng: () => number, id:
   const vowels = pool.filter((item) => item.kind === "vowel").map((item) => item.char)
   const finals = consonants.filter((char) => isValidFinal(char))
   const bits = [parts.initial, parts.medial, parts.final].filter(Boolean)
-  const gloss = target.lexical ? `It means ${target.meaning}.` : `Said as “${target.meaning}”.`
+  const gloss = target.lexical ? `It means ${target.meaning}.` : `Read it as “${target.meaning}”.`
   return {
     id,
     kind: "build",
@@ -109,7 +102,7 @@ function buildExercise(target: BuildTarget, pool: Jamo[], rng: () => number, id:
     character: target.hangul,
     romanization: romanize(target.hangul),
     meaning: target.meaning,
-    note: target.lexical ? target.meaning : `Syllable · ${target.meaning}`,
+    note: target.lexical ? target.meaning : "Start with silent ㅇ",
     build: {
       initial: parts.initial,
       medial: parts.medial,
@@ -138,7 +131,7 @@ function readingPool(words: Vocab[], pool: Jamo[], rng: () => number): string[] 
 
 function readExercise(word: Vocab, bank: string[], rng: () => number, id: string): Exercise {
   const distractors = shuffle(
-    bank.filter((reading) => reading !== word.romanization),
+    bank.filter((reading) => reading.toLowerCase() !== word.romanization.toLowerCase()),
     rng,
   ).slice(0, 3)
   return {
@@ -159,7 +152,7 @@ function readExercise(word: Vocab, bank: string[], rng: () => number, id: string
   }
 }
 
-function takeBalanced(items: Exercise[], count: number, rng: () => number): Exercise[] {
+function takeBalanced(items: Exercise[], count: number, rng: () => number, newLetters: string[]): Exercise[] {
   const groups = new Map<Exercise["kind"], Exercise[]>()
   for (const item of items) {
     const list = groups.get(item.kind) ?? []
@@ -168,7 +161,17 @@ function takeBalanced(items: Exercise[], count: number, rng: () => number): Exer
   }
   const picked: Exercise[] = []
   const seen = new Set<string>()
+  // Reserve one question for each new letter before sampling extra vocabulary.
+  for (const [index, id] of shuffle(newLetters, rng).entries()) {
+    const kind = index % 2 === 0 ? "char-to-sound" : "sound-to-char"
+    const question = groups.get(kind)?.find((item) => item.focusIds.includes(jamoCardId(id)))
+    if (question) {
+      picked.push(question)
+      seen.add(question.id)
+    }
+  }
   for (const kind of shuffle([...groups.keys()], rng)) {
+    if (picked.some((item) => item.kind === kind)) continue
     const group = shuffle(groups.get(kind) ?? [], rng)
     const first = group[0]
     if (!first) continue
@@ -208,15 +211,16 @@ export function buildLessonExercises(lesson: Lesson, attempt: number): Exercise[
     made.push(readExercise(word, bank, rng, nextId("read")))
   }
 
-  let picked = takeBalanced(made, 8, rng)
+  let picked = takeBalanced(made, Math.max(8, lesson.newJamo.length + 2), rng, lesson.newJamo)
 
   if (picked.length < 6) {
     const review = pool.filter((jamo) => !lesson.newJamo.includes(jamo.id))
     for (const jamo of shuffle(review, rng)) {
       if (picked.length >= 8) break
-      const exercise = rng() > 0.5
-        ? charToSound(jamo, pool, rng, nextId("review-sound"))
-        : soundToChar(jamo, pool, rng, nextId("review-char"))
+      const exercise =
+        rng() > 0.5
+          ? charToSound(jamo, pool, rng, nextId("review-sound"))
+          : soundToChar(jamo, pool, rng, nextId("review-char"))
       picked.push(exercise)
     }
     picked = shuffle(picked, rng)
@@ -237,10 +241,14 @@ function wordByHangul(hangul: string): Vocab | undefined {
   return undefined
 }
 
-export function buildReviewExercises(cards: SrsCard[], attempt: number): Exercise[] {
+export function buildReviewExercises(
+  cards: SrsCard[],
+  attempt: number,
+  throughIndex = LESSONS.length - 1,
+): Exercise[] {
   const rng = mulberry32(hashSeed(`review:${attempt}:${cards.map((card) => card.id).join(",")}`))
-  const pool = learnedJamo(LESSONS.length - 1)
-  const allWords = LESSONS.flatMap((lesson) => lesson.words)
+  const pool = learnedJamo(throughIndex)
+  const allWords = LESSONS.slice(0, throughIndex + 1).flatMap((lesson) => lesson.words)
   const bank = readingPool(allWords, pool, rng)
   const made: Exercise[] = []
   let n = 0
@@ -248,23 +256,18 @@ export function buildReviewExercises(cards: SrsCard[], attempt: number): Exercis
   for (const card of cards) {
     if (card.id.startsWith("jamo:")) {
       const jamo = jamoById(card.id.slice(5))
-      made.push(charToSound(jamo, pool, rng, `review-sound-${n++}`))
-      made.push(soundToChar(jamo, pool, rng, `review-char-${n++}`))
+      const make = rng() < 0.5 ? charToSound : soundToChar
+      made.push(make(jamo, pool, rng, `review-${n++}`))
     } else if (card.id.startsWith("word:") || card.id.startsWith("syllable:")) {
       const hangul = card.id.slice(card.id.indexOf(":") + 1)
       if (card.id.startsWith("syllable:") && [...hangul].length === 1 && decomposeSyllable(hangul)) {
         const known = wordByHangul(hangul)
         const meaning = known?.meaning ?? romanize(hangul)
         made.push(
-          buildExercise(
-            { hangul, meaning, lexical: Boolean(known) },
-            pool,
-            rng,
-            `review-build-${n++}`,
-          ),
+          buildExercise({ hangul, meaning, lexical: Boolean(known) }, pool, rng, `review-build-${n++}`),
         )
       }
-      const word = wordByHangul(hangul) ?? (allWords.find((item) => item.hangul === hangul))
+      const word = wordByHangul(hangul) ?? allWords.find((item) => item.hangul === hangul)
       if (word && card.id.startsWith("word:")) {
         made.push(readExercise(word, bank, rng, `review-read-${n++}`))
       }

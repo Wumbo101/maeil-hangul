@@ -89,7 +89,7 @@ describe("curriculum", () => {
         }
       }
     })
-    expect(seen.size).toBeGreaterThan(30)
+    expect(seen.size).toBe(40)
   })
 
   it("stores a meaning and the romanization the reader will generate", () => {
@@ -98,7 +98,7 @@ describe("curriculum", () => {
       expect(lesson.blurb.length).toBeGreaterThan(0)
       for (const word of lesson.words) {
         expect(word.meaning.trim().length, word.hangul).toBeGreaterThan(0)
-        expect(romanize(word.hangul), word.hangul).toBe(word.romanization)
+        expect(romanize(word.hangul), word.hangul).toBe(word.romanization.toLowerCase())
         const previous = readings.get(word.hangul)
         if (previous) expect(previous).toBe(word.romanization)
         readings.set(word.hangul, word.romanization)

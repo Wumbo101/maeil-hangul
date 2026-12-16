@@ -1,251 +1,174 @@
-import { useMemo, useRef, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router-dom"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Link, useParams } from "react-router-dom"
+import { ArrowLeft, ArrowRight, CheckCircle2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { AudioButton } from "@/components/AudioButton"
 import { DrillSession } from "@/components/DrillSession"
+import { audioClips } from "@/data/audio-manifest"
 import { jamoById, type Jamo } from "@/data/jamo"
-import { isLessonUnlocked, lessonById, nextLesson, type Lesson } from "@/data/lessons"
+import { isLessonUnlocked, lessonById, lessonIndex, nextLesson, type Lesson } from "@/data/lessons"
 import { buildLessonExercises } from "@/lib/exercises"
-import { jamoChars } from "@/lib/hangul"
+import { jamoChars, romanize } from "@/lib/hangul"
 import { DRILL_XP, LESSON_BONUS } from "@/lib/streak"
 import { useProgress } from "@/lib/progress"
 import { playSessionEnd } from "@/lib/sfx"
 
-type Phase = "intro" | "teach" | "drill" | "done"
+function Example({ hangul, caption }: { hangul: string; caption: string }) {
+  return (
+    <div className="sample">
+      <span>
+        <b lang="ko">{hangul}</b>
+        <span>{caption}</span>
+      </span>
+      <AudioButton text={hangul} />
+    </div>
+  )
+}
+
+function Letter({ letter, lesson }: { letter: Jamo; lesson: Lesson }) {
+  const sample = audioClips[letter.char].speak
+  const word = lesson.words.find((w) => jamoChars(w.hangul).includes(letter.char) && w.hangul !== sample)
+  return (
+    <article className="teaching">
+      <h1 lang="ko">{letter.char}</h1>
+      <h2>{letter.romanization}</h2>
+      <p className="hint">{letter.hint}</p>
+      <p>{letter.detail}</p>
+      <Example
+        hangul={sample}
+        caption={
+          romanize(sample) +
+          (sample === "유리" ? " · glass" : letter.kind === "consonant" ? " · with ㅏ" : " · vowel sound")
+        }
+      />
+      {letter.char === "ㅇ" ? (
+        <Example hangul="강" caption="gang · river · final ng" />
+      ) : (
+        word && <Example hangul={word.hangul} caption={word.romanization + " · " + word.meaning} />
+      )}
+    </article>
+  )
+}
 
 export function LessonPage() {
   const { lessonId = "" } = useParams()
   const lesson = lessonById(lessonId)
   const { state, finishLesson, presentCelebration } = useProgress()
-  const navigate = useNavigate()
-  const [phase, setPhase] = useState<Phase>("intro")
-  const [cardIndex, setCardIndex] = useState(0)
+  const [index, setIndex] = useState(0)
+  const [phase, setPhase] = useState<"teach" | "drill" | "done">("teach")
   const [summary, setSummary] = useState({ correct: 0, total: 0, xp: 0 })
   const finished = useRef(false)
-  const [finishBonus, setFinishBonus] = useState(0)
-
-  const cards = useMemo(() => (lesson ? teachCards(lesson) : []), [lesson])
   const exercises = useMemo(
     () => (lesson ? buildLessonExercises(lesson, state.lessonAttempts[lesson.id] ?? 0) : []),
     [lesson, state.lessonAttempts],
   )
-
-  if (!lesson) {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [index, phase])
+  if (!lesson || !isLessonUnlocked(state.completedLessonIds, lesson.id))
     return (
-      <div className="px-5 py-10">
-        <h1 className="font-display text-3xl">That lesson isn’t on the path.</h1>
-        <Button asChild className="mt-4 h-12 rounded-2xl font-extrabold"><Link to="/learn">Back to the path</Link></Button>
+      <div className="p-8">
+        <h1 className="mb-4">{lesson ? "Finish the previous lesson first." : "Lesson not found"}</h1>
+        <Link className="text-primary" to="/learn">
+          See learning path
+        </Link>
       </div>
     )
-  }
-
-  if (!isLessonUnlocked(state.completedLessonIds, lesson.id)) {
-    return (
-      <div className="px-5 py-10">
-        <h1 className="font-display text-3xl">This lesson is still locked.</h1>
-        <p className="mt-2 font-bold text-muted-foreground">Finish the one before it.</p>
-        <Button asChild className="mt-4 h-12 rounded-2xl font-extrabold"><Link to="/learn">Back to the path</Link></Button>
-      </div>
-    )
-  }
-
-  function leave() {
-    playSessionEnd(presentCelebration(), false)
-    navigate("/learn")
-  }
-
-  function handleFinish(result: { correct: number; total: number; xp: number }) {
-    if (finished.current || !lesson) return
-    finished.current = true
-    setFinishBonus(state.completedLessonIds.includes(lesson.id) ? 0 : LESSON_BONUS)
-    finishLesson(lesson.id)
-    setSummary(result)
-    setPhase("done")
-    playSessionEnd(presentCelebration(), true)
-  }
-
-  if (phase === "drill") {
+  if (phase === "drill")
     return (
       <DrillSession
         exercises={exercises}
         xpEach={DRILL_XP}
-        onExit={leave}
-        onFinish={handleFinish}
+        onExit={() => {
+          playSessionEnd(presentCelebration(), false)
+          setPhase("teach")
+        }}
+        onFinish={(result) => {
+          if (finished.current) return
+          finished.current = true
+          const bonus = state.completedLessonIds.includes(lesson.id) ? 0 : LESSON_BONUS
+          finishLesson(lesson.id)
+          setSummary({ ...result, xp: result.xp + bonus })
+          setPhase("done")
+          playSessionEnd(presentCelebration(), true)
+        }}
       />
     )
-  }
-
   if (phase === "done") {
-    const following = nextLesson(state.completedLessonIds.filter((id) => id !== lesson.id).concat(lesson.id))
+    const next = nextLesson(state.completedLessonIds)
     return (
-      <div className="flex min-h-full flex-col px-6 py-10">
-        <p className="text-sm font-extrabold tracking-[0.16em] text-flame uppercase">Lesson complete</p>
-        <h1 className="mt-2 font-display text-5xl text-ink">{lesson.title}</h1>
-        <p className="mt-4 text-lg font-extrabold text-ink">
-          {summary.correct} of {summary.total} on the first try
-          {" · "}
-          +{summary.xp + finishBonus} XP
+      <div className="finish">
+        <CheckCircle2 size={72} color="#0dba92" />
+        <small>Lesson complete</small>
+        <h1>{lesson.title}</h1>
+        <h2>+{summary.xp} XP</h2>
+        <p>
+          {summary.correct} of {summary.total} right on the first try.
         </p>
-        <p className="mt-2 font-bold text-ink/70">
-          {summary.correct === summary.total
-            ? "Clean round. The letters are getting familiar."
-            : "Anything you missed will wait in review."}
+        <p>
+          {summary.correct === summary.total ? "Perfect round!" : "Visit Practice to work on tricky sounds."}
         </p>
-        <div className="mt-auto grid gap-2 pt-8">
-          {following && following.id !== lesson.id ? (
-            <Button asChild className="h-14 rounded-2xl text-base font-extrabold">
-              <Link to={`/lesson/${following.id}`} onClick={() => { setPhase("intro"); setCardIndex(0); finished.current = false }}>
-                Next · {following.title}
-              </Link>
-            </Button>
-          ) : null}
-          <Button asChild variant="secondary" className="h-14 rounded-2xl text-base font-extrabold">
-            <Link to="/learn">Back to the path</Link>
-          </Button>
-        </div>
+        {next ? (
+          <Link className="action" to={"/lesson/" + next.id}>
+            Next up · {next.title}
+            <ArrowRight size={19} />
+          </Link>
+        ) : (
+          <Link className="action" to="/review">
+            Practice all lessons
+          </Link>
+        )}
+        <Link className="subaction" to="/">
+          Back home
+        </Link>
       </div>
     )
   }
-
-  if (phase === "teach") {
-    const card = cards[cardIndex]
-    const lastCard = cardIndex >= cards.length - 1
-    return (
-      <div className="flex min-h-full flex-col px-6 py-6">
-        <div className="flex items-center gap-3">
-          <Button type="button" variant="ghost" className="rounded-full font-extrabold" onClick={leave}>Close</Button>
-          <Progress value={((cardIndex + 1) / Math.max(cards.length, 1)) * 100} className="h-3 bg-[#f3e2d2]" />
-        </div>
-        {card?.kind === "concept" ? (
-          <article className="mt-6">
-            <p className="text-sm font-extrabold tracking-[0.16em] text-flame uppercase">How it fits</p>
-            <h1 className="mt-2 font-display text-4xl text-ink">{card.title}</h1>
-            <p className="mt-3 text-lg font-bold leading-snug text-ink/80">{card.body}</p>
-            {card.examples ? (
-              <ul className="mt-5 grid grid-cols-2 gap-2">
-                {card.examples.map((example) => (
-                  <li key={example.hangul} className="rounded-2xl bg-white px-3 py-3 shadow-sm">
-                    <p className="font-display text-4xl text-ink">{example.hangul}</p>
-                    <p className="text-sm font-bold text-muted-foreground">{example.caption}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {card.table ? (
-              <ul className="mt-5 divide-y divide-[#f0dcc8] overflow-hidden rounded-2xl bg-white">
-                {card.table.map((row) => (
-                  <li key={row.label} className="flex items-center justify-between px-3 py-2 font-bold">
-                    <span className="font-display text-lg">{row.label}</span>
-                    <span className="text-flame">{row.value}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </article>
-        ) : card?.kind === "jamo" ? (
-          <article className="mt-6 flex flex-1 flex-col items-center text-center">
-            <p className="self-start text-sm font-extrabold tracking-[0.16em] text-flame uppercase">New letter</p>
-            <p className="mt-2 font-display text-9xl leading-none text-ink">{card.jamo.char}</p>
-            <div className="mt-3">
-              <AudioButton text={card.jamo.char} label={`Play ${card.jamo.char}`} />
-            </div>
-            <p className="mt-4 font-sans text-4xl font-extrabold tracking-tight text-ink">{card.jamo.romanization}</p>
-            <p className="mt-1 text-lg font-extrabold text-flame">{card.jamo.hint}</p>
-            <p className="mt-4 text-left text-lg font-bold leading-snug text-ink/80">{card.jamo.detail}</p>
-            {card.example ? (
-              <div className="mt-5 w-full rounded-3xl bg-white px-4 py-4 text-left shadow-sm">
-                <p className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">A word</p>
-                <p className="font-display text-5xl text-ink">{card.example.hangul}</p>
-                <p className="font-extrabold text-ink">{card.example.romanization}</p>
-                <p className="font-bold text-muted-foreground">{card.example.meaning}</p>
-              </div>
-            ) : null}
-          </article>
-        ) : null}
-        <Button
-          type="button"
-          className="mt-8 h-14 w-full rounded-2xl text-base font-extrabold"
-          onClick={() => {
-            if (lastCard) setPhase("drill")
-            else setCardIndex((value) => value + 1)
-          }}
-        >
-          {lastCard ? "Practice" : "Got it"}
-        </Button>
-      </div>
-    )
-  }
-
+  const concept = index === 0 ? lesson.concept : null
+  const count = lesson.newJamo.length + Number(!!lesson.concept)
+  const last = index === count - 1
   return (
-    <div className="flex min-h-full flex-col px-6 py-8">
-      <p className="text-sm font-extrabold tracking-[0.16em] text-flame uppercase">{lesson.section}</p>
-      <h1 className="mt-2 font-display text-5xl text-ink">{lesson.title}</h1>
-      <p className="mt-3 text-lg font-bold text-ink/80">{lesson.blurb}</p>
-      <p className="mt-2 text-sm font-extrabold text-muted-foreground">About {lesson.minutes} minutes</p>
-      {lesson.newJamo.length > 0 ? (
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {lesson.newJamo.map((id) => {
-            const jamo = jamoById(id)
-            return (
-              <li key={id} className="rounded-2xl bg-white px-3 py-2 shadow-sm">
-                <span className="font-display text-3xl text-ink">{jamo.char}</span>
-                <span className="ml-2 text-sm font-extrabold text-muted-foreground">{jamo.romanization}</span>
-              </li>
-            )
-          })}
-        </ul>
-      ) : (
-        <ul className="mt-6 space-y-2">
-          {lesson.words.slice(0, 4).map((word) => (
-            <li key={word.hangul} className="rounded-2xl bg-white px-4 py-3 shadow-sm">
-              <span className="font-display text-2xl text-ink">{word.hangul}</span>
-              <span className="ml-2 font-extrabold text-muted-foreground">{word.meaning}</span>
-            </li>
+    <div className="study">
+      <div className="study-top">
+        <Link to="/" aria-label="Close lesson">
+          <X />
+        </Link>
+        <Progress value={(100 * (index + 1)) / count} className="h-3" />
+        <b>
+          {index + 1} / {count}
+        </b>
+      </div>
+      <small>
+        Lesson {lessonIndex(lesson.id) + 1} · {lesson.title}
+      </small>
+      {concept ? (
+        <article className="concept">
+          <h1>{concept.title}</h1>
+          <p>{concept.body}</p>
+          {concept.examples?.map((example) => (
+            <Example key={example.hangul} {...example} />
           ))}
-        </ul>
+          {concept.table?.map((row) => (
+            <div key={row.label} className="batchim">
+              <b lang="ko">{row.label}</b>
+              {row.value}
+            </div>
+          ))}
+        </article>
+      ) : (
+        <Letter letter={jamoById(lesson.newJamo[index - Number(!!lesson.concept)])} lesson={lesson} />
       )}
-      <div className="mt-auto grid gap-2 pt-8">
-        <Button
-          type="button"
-          className="h-14 rounded-2xl text-base font-extrabold"
-          onClick={() => setPhase(cards.length > 0 ? "teach" : "drill")}
-        >
-          Start
-        </Button>
-        <Button type="button" variant="ghost" className="h-12 rounded-2xl font-extrabold" onClick={() => navigate("/learn")}>
-          Not now
+      <div className="study-actions">
+        {index > 0 && (
+          <Button variant="secondary" aria-label="Previous card" onClick={() => setIndex(index - 1)}>
+            <ArrowLeft />
+          </Button>
+        )}
+        <Button onClick={() => (last ? setPhase("drill") : setIndex(index + 1))}>
+          {last ? "Start practice" : "Next"} <ArrowRight />
         </Button>
       </div>
     </div>
   )
-}
-
-type TeachCard =
-  | {
-      kind: "concept"
-      title: string
-      body: string
-      examples?: { hangul: string; caption: string }[]
-      table?: { label: string; value: string }[]
-    }
-  | { kind: "jamo"; jamo: Jamo; example?: { hangul: string; romanization: string; meaning: string } }
-
-function teachCards(lesson: Lesson): TeachCard[] {
-  const cards: TeachCard[] = []
-  if (lesson.concept) {
-    cards.push({
-      kind: "concept",
-      title: lesson.concept.title,
-      body: lesson.concept.body,
-      examples: lesson.concept.examples,
-      table: lesson.concept.table,
-    })
-  }
-  for (const id of lesson.newJamo) {
-    const jamo = jamoById(id)
-    const example = lesson.words.find((word) => jamoChars(word.hangul).includes(jamo.char))
-    cards.push({ kind: "jamo", jamo, example })
-  }
-  return cards
 }

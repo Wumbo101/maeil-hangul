@@ -155,7 +155,7 @@ describe("missed days", () => {
 })
 
 describe("milestones and freezes", () => {
-  it("celebrates 7, 30, and 100, and caps freezes at 2", () => {
+  it("celebrates milestones, and caps freezes at 2", () => {
     let streak = freshStreak()
     const milestones: number[] = []
     let awards = 0
@@ -168,7 +168,7 @@ describe("milestones and freezes", () => {
     }
     expect(streak.current).toBe(100)
     expect(streak.longest).toBe(100)
-    expect(milestones).toEqual([7, 30, 100])
+    expect(milestones).toEqual([3, 7, 14, 30, 60, 100])
     expect(streak.freezes).toBe(2)
     expect(awards).toBe(1)
   })

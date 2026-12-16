@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset"
 import { audioClips } from "@/data/audio-manifest"
 
 let player: HTMLAudioElement | null = null
@@ -12,24 +13,28 @@ export function hasClip(text: string): boolean {
 
 /** Bundled recording. Call this inside the tap handler so Safari keeps the gesture. */
 export function playPronunciation(text: string): void {
+  if (player) player.pause()
+  if (speechSupported() && window.speechSynthesis.speaking) window.speechSynthesis.cancel()
   if (!text || typeof Audio === "undefined") {
-    speakKorean(text)
+    speakKorean(audioClips[text]?.speak ?? text)
     return
   }
   const clip = audioClips[text]
   if (!clip) {
-    speakKorean(text)
+    speakKorean(audioClips[text]?.speak ?? text)
     return
   }
-  const url = `${import.meta.env.BASE_URL}audio/${clip.file}`
+  const url = asset("audio/" + clip.file)
   if (!player) {
     player = new Audio()
     player.volume = 1
-  } else player.pause()
+  }
   player.src = url
   const started = player.play()
   if (started) {
-    started.catch(() => speakKorean(clip.speak))
+    started.catch((error) => {
+      if (error.name !== "AbortError" && player?.getAttribute("src") === url) speakKorean(clip.speak)
+    })
   }
 }
 

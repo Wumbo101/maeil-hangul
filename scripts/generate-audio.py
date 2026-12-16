@@ -1,8 +1,7 @@
 """Generate Korean pronunciation mp3s for every lesson letter, syllable, and word.
 
 Uses Microsoft neural TTS (ko-KR-SunHiNeural) via edge-tts. Letters are spoken
-as their sound: vowels as the ㅇ syllable (ㅏ → 아), consonants with ㅡ (ㄱ → 그),
-and ㅇ as 응. Words and syllables are spoken as written.
+in examples. Vowels use initial ㅇ except ㅠ in 유리. Consonants use ㅏ (ㄱ → 가). Words and syllables are spoken as written.
 """
 
 from __future__ import annotations
@@ -40,7 +39,7 @@ def file_id(text: str) -> str:
 
 
 def load_jamo() -> list[tuple[str, str]]:
-    text = JAMO_TS.read_text()
+    text = JAMO_TS.read_text(encoding="utf-8")
     return re.findall(
         r'char: "([^"]+)",\s*romanization: "[^"]*",\s*kind: "(vowel|consonant)"',
         text,
@@ -48,7 +47,7 @@ def load_jamo() -> list[tuple[str, str]]:
 
 
 def load_hangul() -> list[str]:
-    text = LESSONS_TS.read_text()
+    text = LESSONS_TS.read_text(encoding="utf-8")
     return re.findall(r'hangul: "([^"]+)"', text)
 
 
@@ -57,11 +56,11 @@ def syllables_of(word: str) -> list[str]:
 
 
 def spoken_for_jamo(char: str, kind: str) -> str:
+    if char == "ㅠ":
+        return "유리"
     if kind == "vowel":
         return compose("ㅇ", char)
-    if char == "ㅇ":
-        return "응"
-    return compose(char, "ㅡ")
+    return compose(char, "ㅏ")
 
 
 def collect() -> dict[str, str]:
@@ -125,7 +124,7 @@ async def main() -> None:
         key: {"file": spoken_to_file[spoken], "speak": spoken}
         for key, spoken in sorted(clips.items())
     }
-    MANIFEST_JSON.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    MANIFEST_JSON.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["export const audioClips: Record<string, { file: string; speak: string }> = {"]
     for key, value in manifest.items():
         lines.append(
@@ -134,7 +133,7 @@ async def main() -> None:
         )
     lines.append("}")
     lines.append("")
-    MANIFEST_TS.write_text("\n".join(lines))
+    MANIFEST_TS.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {MANIFEST_JSON} and {MANIFEST_TS}")
 
 

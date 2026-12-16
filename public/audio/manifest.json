@@ -1,79 +1,79 @@
 {
   "ㄱ": {
-    "file": "adf8.mp3",
-    "speak": "그"
+    "file": "ac00.mp3",
+    "speak": "가"
   },
   "ㄲ": {
-    "file": "b044.mp3",
-    "speak": "끄"
+    "file": "ae4c.mp3",
+    "speak": "까"
   },
   "ㄴ": {
-    "file": "b290.mp3",
-    "speak": "느"
+    "file": "b098.mp3",
+    "speak": "나"
   },
   "ㄷ": {
-    "file": "b4dc.mp3",
-    "speak": "드"
+    "file": "b2e4.mp3",
+    "speak": "다"
   },
   "ㄸ": {
-    "file": "b728.mp3",
-    "speak": "뜨"
+    "file": "b530.mp3",
+    "speak": "따"
   },
   "ㄹ": {
-    "file": "b974.mp3",
-    "speak": "르"
+    "file": "b77c.mp3",
+    "speak": "라"
   },
   "ㅁ": {
-    "file": "bbc0.mp3",
-    "speak": "므"
+    "file": "b9c8.mp3",
+    "speak": "마"
   },
   "ㅂ": {
-    "file": "be0c.mp3",
-    "speak": "브"
+    "file": "bc14.mp3",
+    "speak": "바"
   },
   "ㅃ": {
-    "file": "c058.mp3",
-    "speak": "쁘"
+    "file": "be60.mp3",
+    "speak": "빠"
   },
   "ㅅ": {
-    "file": "c2a4.mp3",
-    "speak": "스"
+    "file": "c0ac.mp3",
+    "speak": "사"
   },
   "ㅆ": {
-    "file": "c4f0.mp3",
-    "speak": "쓰"
+    "file": "c2f8.mp3",
+    "speak": "싸"
   },
   "ㅇ": {
-    "file": "c751.mp3",
-    "speak": "응"
+    "file": "c544.mp3",
+    "speak": "아"
   },
   "ㅈ": {
-    "file": "c988.mp3",
-    "speak": "즈"
+    "file": "c790.mp3",
+    "speak": "자"
   },
   "ㅉ": {
-    "file": "cbd4.mp3",
-    "speak": "쯔"
+    "file": "c9dc.mp3",
+    "speak": "짜"
   },
   "ㅊ": {
-    "file": "ce20.mp3",
-    "speak": "츠"
+    "file": "cc28.mp3",
+    "speak": "차"
   },
   "ㅋ": {
-    "file": "d06c.mp3",
-    "speak": "크"
+    "file": "ce74.mp3",
+    "speak": "카"
   },
   "ㅌ": {
-    "file": "d2b8.mp3",
-    "speak": "트"
+    "file": "d0c0.mp3",
+    "speak": "타"
   },
   "ㅍ": {
-    "file": "d504.mp3",
-    "speak": "프"
+    "file": "d30c.mp3",
+    "speak": "파"
   },
   "ㅎ": {
-    "file": "d750.mp3",
-    "speak": "흐"
+    "file": "d558.mp3",
+    "speak": "하"
   },
   "ㅏ": {
     "file": "c544.mp3",
@@ -144,8 +144,8 @@
     "speak": "위"
   },
   "ㅠ": {
-    "file": "c720.mp3",
-    "speak": "유"
+    "file": "c720-b9ac.mp3",
+    "speak": "유리"
   },
   "ㅡ": {
     "file": "c73c.mp3",

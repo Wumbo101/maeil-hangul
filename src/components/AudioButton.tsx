@@ -1,5 +1,6 @@
 import { Volume2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { audioClips } from "@/data/audio-manifest"
 import { playPronunciation } from "@/lib/speech"
 
 export function AudioButton({ text, label }: { text: string; label?: string }) {
@@ -9,7 +10,8 @@ export function AudioButton({ text, label }: { text: string; label?: string }) {
       variant="outline"
       size="icon-lg"
       className="rounded-full"
-      aria-label={label ?? `Play ${text}`}
+      data-sfx="result"
+      aria-label={label ?? `Play ${audioClips[text]?.speak ?? text}`}
       onClick={() => playPronunciation(text)}
     >
       <Volume2 />

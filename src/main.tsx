@@ -1,6 +1,8 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import App from "./App.tsx"
+import "@fontsource-variable/nunito/index.css"
+import "@fontsource/jua/korean.css"
 import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
@@ -9,7 +11,7 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 )
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if (location.protocol !== "file:" && import.meta.env.PROD && "serviceWorker" in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller)
   let reloaded = false
   navigator.serviceWorker.addEventListener("controllerchange", () => {

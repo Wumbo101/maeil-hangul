@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from "react"
+import { audioClips } from "@/data/audio-manifest"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Progress } from "@/components/ui/progress"
 import { AudioButton } from "@/components/AudioButton"
 import { builtSyllable, type Exercise } from "@/lib/exercises"
@@ -47,7 +42,9 @@ export function DrillSession({
   onFinish: (summary: { correct: number; total: number; xp: number }) => void
 }) {
   const { recordAnswer, state } = useProgress()
-  const [queue, setQueue] = useState<Item[]>(() => exercises.map((exercise) => ({ exercise, misses: 0, graded: false })))
+  const [queue, setQueue] = useState<Item[]>(() =>
+    exercises.map((exercise) => ({ exercise, misses: 0, graded: false })),
+  )
   const [picked, setPicked] = useState<string | null>(null)
   const [slots, setSlots] = useState(() => emptySlots(exercises[0]))
   const [status, setStatus] = useState<"idle" | "correct" | "wrong">("idle")
@@ -55,6 +52,7 @@ export function DrillSession({
   const [xp, setXp] = useState(0)
   const [confirmExit, setConfirmExit] = useState(false)
   const [round, setRound] = useState(0)
+  const gradedThisRound = useRef(new Map<string, boolean>())
   const reported = useRef(false)
   const timer = useRef<number | null>(null)
 
@@ -89,6 +87,7 @@ export function DrillSession({
 
   function advance(correct: boolean) {
     clearTimer()
+    window.scrollTo(0, 0)
     setRound((value) => value + 1)
     setQueue((items) => {
       const [head, ...rest] = items
@@ -100,11 +99,19 @@ export function DrillSession({
 
   if (!current) return null
   const exercise = current.exercise
+  const sample = exercise.character && audioClips[exercise.character]?.speak
 
   function gradeFirst(correct: boolean) {
     if (!current.graded) {
       recordAnswer(
-        exercise.focusIds.map((id) => ({ id, correct })),
+        exercise.focusIds
+          .filter((id) => {
+            const previous = gradedThisRound.current.get(id)
+            if (previous === false || previous === correct) return false
+            gradedThisRound.current.set(id, correct)
+            return true
+          })
+          .map((id) => ({ id, correct })),
         correct ? xpEach : 0,
       )
       if (correct) {
@@ -152,24 +159,48 @@ export function DrillSession({
   const preview = exercise.build ? builtSyllable(slots.initial, slots.medial, slots.final) : null
 
   return (
-    <div className="flex min-h-full flex-col px-5 pt-4 pb-8">
+    <div className="drill flex min-h-full flex-col px-5 pt-4 pb-8">
       <div className="flex items-center gap-3">
-        <Button type="button" variant="ghost" size="icon" className="rounded-full" aria-label="Leave practice" onClick={() => setConfirmExit(true)}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          disabled={status === "correct"}
+          className="rounded-full"
+          aria-label="Leave practice"
+          onClick={() => setConfirmExit(true)}
+        >
           <X />
         </Button>
-        <Progress value={progress} className="h-3 flex-1 bg-[#f3e2d2]" />
+        <Progress value={progress} className="h-3 flex-1 bg-muted" />
         <span className="w-12 text-right text-sm font-extrabold text-flame">+{xp}</span>
       </div>
 
-      <p className="mt-6 text-sm font-extrabold tracking-[0.14em] text-muted-foreground uppercase">{exercise.prompt}</p>
+      <p className="mt-6 text-xl font-extrabold" aria-live="polite">
+        {exercise.prompt}
+      </p>
+      {exercise.kind === "sound-to-char" && (
+        <div className="mt-4">
+          <AudioButton text={clipText(exercise)} label="Play sound example" />
+        </div>
+      )}
       {exercise.kind !== "build" && exercise.note ? (
         <p className="mt-1 text-lg font-extrabold text-ink">{exercise.note}</p>
       ) : null}
 
       {exercise.kind !== "build" && exercise.character ? (
         <div className="mt-6 flex items-center justify-center gap-3">
-          <p className="font-display text-8xl leading-none text-ink">{exercise.character}</p>
-          <AudioButton text={exercise.character} />
+          <p
+            lang="ko"
+            className="question-char"
+            style={{ fontSize: "min(92px," + 66 / exercise.character.length + "vw)" }}
+          >
+            {exercise.character}
+          </p>
+          <div className="grid justify-items-center gap-1">
+            <AudioButton text={exercise.character} />
+            {sample && sample !== exercise.character && <span lang="ko">{sample}</span>}
+          </div>
         </div>
       ) : null}
 
@@ -177,7 +208,7 @@ export function DrillSession({
         <div className="mt-2">
           <div className="flex min-h-28 items-center justify-center gap-3">
             <p className="font-display text-7xl leading-none text-ink">{preview ?? "·"}</p>
-            {preview ? <AudioButton text={preview} /> : null}
+            {preview && audioClips[preview] ? <AudioButton text={preview} /> : null}
           </div>
           <p className="text-center text-base font-extrabold text-ink">
             {exercise.romanization}
@@ -209,7 +240,13 @@ export function DrillSession({
           ) : null}
         </div>
       ) : (
-        <div className={exercise.choices?.every((choice) => choice.hangul) ? "mt-8 grid grid-cols-2 gap-3" : "mt-6 grid grid-cols-1 gap-3"}>
+        <div
+          className={
+            exercise.choices?.every((choice) => choice.hangul)
+              ? "mt-8 grid grid-cols-2 gap-3"
+              : "mt-6 grid grid-cols-1 gap-3"
+          }
+        >
           {exercise.choices?.map((choice) => {
             const isAnswer = status !== "idle" && choice.id === exercise.answerId
             const isWrong = status === "wrong" && picked === choice.id && !isAnswer
@@ -230,9 +267,21 @@ export function DrillSession({
                 ].join(" ")}
               >
                 <span className="flex flex-col items-start gap-0.5">
-                  <span className={choice.hangul ? "font-display text-6xl leading-none" : "text-lg font-extrabold"}>{choice.title}</span>
+                  <span
+                    className={
+                      choice.hangul ? "font-display text-6xl leading-none" : "text-lg font-extrabold"
+                    }
+                  >
+                    {choice.title}
+                  </span>
                   {choice.detail ? (
-                    <span className={isAnswer || isWrong ? "text-sm font-bold text-white/90" : "text-sm font-bold text-muted-foreground"}>
+                    <span
+                      className={
+                        isAnswer || isWrong
+                          ? "text-sm font-bold text-white/90"
+                          : "text-sm font-bold text-muted-foreground"
+                      }
+                    >
                       {choice.detail}
                     </span>
                   ) : null}
@@ -244,21 +293,37 @@ export function DrillSession({
       )}
 
       {status === "correct" ? (
-        <p className="mt-5 rounded-2xl bg-[#e5f6ea] px-4 py-3 font-extrabold text-[#146c38]">
+        <p role="status" className="mt-5 rounded-2xl bg-[#e5f6ea] px-4 py-3 font-extrabold text-[#146c38]">
           {current.misses === 0 ? `That's it. +${xpEach} XP` : "Got it."}
         </p>
       ) : null}
       {status === "wrong" ? (
-        <div className="mt-5 rounded-2xl bg-[#fde8e6] px-4 py-3">
+        <div
+          role="alert"
+          ref={(node) => {
+            node?.scrollIntoView({ block: "nearest" })
+          }}
+          className="mt-5 rounded-2xl bg-[#fde8e6] px-4 py-3"
+        >
           <p className="font-extrabold text-[#9f1d2c]">{exercise.explain}</p>
-          <Button type="button" className="mt-3 h-12 w-full rounded-2xl font-extrabold" onClick={() => advance(false)}>
+          <Button
+            type="button"
+            className="mt-3 h-12 w-full rounded-2xl font-extrabold"
+            onClick={() => advance(false)}
+          >
             Continue
           </Button>
         </div>
       ) : null}
 
       {exercise.kind === "build" && status === "idle" ? (
-        <Button type="button" data-sfx="result" className="mt-6 h-14 w-full rounded-2xl text-base font-extrabold" disabled={!buildReady} onClick={checkBuild}>
+        <Button
+          type="button"
+          data-sfx="result"
+          className="mt-6 h-14 w-full rounded-2xl text-base font-extrabold"
+          disabled={!buildReady}
+          onClick={checkBuild}
+        >
           Check
         </Button>
       ) : null}
@@ -268,11 +333,18 @@ export function DrillSession({
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">Leave this round?</DialogTitle>
             <DialogDescription>
-              XP you already earned stays. This lesson is only marked complete if you finish it.
+              You’ll keep the XP you earned. This round will start over next time.
             </DialogDescription>
           </DialogHeader>
-          <Button type="button" className="h-12 rounded-2xl font-extrabold" onClick={onExit}>Leave</Button>
-          <Button type="button" variant="ghost" className="h-12 rounded-2xl font-extrabold" onClick={() => setConfirmExit(false)}>
+          <Button type="button" className="h-12 rounded-2xl font-extrabold" onClick={onExit}>
+            Leave
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-12 rounded-2xl font-extrabold"
+            onClick={() => setConfirmExit(false)}
+          >
             Keep going
           </Button>
         </DialogContent>
@@ -299,7 +371,7 @@ function SlotBank({
   return (
     <div className="mt-4">
       <p className="mb-2 text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
-      <div className="flex flex-wrap gap-2">
+      <div className="slots flex flex-wrap gap-2">
         {choices.map((choice) => {
           const selected = value === choice
           return (
