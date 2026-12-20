@@ -15,7 +15,7 @@ def tone(freq: float, t: float, decay: float = 8.0) -> float:
     return math.sin(2 * math.pi * freq * t) * math.exp(-decay * t)
 
 
-def write(name: str, samples: list[float], peak: float = 0.8) -> None:
+def write(name: str, samples: list[float], peak: float = 0.8, *, rounded: bool = False) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     loudest = max(abs(sample) for sample in samples) or 1
     path = OUT / name
@@ -26,7 +26,7 @@ def write(name: str, samples: list[float], peak: float = 0.8) -> None:
         frames = bytearray()
         for sample in samples:
             value = max(-1.0, min(1.0, sample / loudest * peak))
-            frames += struct.pack("<h", int(value * 32767))
+            frames += struct.pack("<h", round(value * 32767) if rounded else int(value * 32767))
         handle.writeframes(frames)
     print(name, len(samples), path.stat().st_size)
 
@@ -89,16 +89,19 @@ def finish(samples: list[float], tail: float) -> list[float]:
 
 
 def tap() -> list[float]:
-    # A round pluck with a quick pitch drop, soft octave and a short wooden knock.
-    samples = render(0.125)
+    """Pixel Jump: two short, saturated arcade notes a fifth apart."""
+    def pulse(t: float, frequency: float, decay: float, drive: float) -> float:
+        if t <= 0:
+            return 0.0
+        attack = 1 - math.exp(-2200 * t)
+        return math.tanh(drive * math.sin(math.tau * frequency * t)) * math.exp(-decay * t) * attack
+
+    samples = [0.0] * round(SR * 0.151)
     for i in range(len(samples)):
         t = i / SR
-        phase = math.tau * (440 * t + 5.1 * (1 - math.exp(-105 * t)))
-        pop = math.sin(phase) + 0.18 * math.sin(2 * phase) * math.exp(-41 * t)
-        body = 0.32 * tone(294, t, 52) + 0.13 * tone(1410, t, 125)
-        attack = 1 - math.exp(-1300 * t)
-        fade = min(1.0, (len(samples) - 1 - i) / (0.012 * SR))
-        samples[i] = attack * fade * (pop * math.exp(-44 * t) + body)
+        notes = pulse(t, 987.77, 55, 2.4) + 0.86 * pulse(t - 0.038, 1479.98, 35, 2.1)
+        fade = min(1.0, (len(samples) - 1 - i) / (0.014 * SR))
+        samples[i] = math.tanh(notes) * (1 - math.exp(-3100 * t)) * (0.5 - 0.5 * math.cos(math.pi * fade))
     return samples
 
 
@@ -159,7 +162,7 @@ def streak(milestone: bool = False) -> list[float]:
 
 
 def main() -> None:
-    write("tap.wav", tap(), 0.43)
+    write("tap.wav", tap(), 0.13166391849595352, rounded=True)
     write("correct.wav", correct(), 0.52)
     write("correct-three.wav", correct(69), 0.51)
     write("correct-five.wav", correct(72), 0.50)
