@@ -6,12 +6,19 @@ import { LESSONS, nextLesson } from "@/data/lessons"
 import { DrillSession } from "@/components/DrillSession"
 import { AudioButton } from "@/components/AudioButton"
 import { audioClips } from "@/data/audio-manifest"
-import { buildLessonExercises, buildReviewExercises, type Exercise } from "@/lib/exercises"
+import {
+  practice,
+  type Mode,
+  buildLessonExercises,
+  buildReviewExercises,
+  type Exercise,
+} from "@/lib/exercises"
 import { hashSeed, mulberry32, shuffle } from "@/lib/rng"
 import { useProgress } from "@/lib/progress"
 import { upcomingCards, type SrsCard } from "@/lib/srs"
 import { REVIEW_XP } from "@/lib/streak"
 import { playSessionEnd } from "@/lib/sfx"
+import { playPronunciation } from "@/lib/speech"
 import { romanize } from "@/lib/hangul"
 
 function cardText(card: SrsCard) {
@@ -23,21 +30,27 @@ function cardText(card: SrsCard) {
   const word = LESSONS.flatMap((l) => [...l.words, ...l.builds]).find((w) => w.hangul === id)
   return {
     hangul: id,
-    detail:
-      (word && "romanization" in word ? word.romanization : romanize(id)) +
-      (word ? " · " + word.meaning : ""),
+    detail: word?.meaning ?? romanize(id),
   }
 }
 
 export function ReviewPage() {
-  const { state, today, due, presentCelebration } = useProgress()
+  const { state, today, due, presentCelebration, finishDaily } = useProgress()
+  const [mode, setMode] = useState<Mode | null>(null)
   const [round, setRound] = useState<Exercise[] | null>(null)
   const [summary, setSummary] = useState<{ correct: number; total: number; xp: number } | null>(null)
   const upcoming = upcomingCards(state.cards, today)
   const lessons = LESSONS.filter((l) => state.completedLessonIds.includes(l.id))
   if (!lessons.length) lessons.push(LESSONS[0])
   const next = nextLesson(state.completedLessonIds)
+  function challenge(m: Mode) {
+    setMode(m)
+    setRound(practice(m, lessons, state.cards, hashSeed(m === "daily" ? today : String(Date.now()))))
+    setSummary(null)
+    window.scrollTo(0, 0)
+  }
   function start(review: boolean) {
+    setMode(null)
     const seed = hashSeed(today + ":" + state.xp + ":" + Date.now())
     const pool = review
       ? buildReviewExercises(due, seed, next ? LESSONS.indexOf(next) : LESSONS.length - 1)
@@ -53,6 +66,7 @@ export function ReviewPage() {
     return (
       <div className="session practice-round">
         <DrillSession
+          speed={mode === "speed"}
           exercises={round}
           xpEach={REVIEW_XP}
           onExit={() => {
@@ -61,6 +75,7 @@ export function ReviewPage() {
           }}
           onFinish={(result) => {
             playSessionEnd(presentCelebration(), true)
+            if (mode === "daily") finishDaily()
             setSummary(result)
             setRound(null)
             window.scrollTo(0, 0)
@@ -73,10 +88,67 @@ export function ReviewPage() {
       <h1>Practice</h1>
       {summary && (
         <div className="review-nudge" role="status">
+          {mode === "speed" ? "30s sprint · " : mode === "daily" ? "Daily challenge · " : ""}
           {summary.correct} of {summary.total} right on the first try · +{summary.xp} XP{" "}
           <Link to="/">Home →</Link>
         </div>
       )}
+      <section className="panel">
+        <h2>
+          <Timer />
+          Daily challenge
+        </h2>
+        <p>
+          {state.dailyRound === today
+            ? "✓ Completed today. Come back tomorrow for a new mix."
+            : "Eight questions from your path. A new mix every day."}
+        </p>
+        <button className="action" onClick={() => challenge("daily")}>
+          {state.dailyRound === today ? "Play again" : "Start daily challenge"} <ArrowRight size={19} />
+        </button>
+        <div className="modes">
+          {(
+            [
+              ["listen", "Listening", "Hear it and tap the answer"],
+              ["speed", "30-second sprint", "How many can you get right?"],
+              ["adaptive", "Weak letters", "Five picks based on your results"],
+            ] as const
+          ).map(([key, label, sub]) => (
+            <button key={key} onClick={() => challenge(key)}>
+              <span>
+                {label}
+                <small>{sub}</small>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="panel">
+        <h2>
+          <Layers />
+          Letter mastery
+        </h2>
+        <p>Three correct rounds in a row earn a gold star. Tap a letter to listen.</p>
+        <div className="mastery">
+          {LESSONS.flatMap((l) => l.newJamo).map((id) => {
+            const j = jamoById(id),
+              card = state.cards["jamo:" + id],
+              level = Math.min(3, card?.streak ?? 0)
+            return (
+              <button
+                key={id}
+                onClick={() => playPronunciation(j.char)}
+                aria-label={j.char + " level " + level + " of 3"}
+                data-level={level}
+              >
+                {j.char}
+                <small>{level === 3 ? "★" : level + "/3"}</small>
+              </button>
+            )
+          })}
+        </div>
+      </section>
       <section className="panel">
         <h2>
           <Timer />
@@ -138,7 +210,7 @@ export function ReviewPage() {
           Sound library
         </h2>
         <p>Tap to hear an example. Consonants pair with ㅏ. English sounds are approximate.</p>
-        {LESSONS.map((l) => (
+        {LESSONS.filter((l) => !l.boss).map((l) => (
           <details key={l.id}>
             <summary>
               <Layers size={17} />
@@ -161,7 +233,8 @@ export function ReviewPage() {
               <div className="sample" key={w.hangul}>
                 <span>
                   <b lang="ko">{w.hangul}</b>
-                  {w.romanization} · {w.meaning}
+                  {l.id.startsWith("reading-") ? "" : w.romanization + " · "}
+                  {w.meaning}
                 </span>
                 <AudioButton text={w.hangul} />
               </div>

@@ -21,6 +21,9 @@ export type ConceptCard = {
 }
 
 export type Lesson = {
+  boss?: boolean
+  listening?: boolean
+  sprint?: boolean
   id: string
   section: string
   title: string
@@ -33,7 +36,9 @@ export type Lesson = {
   builds: BuildTarget[]
 }
 
-export const LESSONS: Lesson[] = [
+import { sets } from "./sets"
+import { romanize } from "../lib/hangul"
+const originals: Lesson[] = [
   {
     id: "four-vowels",
     section: "Vowels",
@@ -384,7 +389,7 @@ export const LESSONS: Lesson[] = [
     newJamo: [],
     concept: {
       title: "You can read this",
-      body: "Letters can change sound between blocks. In 감사합니다, ㅂ before ㄴ sounds like ㅁ, so you hear [감사함니다]. In 학교, the second ㄱ sounds tense [학꾜] even though the romanization is hakgyo.",
+      body: "Letters can change sound between blocks. In 감사합니다, ㅂ before ㄴ sounds like ㅁ, so you hear [감사함니다]. In 학교, the second ㄱ sounds tense [학꾜].",
       examples: [
         { hangul: "감사합니다", caption: "gamsahamnida · thank you" },
         { hangul: "학교", caption: "hakgyo · school" },
@@ -415,6 +420,64 @@ export const LESSONS: Lesson[] = [
   },
 ]
 
+const stages = ["Beginner", "Foundations", "Intermediate", "Advanced", "Reading", "Mastery"]
+const anchors = [1, 2, 3, 4, 6, 7, 8, 9, 13, 14, 21, 31, 41]
+const checkpoints = [
+  "First sounds",
+  "Letter mix",
+  "Vowel pairs",
+  "Block reader",
+  "Final sounds",
+  "Sound changes",
+  "Tense sounds",
+  "Sound detective",
+  "Out and about",
+  "Everyday reading",
+  "Quick recognition",
+  "Final challenge",
+]
+export const LESSONS: Lesson[] = Array.from({ length: 60 }, (_, i) => {
+  const n = i + 1,
+    section = stages[Math.floor(i / 10)]
+  const original = originals[anchors.indexOf(n)]
+  if (original) return { ...original, section }
+  const base = { section, minutes: 4, newJamo: [], builds: [] }
+  if (n % 5 === 0) {
+    const body =
+      "Score at least 8 out of 10 on your first tries to unlock the next step. Questions cover the previous four lessons. You can retry as often as you like."
+    return {
+      ...base,
+      id: "boss-" + n,
+      boss: true,
+      title: "Boss · " + checkpoints[n / 5 - 1],
+      hero: "★",
+      blurb: body,
+      concept: { title: "Ready for the challenge?", body },
+      words: [],
+    }
+  }
+  const [, title, blurb, list] = sets.find((row) => row.startsWith(n + "|"))!.split("|")
+  const words = list.split(" ").map((pair) => {
+    const [hangul, meaning] = pair.replaceAll("_", " ").split("=")
+    return { hangul, meaning, romanization: romanize(hangul) }
+  })
+  const sprint = [52, 54, 57].includes(n)
+  return {
+    ...base,
+    id: "reading-" + n,
+    title,
+    blurb,
+    hero: words[0].hangul[0],
+    concept: {
+      title,
+      body: blurb + (sprint ? " Try to finish in 45 seconds. Take longer if you need to." : ""),
+    },
+    words,
+    sprint,
+    listening: [27, 28, 29, 32, 34, 37, 38, 51, 53, 56, 58, 59].includes(n),
+  }
+})
+
 export function lessonById(id: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.id === id)
 }
@@ -438,8 +501,7 @@ export function taughtChars(throughIndex: number): Set<string> {
 export function isLessonUnlocked(completedIds: readonly string[], lessonId: string): boolean {
   const index = lessonIndex(lessonId)
   if (index < 0) return false
-  if (index === 0) return true
-  return completedIds.includes(LESSONS[index - 1].id)
+  return completedIds.includes(lessonId) || nextLesson(completedIds)?.id === lessonId
 }
 
 export function nextLesson(completedIds: readonly string[]): Lesson | null {

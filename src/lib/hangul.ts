@@ -103,6 +103,7 @@ export function isValidFinal(char: string): boolean {
 
 /** Revised Romanization for a word, including 연음 onto a following vowel. */
 export function romanize(hangul: string): string {
+  if(hangul.includes(" "))return hangul.split(" ").map(romanize).join(" ")
   const syllables = [...hangul].map((char) => {
     const parts = decomposeSyllable(char)
     if (!parts) throw new Error(`Not a Hangul syllable: ${char}`)
@@ -153,7 +154,7 @@ export function jamoChars(hangul: string): string[] {
     const parts = decomposeSyllable(char)
     if (!parts) continue
     chars.push(parts.initial, parts.medial)
-    if (parts.final) chars.push(parts.final)
+    if (parts.final) chars.push(...(parts.final==="ㅀ"?["ㄹ","ㅎ"]:[parts.final]))
   }
   return chars
 }

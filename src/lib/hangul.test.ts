@@ -82,7 +82,7 @@ describe("curriculum", () => {
           expect(known.has(char), `${lesson.id} uses untaught ${char} in ${hangul}`).toBe(true)
           expect(jamoByChar(char), char).toBeDefined()
         }
-        for (const syllable of hangul) {
+        for (const syllable of hangul.replaceAll(" ", "")) {
           const parts = decomposeSyllable(syllable)
           expect(parts, syllable).not.toBeNull()
           expect(composeSyllable(parts!.initial, parts!.medial, parts!.final)).toBe(syllable)

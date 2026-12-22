@@ -27,6 +27,7 @@ type ProgressApi = {
   today: string
   due: SrsCard[]
   celebration: Celebration | null
+  finishDaily: () => void
   setSound: (on: boolean) => void
   setEffects: (on: boolean) => void
   reset: () => void
@@ -158,6 +159,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       today,
       due: selectDue(state.cards, today),
       celebration,
+      finishDaily: () => setState((prev) => ({ ...prev, dailyRound: today })),
       setSound: (on) => setState((prev) => ({ ...prev, sound: on })),
       setEffects: (on) => setState((prev) => ({ ...prev, effects: on })),
       reset: () => {

@@ -58,6 +58,11 @@ export function PathList({ preview = false }: { preview?: boolean }) {
           )
           return (
             <li key={lesson.id}>
+              {!preview && i % 10 === 0 && (
+                <h2 className="my-4 text-lg font-extrabold">
+                  {i / 10 + 1} · {lesson.section}
+                </h2>
+              )}
               {open ? (
                 <Link
                   className={"path-row " + (current ? "current" : "done")}

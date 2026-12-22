@@ -182,7 +182,7 @@ export function Quests() {
 }
 function DailyWord() {
   const { today } = useProgress()
-  const words = LESSONS.flatMap((l) => l.words)
+  const words = LESSONS.filter((l) => !l.id.startsWith("reading-")).flatMap((l) => l.words)
   const word = words[daysBetween("2000-01-01", today) % words.length]
   return (
     <section className="panel word">

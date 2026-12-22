@@ -81,6 +81,9 @@ def collect() -> dict[str, str]:
         clips.setdefault(hangul, hangul)
         for syllable in syllables_of(hangul):
             clips.setdefault(syllable, syllable)
+    for word in re.findall(r"([가-힣_]+)=", (ROOT / "src/data/sets.ts").read_text(encoding="utf-8")):
+        phrase = word.replace("_", " ")
+        clips[phrase] = phrase
     return clips
 
 

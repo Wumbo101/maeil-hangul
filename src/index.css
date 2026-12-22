@@ -1740,3 +1740,74 @@ aside {
 .dark [data-slot="dialog-overlay"] {
   background: #0708129c;
 }
+
+.modes button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 850;
+}
+.modes small {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 650;
+  font-size: 14px;
+}
+.modes svg {
+  color: var(--link);
+}
+.mastery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  gap: 8px;
+}
+.mastery button {
+  border-radius: 14px;
+  background: var(--inset);
+  padding: 6px;
+  font:
+    26px Jua,
+    sans-serif;
+}
+.mastery small {
+  display: block;
+  color: var(--muted-foreground);
+  font:
+    800 13px Nunito,
+    sans-serif;
+}
+.mastery [data-level="3"] {
+  background: #ffe5a2;
+  color: #63380a;
+}
+.mastery [data-level="3"] small {
+  color: #935306;
+}
+.mastery button:hover,
+.modes button:hover {
+  background: var(--secondary);
+  color: var(--link);
+}
+.sample b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.drill [aria-label="Play challenge"] {
+  width: 74px;
+  height: 74px;
+  background: var(--secondary);
+}
+.drill [aria-label="Play challenge"] svg {
+  width: 32px;
+  height: 32px;
+}
+.drill [data-testid="choice"] {
+  min-width: 0;
+}
+.drill [data-testid="choice"] span {
+  max-width: 100%;
+}

@@ -14,6 +14,8 @@ import { jamoById } from "@/data/jamo"
 type Item = { exercise: Exercise; misses: number; graded: boolean }
 
 function clipText(exercise: Exercise): string {
+  if (exercise.listen) return exercise.listen
+  if (exercise.kind === "match") return exercise.answerId ?? ""
   if (exercise.character) return exercise.character
   if (exercise.answerId) {
     try {
@@ -32,11 +34,15 @@ function emptySlots(exercise: Exercise | undefined) {
 
 export function DrillSession({
   exercises,
+  speed = false,
+  sprint = false,
   xpEach,
   onExit,
   onFinish,
 }: {
   exercises: Exercise[]
+  speed?: boolean
+  sprint?: boolean
   xpEach: number
   onExit: () => void
   onFinish: (summary: { correct: number; total: number; xp: number }) => void
@@ -57,6 +63,13 @@ export function DrillSession({
   const reported = useRef(false)
   const timer = useRef<number | null>(null)
 
+  const [seconds, setSeconds] = useState(speed ? 30 : 45)
+  useEffect(() => {
+    if (!speed && !sprint) return
+    const end = Date.now() + (speed ? 30000 : 45000)
+    const interval = setInterval(() => setSeconds(Math.max(0, Math.ceil((end - Date.now()) / 1000))), 200)
+    return () => clearInterval(interval)
+  }, [speed, sprint])
   const current = queue[0]
   const questionKey = `${current?.exercise.id ?? ""}:${round}`
   const [seenKey, setSeenKey] = useState(questionKey)
@@ -76,10 +89,14 @@ export function DrillSession({
   }, [])
 
   useEffect(() => {
-    if (queue.length > 0 || reported.current) return
+    if ((queue.length > 0 && (!speed || seconds > 0)) || reported.current) return
     reported.current = true
-    onFinish({ correct: firstCorrect, total, xp })
-  }, [firstCorrect, onFinish, queue.length, total, xp])
+    onFinish({
+      correct: firstCorrect,
+      total: speed ? total - queue.length + Number(!!current?.graded) : total,
+      xp,
+    })
+  }, [firstCorrect, onFinish, queue.length, total, xp, current, seconds, speed])
 
   function clearTimer() {
     if (timer.current) window.clearTimeout(timer.current)
@@ -93,7 +110,7 @@ export function DrillSession({
     setQueue((items) => {
       const [head, ...rest] = items
       if (!head) return items
-      if (correct || head.misses >= 2) return rest
+      if (speed || correct || head.misses >= 2) return rest
       return [...rest, head]
     })
   }
@@ -123,7 +140,7 @@ export function DrillSession({
     correctRun.current = correct ? correctRun.current + 1 : 0
     if (correct) {
       playCorrect(correctRun.current)
-      if (state.sound) playPronunciation(clipText(exercise))
+      if (state.sound && !speed) playPronunciation(clipText(exercise))
     } else playWrong()
     setQueue((items) =>
       items.map((item, index) =>
@@ -141,7 +158,7 @@ export function DrillSession({
       const syllables = (audioClips[text]?.speak ?? text).length
       delay = syllables <= 1 ? 900 : syllables <= 3 ? 1100 : 1250
     }
-    timer.current = window.setTimeout(() => advance(true), delay)
+    timer.current = window.setTimeout(() => advance(true), speed ? 300 : delay)
   }
 
   function answerChoice(id: string) {
@@ -151,6 +168,7 @@ export function DrillSession({
     gradeFirst(correct)
     setStatus(correct ? "correct" : "wrong")
     if (correct) advanceAfterFeedback()
+    else if (speed) timer.current = window.setTimeout(() => advance(false), 850)
   }
 
   function checkBuild() {
@@ -181,13 +199,20 @@ export function DrillSession({
         >
           <X />
         </Button>
-        <Progress value={progress} className="h-3 flex-1 bg-muted" />
+        {(speed || sprint) && <b>{seconds ? seconds + "s" : "Keep going"}</b>}
+        <Progress value={speed ? (seconds / 30) * 100 : progress} className="h-3 flex-1 bg-muted" />
         <span className="w-12 text-right text-sm font-extrabold text-flame">+{xp}</span>
       </div>
 
       <p className="mt-6 text-xl font-extrabold" aria-live="polite">
         {exercise.prompt}
       </p>
+      {exercise.listen && (
+        <div className="flex items-center gap-4 mt-5">
+          <AudioButton text={exercise.listen} label="Play challenge" />
+          <b>Tap to listen</b>
+        </div>
+      )}
       {exercise.kind === "sound-to-char" && (
         <div className="mt-4">
           <AudioButton text={clipText(exercise)} label="Play sound example" />
@@ -277,6 +302,16 @@ export function DrillSession({
               >
                 <span className="flex flex-col items-start gap-0.5">
                   <span
+                    lang={choice.hangul ? "ko" : undefined}
+                    style={
+                      choice.hangul && choice.title.length > 1
+                        ? {
+                            fontSize: "clamp(19px," + 30 / choice.title.length + "vw,36px)",
+                            lineHeight: 1.3,
+                            overflowWrap: "anywhere",
+                          }
+                        : undefined
+                    }
                     className={
                       choice.hangul ? "font-display text-6xl leading-none" : "text-lg font-extrabold"
                     }
@@ -302,7 +337,10 @@ export function DrillSession({
       )}
 
       {status === "correct" ? (
-        <p role="status" className="mt-5 rounded-2xl bg-[#e5f6ea] dark:bg-[#15392f] dark:text-[#8df2bc] px-4 py-3 font-extrabold text-[#146c38]">
+        <p
+          role="status"
+          className="mt-5 rounded-2xl bg-[#e5f6ea] dark:bg-[#15392f] dark:text-[#8df2bc] px-4 py-3 font-extrabold text-[#146c38]"
+        >
           {current.misses === 0 ? `That's it. +${xpEach} XP` : "Got it."}
         </p>
       ) : null}
@@ -315,13 +353,15 @@ export function DrillSession({
           className="mt-5 rounded-2xl bg-[#fde8e6] dark:bg-[#472332] px-4 py-3"
         >
           <p className="font-extrabold text-[#9f1d2c] dark:text-[#ffafba]">{exercise.explain}</p>
-          <Button
-            type="button"
-            className="mt-3 h-12 w-full rounded-2xl font-extrabold"
-            onClick={() => advance(false)}
-          >
-            Continue
-          </Button>
+          {!speed && (
+            <Button
+              type="button"
+              className="mt-3 h-12 w-full rounded-2xl font-extrabold"
+              onClick={() => advance(false)}
+            >
+              Continue
+            </Button>
+          )}
         </div>
       ) : null}
 

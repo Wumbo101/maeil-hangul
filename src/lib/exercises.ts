@@ -22,7 +22,8 @@ export type BuildSpec = {
 
 export type Exercise = {
   id: string
-  kind: "char-to-sound" | "sound-to-char" | "build" | "read"
+  listen?: string
+  kind: "listen" | "match" | "char-to-sound" | "sound-to-char" | "build" | "read"
   prompt: string
   note?: string
   character?: string
@@ -187,6 +188,57 @@ function takeBalanced(items: Exercise[], count: number, rng: () => number, newLe
   return shuffle(picked, rng).slice(0, count)
 }
 
+function match(word: Vocab, words: Vocab[], rng: () => number, id: string, listen = false): Exercise {
+  const reverse = listen || rng() < 0.5
+  const options = pickChoices(
+    word.hangul,
+    words.filter((w) => w.meaning !== word.meaning).map((w) => w.hangul),
+    4,
+    rng,
+  )
+  return {
+    id,
+    kind: listen ? "listen" : "match",
+    prompt: listen
+      ? "Which one do you hear?"
+      : reverse
+        ? "Find the Korean for “" + word.meaning + "”"
+        : "What does this mean?",
+    character: reverse ? undefined : word.hangul,
+    listen: listen ? word.hangul : undefined,
+    meaning: word.meaning,
+    choices: options.map((h) => ({
+      id: h,
+      title: reverse ? h : words.find((w) => w.hangul === h)!.meaning,
+      hangul: reverse,
+    })),
+    answerId: word.hangul,
+    explain: word.hangul + " · " + word.meaning,
+    focusIds: [wordCardId(word.hangul)],
+  }
+}
+
+function hearLetter(j: Jamo, pool: Jamo[], rng: () => number, id: string): Exercise {
+  const similar = ["ㅐㅔ", "ㅒㅖ", "ㅚㅙㅞ", "ㅏㅇ"]
+  const options = sameKindFirst(
+    j,
+    pool.filter((k) => !similar.some((group) => group.includes(j.char) && group.includes(k.char))),
+    rng,
+    4,
+  )
+  return {
+    id,
+    kind: "listen",
+    prompt: "Which letter do you hear?",
+    note: j.kind === "consonant" ? "Listen to the start of the example." : "Listen for the vowel.",
+    listen: j.char,
+    choices: options.map((k) => ({ id: k.id, title: k.char, hangul: true })),
+    answerId: j.id,
+    explain: "The example uses " + j.char + ".",
+    focusIds: [jamoCardId(j.id)],
+  }
+}
+
 export function buildLessonExercises(lesson: Lesson, attempt: number): Exercise[] {
   const index = lessonIndex(lesson.id)
   const pool = learnedJamo(index)
@@ -194,6 +246,18 @@ export function buildLessonExercises(lesson: Lesson, attempt: number): Exercise[
   const made: Exercise[] = []
   let n = 0
   const nextId = (kind: string) => `${lesson.id}-${kind}-${n++}`
+
+  if (lesson.boss) {
+    const recent = LESSONS.slice(index - 4, index).map((l) => shuffle(buildLessonExercises(l, attempt), rng))
+    return shuffle([0, 1, 2].flatMap((i) => recent.map((row) => row[i])).slice(0, 10), rng)
+  }
+  if (lesson.id.startsWith("reading-") || lesson.id === "real-words") {
+    return shuffle(lesson.words, rng)
+      .slice(0, 10)
+      .map((w, i) =>
+        match(w, lesson.words, rng, nextId("word"), lesson.listening || (!lesson.sprint && i % 4 === 3)),
+      )
+  }
 
   for (const id of lesson.newJamo) {
     const jamo = jamoById(id)
@@ -205,10 +269,14 @@ export function buildLessonExercises(lesson: Lesson, attempt: number): Exercise[
     made.push(buildExercise(target, pool, rng, nextId("build")))
   }
 
-  const earlierWords = LESSONS.slice(0, index).flatMap((item) => item.words)
+  const earlierWords = LESSONS.slice(0, Math.min(index, 10)).flatMap((item) => item.words)
   const bank = readingPool([...lesson.words, ...earlierWords], pool, rng)
   for (const word of lesson.words) {
-    made.push(readExercise(word, bank, rng, nextId("read")))
+    made.push(
+      index >= 10
+        ? match(word, lesson.words, rng, nextId("match"))
+        : readExercise(word, bank, rng, nextId("read")),
+    )
   }
 
   let picked = takeBalanced(made, Math.max(8, lesson.newJamo.length + 2), rng, lesson.newJamo)
@@ -249,7 +317,7 @@ export function buildReviewExercises(
   const rng = mulberry32(hashSeed(`review:${attempt}:${cards.map((card) => card.id).join(",")}`))
   const pool = learnedJamo(throughIndex)
   const allWords = LESSONS.slice(0, throughIndex + 1).flatMap((lesson) => lesson.words)
-  const bank = readingPool(allWords, pool, rng)
+  const source = LESSONS.filter((l) => l.words.length >= 4)
   const made: Exercise[] = []
   let n = 0
 
@@ -269,12 +337,45 @@ export function buildReviewExercises(
       }
       const word = wordByHangul(hangul) ?? allWords.find((item) => item.hangul === hangul)
       if (word && card.id.startsWith("word:")) {
-        made.push(readExercise(word, bank, rng, `review-read-${n++}`))
+        made.push(
+          match(
+            word,
+            source.find((l) => l.words.some((w) => w.hangul === hangul))?.words ??
+              allWords.concat(LESSONS[3].words),
+            rng,
+            `review-read-${n++}`,
+          ),
+        )
       }
     }
   }
 
   return shuffle(made, rng).slice(0, 8)
+}
+
+export type Mode = "daily" | "speed" | "listen" | "adaptive"
+export function practice(mode: Mode, lessons: Lesson[], cards: Record<string, SrsCard>, seed: number) {
+  const rng = mulberry32(seed)
+  const pool = lessons.flatMap((l) => l.newJamo.map(jamoById))
+  const sets = lessons.filter((l) => l.words.length >= 4)
+  const letters = shuffle(pool, rng)
+  if (mode === "adaptive") {
+    const strength = (j: Jamo) => {
+      const c = cards[jamoCardId(j.id)]
+      return c ? c.streak - c.wrong / (1 + c.correct) : 0
+    }
+    letters.sort((a, b) => strength(a) - strength(b))
+  }
+  return Array.from({ length: mode === "speed" ? 50 : mode === "adaptive" ? 5 : 8 }, (_, i) => {
+    const id = mode + i
+    if (sets.length && mode !== "adaptive" && (mode === "speed" || i % 2 === 1)) {
+      const words = sets[Math.floor(rng() * sets.length)].words
+      return match(words[Math.floor(rng() * words.length)], words, rng, id, mode === "listen")
+    }
+    const j = letters[i % letters.length]
+    if (mode === "listen" || mode === "adaptive" || lessons.length >= 15) return hearLetter(j, pool, rng, id)
+    return (rng() < 0.5 ? charToSound : soundToChar)(j, pool, rng, id)
+  })
 }
 
 export function answerIsCorrect(exercise: Exercise, choiceId: string): boolean {

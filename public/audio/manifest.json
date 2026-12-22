@@ -167,13 +167,85 @@
     "file": "ac00-ac8c.mp3",
     "speak": "가게"
   },
+  "가격": {
+    "file": "ac00-aca9.mp3",
+    "speak": "가격"
+  },
+  "가구": {
+    "file": "ac00-ad6c.mp3",
+    "speak": "가구"
+  },
+  "가끔": {
+    "file": "ac00-b054.mp3",
+    "speak": "가끔"
+  },
+  "가다": {
+    "file": "ac00-b2e4.mp3",
+    "speak": "가다"
+  },
+  "가로": {
+    "file": "ac00-b85c.mp3",
+    "speak": "가로"
+  },
+  "가루": {
+    "file": "ac00-b8e8.mp3",
+    "speak": "가루"
+  },
+  "가수": {
+    "file": "ac00-c218.mp3",
+    "speak": "가수"
+  },
+  "가슴": {
+    "file": "ac00-c2b4.mp3",
+    "speak": "가슴"
+  },
+  "가시": {
+    "file": "ac00-c2dc.mp3",
+    "speak": "가시"
+  },
+  "가위": {
+    "file": "ac00-c704.mp3",
+    "speak": "가위"
+  },
+  "가을": {
+    "file": "ac00-c744.mp3",
+    "speak": "가을"
+  },
+  "가지": {
+    "file": "ac00-c9c0.mp3",
+    "speak": "가지"
+  },
+  "간장": {
+    "file": "ac04-c7a5.mp3",
+    "speak": "간장"
+  },
+  "간호사": {
+    "file": "ac04-d638-c0ac.mp3",
+    "speak": "간호사"
+  },
+  "갈비": {
+    "file": "ac08-be44.mp3",
+    "speak": "갈비"
+  },
+  "갈색": {
+    "file": "ac08-c0c9.mp3",
+    "speak": "갈색"
+  },
   "감": {
     "file": "ac10.mp3",
     "speak": "감"
   },
+  "감기": {
+    "file": "ac10-ae30.mp3",
+    "speak": "감기"
+  },
   "감사합니다": {
     "file": "ac10-c0ac-d569-b2c8-b2e4.mp3",
     "speak": "감사합니다"
+  },
+  "감자": {
+    "file": "ac10-c790.mp3",
+    "speak": "감자"
   },
   "강": {
     "file": "ac15.mp3",
@@ -183,9 +255,17 @@
     "file": "ac15-c544-c9c0.mp3",
     "speak": "강아지"
   },
+  "같이": {
+    "file": "ac19-c774.mp3",
+    "speak": "같이"
+  },
   "개": {
     "file": "ac1c.mp3",
     "speak": "개"
+  },
+  "개구리": {
+    "file": "ac1c-ad6c-b9ac.mp3",
+    "speak": "개구리"
   },
   "개미": {
     "file": "ac1c-bbf8.mp3",
@@ -203,17 +283,65 @@
     "file": "ac70.mp3",
     "speak": "거"
   },
+  "거리": {
+    "file": "ac70-b9ac.mp3",
+    "speak": "거리"
+  },
+  "거북이": {
+    "file": "ac70-bd81-c774.mp3",
+    "speak": "거북이"
+  },
+  "거실": {
+    "file": "ac70-c2e4.mp3",
+    "speak": "거실"
+  },
+  "거울": {
+    "file": "ac70-c6b8.mp3",
+    "speak": "거울"
+  },
+  "걷다": {
+    "file": "ac77-b2e4.mp3",
+    "speak": "걷다"
+  },
+  "검은색": {
+    "file": "ac80-c740-c0c9.mp3",
+    "speak": "검은색"
+  },
   "게": {
     "file": "ac8c.mp3",
     "speak": "게"
+  },
+  "게임": {
+    "file": "ac8c-c784.mp3",
+    "speak": "게임"
   },
   "겨": {
     "file": "aca8.mp3",
     "speak": "겨"
   },
+  "겨울": {
+    "file": "aca8-c6b8.mp3",
+    "speak": "겨울"
+  },
+  "경찰서": {
+    "file": "acbd-cc30-c11c.mp3",
+    "speak": "경찰서"
+  },
   "계": {
     "file": "acc4.mp3",
     "speak": "계"
+  },
+  "계단": {
+    "file": "acc4-b2e8.mp3",
+    "speak": "계단"
+  },
+  "계란": {
+    "file": "acc4-b780.mp3",
+    "speak": "계란"
+  },
+  "계산대": {
+    "file": "acc4-c0b0-b300.mp3",
+    "speak": "계산대"
   },
   "고": {
     "file": "ace0.mp3",
@@ -223,9 +351,29 @@
     "file": "ace0-ad6c-b9c8.mp3",
     "speak": "고구마"
   },
+  "고기": {
+    "file": "ace0-ae30.mp3",
+    "speak": "고기"
+  },
   "고래": {
     "file": "ace0-b798.mp3",
     "speak": "고래"
+  },
+  "고마워요": {
+    "file": "ace0-b9c8-c6cc-c694.mp3",
+    "speak": "고마워요"
+  },
+  "고모": {
+    "file": "ace0-baa8.mp3",
+    "speak": "고모"
+  },
+  "고속도로": {
+    "file": "ace0-c18d-b3c4-b85c.mp3",
+    "speak": "고속도로"
+  },
+  "고수": {
+    "file": "ace0-c218.mp3",
+    "speak": "고수"
   },
   "고양이": {
     "file": "ace0-c591-c774.mp3",
@@ -235,13 +383,53 @@
     "file": "ace0-cd94.mp3",
     "speak": "고추"
   },
+  "고추장": {
+    "file": "ace0-cd94-c7a5.mp3",
+    "speak": "고추장"
+  },
+  "곰": {
+    "file": "acf0.mp3",
+    "speak": "곰"
+  },
+  "공": {
+    "file": "acf5.mp3",
+    "speak": "공"
+  },
+  "공사 중": {
+    "file": "acf5-c0ac-20-c911.mp3",
+    "speak": "공사 중"
+  },
+  "공원": {
+    "file": "acf5-c6d0.mp3",
+    "speak": "공원"
+  },
+  "공항": {
+    "file": "acf5-d56d.mp3",
+    "speak": "공항"
+  },
   "과": {
     "file": "acfc.mp3",
     "speak": "과"
   },
+  "과거": {
+    "file": "acfc-ac70.mp3",
+    "speak": "과거"
+  },
+  "과도": {
+    "file": "acfc-b3c4.mp3",
+    "speak": "과도"
+  },
+  "과외": {
+    "file": "acfc-c678.mp3",
+    "speak": "과외"
+  },
   "과자": {
     "file": "acfc-c790.mp3",
     "speak": "과자"
+  },
+  "과학": {
+    "file": "acfc-d559.mp3",
+    "speak": "과학"
   },
   "괘": {
     "file": "ad18.mp3",
@@ -259,17 +447,73 @@
     "file": "ad50-c0ac.mp3",
     "speak": "교사"
   },
+  "교실": {
+    "file": "ad50-c2e4.mp3",
+    "speak": "교실"
+  },
+  "교재": {
+    "file": "ad50-c7ac.mp3",
+    "speak": "교재"
+  },
+  "교통카드": {
+    "file": "ad50-d1b5-ce74-b4dc.mp3",
+    "speak": "교통카드"
+  },
+  "교회": {
+    "file": "ad50-d68c.mp3",
+    "speak": "교회"
+  },
   "구": {
     "file": "ad6c.mp3",
     "speak": "구"
+  },
+  "구두": {
+    "file": "ad6c-b450.mp3",
+    "speak": "구두"
+  },
+  "구름": {
+    "file": "ad6c-b984.mp3",
+    "speak": "구름"
+  },
+  "구조": {
+    "file": "ad6c-c870.mp3",
+    "speak": "구조"
   },
   "국": {
     "file": "ad6d.mp3",
     "speak": "국"
   },
+  "국내": {
+    "file": "ad6d-b0b4.mp3",
+    "speak": "국내"
+  },
+  "국물": {
+    "file": "ad6d-bb3c.mp3",
+    "speak": "국물"
+  },
+  "국민": {
+    "file": "ad6d-bbfc.mp3",
+    "speak": "국민"
+  },
+  "국수": {
+    "file": "ad6d-c218.mp3",
+    "speak": "국수"
+  },
+  "굳이": {
+    "file": "ad73-c774.mp3",
+    "speak": "굳이"
+  },
+  "굴": {
+    "file": "ad74.mp3",
+    "speak": "굴"
+  },
   "궈": {
     "file": "ad88.mp3",
     "speak": "궈"
+  },
+  "권리": {
+    "file": "ad8c-b9ac.mp3",
+    "speak": "권리"
   },
   "궤": {
     "file": "ada4.mp3",
@@ -283,6 +527,10 @@
     "file": "addc.mp3",
     "speak": "규"
   },
+  "귤": {
+    "file": "ade4.mp3",
+    "speak": "귤"
+  },
   "그": {
     "file": "adf8.mp3",
     "speak": "그"
@@ -290,6 +538,18 @@
   "글": {
     "file": "ae00.mp3",
     "speak": "글"
+  },
+  "금색": {
+    "file": "ae08-c0c9.mp3",
+    "speak": "금색"
+  },
+  "금요일": {
+    "file": "ae08-c694-c77c.mp3",
+    "speak": "금요일"
+  },
+  "금지": {
+    "file": "ae08-c9c0.mp3",
+    "speak": "금지"
   },
   "긔": {
     "file": "ae14.mp3",
@@ -299,17 +559,61 @@
     "file": "ae30.mp3",
     "speak": "기"
   },
+  "기다리세요": {
+    "file": "ae30-b2e4-b9ac-c138-c694.mp3",
+    "speak": "기다리세요"
+  },
+  "기도": {
+    "file": "ae30-b3c4.mp3",
+    "speak": "기도"
+  },
+  "기린": {
+    "file": "ae30-b9b0.mp3",
+    "speak": "기린"
+  },
+  "기온": {
+    "file": "ae30-c628.mp3",
+    "speak": "기온"
+  },
   "기차": {
     "file": "ae30-cc28.mp3",
     "speak": "기차"
+  },
+  "기차역": {
+    "file": "ae30-cc28-c5ed.mp3",
+    "speak": "기차역"
+  },
+  "기타": {
+    "file": "ae30-d0c0.mp3",
+    "speak": "기타"
+  },
+  "길": {
+    "file": "ae38.mp3",
+    "speak": "길"
+  },
+  "길이": {
+    "file": "ae38-c774.mp3",
+    "speak": "길이"
   },
   "김": {
     "file": "ae40.mp3",
     "speak": "김"
   },
+  "김밥": {
+    "file": "ae40-bc25.mp3",
+    "speak": "김밥"
+  },
   "김치": {
     "file": "ae40-ce58.mp3",
     "speak": "김치"
+  },
+  "김치찌개": {
+    "file": "ae40-ce58-cc0c-ac1c.mp3",
+    "speak": "김치찌개"
+  },
+  "깊이": {
+    "file": "ae4a-c774.mp3",
+    "speak": "깊이"
   },
   "까": {
     "file": "ae4c.mp3",
@@ -375,6 +679,14 @@
     "file": "afb8.mp3",
     "speak": "꾸"
   },
+  "꿀": {
+    "file": "afc0.mp3",
+    "speak": "꿀"
+  },
+  "꿀차": {
+    "file": "afc0-cc28.mp3",
+    "speak": "꿀차"
+  },
   "꿈": {
     "file": "afc8.mp3",
     "speak": "꿈"
@@ -399,6 +711,14 @@
     "file": "b044.mp3",
     "speak": "끄"
   },
+  "끈": {
+    "file": "b048.mp3",
+    "speak": "끈"
+  },
+  "끝이": {
+    "file": "b05d-c774.mp3",
+    "speak": "끝이"
+  },
   "끠": {
     "file": "b060.mp3",
     "speak": "끠"
@@ -419,9 +739,29 @@
     "file": "b098-bb34.mp3",
     "speak": "나무"
   },
+  "나방": {
+    "file": "b098-bc29.mp3",
+    "speak": "나방"
+  },
   "나비": {
     "file": "b098-be44.mp3",
     "speak": "나비"
+  },
+  "나사": {
+    "file": "b098-c0ac.mp3",
+    "speak": "나사"
+  },
+  "나이": {
+    "file": "b098-c774.mp3",
+    "speak": "나이"
+  },
+  "날씨": {
+    "file": "b0a0-c528.mp3",
+    "speak": "날씨"
+  },
+  "날씨가 좋아요": {
+    "file": "b0a0-c528-ac00-20-c88b-c544-c694.mp3",
+    "speak": "날씨가 좋아요"
   },
   "낮": {
     "file": "b0ae.mp3",
@@ -434,6 +774,18 @@
   "내일": {
     "file": "b0b4-c77c.mp3",
     "speak": "내일"
+  },
+  "냄새": {
+    "file": "b0c4-c0c8.mp3",
+    "speak": "냄새"
+  },
+  "냉면": {
+    "file": "b0c9-ba74.mp3",
+    "speak": "냉면"
+  },
+  "냉장고": {
+    "file": "b0c9-c7a5-ace0.mp3",
+    "speak": "냉장고"
   },
   "냐": {
     "file": "b0d0.mp3",
@@ -451,6 +803,10 @@
     "file": "b124.mp3",
     "speak": "네"
   },
+  "네모": {
+    "file": "b124-baa8.mp3",
+    "speak": "네모"
+  },
   "녀": {
     "file": "b140.mp3",
     "speak": "녀"
@@ -467,9 +823,37 @@
     "file": "b178.mp3",
     "speak": "노"
   },
+  "노란색": {
+    "file": "b178-b780-c0c9.mp3",
+    "speak": "노란색"
+  },
   "노래": {
     "file": "b178-b798.mp3",
     "speak": "노래"
+  },
+  "노선도": {
+    "file": "b178-c120-b3c4.mp3",
+    "speak": "노선도"
+  },
+  "노트": {
+    "file": "b178-d2b8.mp3",
+    "speak": "노트"
+  },
+  "녹차": {
+    "file": "b179-cc28.mp3",
+    "speak": "녹차"
+  },
+  "논리": {
+    "file": "b17c-b9ac.mp3",
+    "speak": "논리"
+  },
+  "놀다": {
+    "file": "b180-b2e4.mp3",
+    "speak": "놀다"
+  },
+  "높이": {
+    "file": "b192-c774.mp3",
+    "speak": "높이"
   },
   "놔": {
     "file": "b194.mp3",
@@ -503,6 +887,10 @@
     "file": "b208.mp3",
     "speak": "눈"
   },
+  "눈이 와요": {
+    "file": "b208-c774-20-c640-c694.mp3",
+    "speak": "눈이 와요"
+  },
   "눠": {
     "file": "b220.mp3",
     "speak": "눠"
@@ -518,6 +906,10 @@
   "뉴": {
     "file": "b274.mp3",
     "speak": "뉴"
+  },
+  "뉴스": {
+    "file": "b274-c2a4.mp3",
+    "speak": "뉴스"
   },
   "느": {
     "file": "b290.mp3",
@@ -543,17 +935,45 @@
     "file": "b2e4.mp3",
     "speak": "다"
   },
+  "다람쥐": {
+    "file": "b2e4-b78c-c950.mp3",
+    "speak": "다람쥐"
+  },
   "다리": {
     "file": "b2e4-b9ac.mp3",
     "speak": "다리"
+  },
+  "다음": {
+    "file": "b2e4-c74c.mp3",
+    "speak": "다음"
+  },
+  "단어": {
+    "file": "b2e8-c5b4.mp3",
+    "speak": "단어"
   },
   "달": {
     "file": "b2ec.mp3",
     "speak": "달"
   },
+  "달력": {
+    "file": "b2ec-b825.mp3",
+    "speak": "달력"
+  },
+  "당근": {
+    "file": "b2f9-adfc.mp3",
+    "speak": "당근"
+  },
   "대": {
     "file": "b300.mp3",
     "speak": "대"
+  },
+  "대학교": {
+    "file": "b300-d559-ad50.mp3",
+    "speak": "대학교"
+  },
+  "대화": {
+    "file": "b300-d654.mp3",
+    "speak": "대화"
   },
   "댜": {
     "file": "b31c.mp3",
@@ -566,6 +986,10 @@
   "더": {
     "file": "b354.mp3",
     "speak": "더"
+  },
+  "더위": {
+    "file": "b354-c704.mp3",
+    "speak": "더위"
   },
   "데": {
     "file": "b370.mp3",
@@ -583,9 +1007,57 @@
     "file": "b3c4.mp3",
     "speak": "도"
   },
+  "도구": {
+    "file": "b3c4-ad6c.mp3",
+    "speak": "도구"
+  },
+  "도로": {
+    "file": "b3c4-b85c.mp3",
+    "speak": "도로"
+  },
+  "도마": {
+    "file": "b3c4-b9c8.mp3",
+    "speak": "도마"
+  },
+  "도서관": {
+    "file": "b3c4-c11c-ad00.mp3",
+    "speak": "도서관"
+  },
   "도시": {
     "file": "b3c4-c2dc.mp3",
     "speak": "도시"
+  },
+  "독수리": {
+    "file": "b3c5-c218-b9ac.mp3",
+    "speak": "독수리"
+  },
+  "돈": {
+    "file": "b3c8.mp3",
+    "speak": "돈"
+  },
+  "돈가스": {
+    "file": "b3c8-ac00-c2a4.mp3",
+    "speak": "돈가스"
+  },
+  "돌": {
+    "file": "b3cc.mp3",
+    "speak": "돌"
+  },
+  "동그라미": {
+    "file": "b3d9-adf8-b77c-bbf8.mp3",
+    "speak": "동그라미"
+  },
+  "동물원": {
+    "file": "b3d9-bb3c-c6d0.mp3",
+    "speak": "동물원"
+  },
+  "동생": {
+    "file": "b3d9-c0dd.mp3",
+    "speak": "동생"
+  },
+  "동전": {
+    "file": "b3d9-c804.mp3",
+    "speak": "동전"
   },
   "돠": {
     "file": "b3e0.mp3",
@@ -599,9 +1071,17 @@
     "file": "b3fc-c9c0.mp3",
     "speak": "돼지"
   },
+  "돼지고기": {
+    "file": "b3fc-c9c0-ace0-ae30.mp3",
+    "speak": "돼지고기"
+  },
   "되": {
     "file": "b418.mp3",
     "speak": "되"
+  },
+  "된장국": {
+    "file": "b41c-c7a5-ad6d.mp3",
+    "speak": "된장국"
   },
   "됴": {
     "file": "b434.mp3",
@@ -610,6 +1090,14 @@
   "두": {
     "file": "b450.mp3",
     "speak": "두"
+  },
+  "두부": {
+    "file": "b450-bd80.mp3",
+    "speak": "두부"
+  },
+  "두부찌개": {
+    "file": "b450-bd80-cc0c-ac1c.mp3",
+    "speak": "두부찌개"
   },
   "둘": {
     "file": "b458.mp3",
@@ -635,6 +1123,14 @@
     "file": "b4dc.mp3",
     "speak": "드"
   },
+  "드라마": {
+    "file": "b4dc-b77c-b9c8.mp3",
+    "speak": "드라마"
+  },
+  "듣다": {
+    "file": "b4e3-b2e4.mp3",
+    "speak": "듣다"
+  },
   "듸": {
     "file": "b4f8.mp3",
     "speak": "듸"
@@ -650,6 +1146,10 @@
   "딸": {
     "file": "b538.mp3",
     "speak": "딸"
+  },
+  "딸기": {
+    "file": "b538-ae30.mp3",
+    "speak": "딸기"
   },
   "때": {
     "file": "b54c.mp3",
@@ -670,6 +1170,10 @@
   "떡": {
     "file": "b5a1.mp3",
     "speak": "떡"
+  },
+  "떡볶이": {
+    "file": "b5a1-bcf6-c774.mp3",
+    "speak": "떡볶이"
   },
   "떼": {
     "file": "b5bc.mp3",
@@ -719,6 +1223,10 @@
     "file": "b6f0.mp3",
     "speak": "뛰"
   },
+  "뛰다": {
+    "file": "b6f0-b2e4.mp3",
+    "speak": "뛰다"
+  },
   "뜌": {
     "file": "b70c.mp3",
     "speak": "뜌"
@@ -738,6 +1246,18 @@
   "라": {
     "file": "b77c.mp3",
     "speak": "라"
+  },
+  "라디오": {
+    "file": "b77c-b514-c624.mp3",
+    "speak": "라디오"
+  },
+  "라면": {
+    "file": "b77c-ba74.mp3",
+    "speak": "라면"
+  },
+  "라테": {
+    "file": "b77c-d14c.mp3",
+    "speak": "라테"
   },
   "람": {
     "file": "b78c.mp3",
@@ -835,13 +1355,61 @@
     "file": "b9c8.mp3",
     "speak": "마"
   },
+  "마늘": {
+    "file": "b9c8-b298.mp3",
+    "speak": "마늘"
+  },
+  "마시다": {
+    "file": "b9c8-c2dc-b2e4.mp3",
+    "speak": "마시다"
+  },
+  "마요네즈": {
+    "file": "b9c8-c694-b124-c988.mp3",
+    "speak": "마요네즈"
+  },
+  "마을": {
+    "file": "b9c8-c744.mp3",
+    "speak": "마을"
+  },
   "마음": {
     "file": "b9c8-c74c.mp3",
     "speak": "마음"
   },
+  "막내": {
+    "file": "b9c9-b0b4.mp3",
+    "speak": "막내"
+  },
+  "만나다": {
+    "file": "b9cc-b098-b2e4.mp3",
+    "speak": "만나다"
+  },
+  "만두": {
+    "file": "b9cc-b450.mp3",
+    "speak": "만두"
+  },
+  "말": {
+    "file": "b9d0.mp3",
+    "speak": "말"
+  },
+  "맛": {
+    "file": "b9db.mp3",
+    "speak": "맛"
+  },
+  "맞아요": {
+    "file": "b9de-c544-c694.mp3",
+    "speak": "맞아요"
+  },
   "매": {
     "file": "b9e4.mp3",
     "speak": "매"
+  },
+  "매일": {
+    "file": "b9e4-c77c.mp3",
+    "speak": "매일"
+  },
+  "매장": {
+    "file": "b9e4-c7a5.mp3",
+    "speak": "매장"
   },
   "먀": {
     "file": "ba00.mp3",
@@ -859,6 +1427,14 @@
     "file": "ba38-b9ac.mp3",
     "speak": "머리"
   },
+  "머리띠": {
+    "file": "ba38-b9ac-b760.mp3",
+    "speak": "머리띠"
+  },
+  "먹다": {
+    "file": "ba39-b2e4.mp3",
+    "speak": "먹다"
+  },
   "메": {
     "file": "ba54.mp3",
     "speak": "메"
@@ -875,9 +1451,45 @@
     "file": "baa8.mp3",
     "speak": "모"
   },
+  "모기": {
+    "file": "baa8-ae30.mp3",
+    "speak": "모기"
+  },
+  "모두": {
+    "file": "baa8-b450.mp3",
+    "speak": "모두"
+  },
+  "모래": {
+    "file": "baa8-b798.mp3",
+    "speak": "모래"
+  },
   "모자": {
     "file": "baa8-c790.mp3",
     "speak": "모자"
+  },
+  "목": {
+    "file": "baa9.mp3",
+    "speak": "목"
+  },
+  "목소리": {
+    "file": "baa9-c18c-b9ac.mp3",
+    "speak": "목소리"
+  },
+  "목요일": {
+    "file": "baa9-c694-c77c.mp3",
+    "speak": "목요일"
+  },
+  "몰라요": {
+    "file": "bab0-b77c-c694.mp3",
+    "speak": "몰라요"
+  },
+  "몸": {
+    "file": "bab8.mp3",
+    "speak": "몸"
+  },
+  "못": {
+    "file": "babb.mp3",
+    "speak": "못"
   },
   "뫄": {
     "file": "bac4.mp3",
@@ -895,13 +1507,65 @@
     "file": "bb18.mp3",
     "speak": "묘"
   },
+  "묘지": {
+    "file": "bb18-c9c0.mp3",
+    "speak": "묘지"
+  },
   "무": {
     "file": "bb34.mp3",
     "speak": "무"
   },
+  "무게": {
+    "file": "bb34-ac8c.mp3",
+    "speak": "무게"
+  },
+  "무료": {
+    "file": "bb34-b8cc.mp3",
+    "speak": "무료"
+  },
+  "무릎": {
+    "file": "bb34-b98e.mp3",
+    "speak": "무릎"
+  },
+  "무지개": {
+    "file": "bb34-c9c0-ac1c.mp3",
+    "speak": "무지개"
+  },
+  "문": {
+    "file": "bb38.mp3",
+    "speak": "문"
+  },
+  "문을": {
+    "file": "bb38-c744.mp3",
+    "speak": "문을"
+  },
+  "문화": {
+    "file": "bb38-d654.mp3",
+    "speak": "문화"
+  },
   "물": {
     "file": "bb3c.mp3",
     "speak": "물"
+  },
+  "물건": {
+    "file": "bb3c-ac74.mp3",
+    "speak": "물건"
+  },
+  "물고기": {
+    "file": "bb3c-ace0-ae30.mp3",
+    "speak": "물고기"
+  },
+  "물리": {
+    "file": "bb3c-b9ac.mp3",
+    "speak": "물리"
+  },
+  "물을": {
+    "file": "bb3c-c744.mp3",
+    "speak": "물을"
+  },
+  "물을 마셔요": {
+    "file": "bb3c-c744-20-b9c8-c154-c694.mp3",
+    "speak": "물을 마셔요"
   },
   "뭐": {
     "file": "bb50.mp3",
@@ -935,9 +1599,25 @@
     "file": "bbf8-c18c.mp3",
     "speak": "미소"
   },
+  "미술관": {
+    "file": "bbf8-c220-ad00.mp3",
+    "speak": "미술관"
+  },
+  "미안해요": {
+    "file": "bbf8-c548-d574-c694.mp3",
+    "speak": "미안해요"
+  },
+  "미역국": {
+    "file": "bbf8-c5ed-ad6d.mp3",
+    "speak": "미역국"
+  },
   "바": {
     "file": "bc14.mp3",
     "speak": "바"
+  },
+  "바깥": {
+    "file": "bc14-ae65.mp3",
+    "speak": "바깥"
   },
   "바나나": {
     "file": "bc14-b098-b098.mp3",
@@ -947,21 +1627,77 @@
     "file": "bc14-b2e4.mp3",
     "speak": "바다"
   },
+  "바람": {
+    "file": "bc14-b78c.mp3",
+    "speak": "바람"
+  },
+  "바위": {
+    "file": "bc14-c704.mp3",
+    "speak": "바위"
+  },
+  "바지": {
+    "file": "bc14-c9c0.mp3",
+    "speak": "바지"
+  },
+  "박물관": {
+    "file": "bc15-bb3c-ad00.mp3",
+    "speak": "박물관"
+  },
+  "반가워요": {
+    "file": "bc18-ac00-c6cc-c694.mp3",
+    "speak": "반가워요"
+  },
   "발": {
     "file": "bc1c.mp3",
     "speak": "발"
+  },
+  "발가락": {
+    "file": "bc1c-ac00-b77d.mp3",
+    "speak": "발가락"
+  },
+  "발음": {
+    "file": "bc1c-c74c.mp3",
+    "speak": "발음"
+  },
+  "밤": {
+    "file": "bc24.mp3",
+    "speak": "밤"
   },
   "밥": {
     "file": "bc25.mp3",
     "speak": "밥"
   },
+  "밥을": {
+    "file": "bc25-c744.mp3",
+    "speak": "밥을"
+  },
+  "밥을 먹어요": {
+    "file": "bc25-c744-20-ba39-c5b4-c694.mp3",
+    "speak": "밥을 먹어요"
+  },
   "방": {
     "file": "bc29.mp3",
     "speak": "방"
   },
+  "밭": {
+    "file": "bc2d.mp3",
+    "speak": "밭"
+  },
+  "밭이": {
+    "file": "bc2d-c774.mp3",
+    "speak": "밭이"
+  },
   "배": {
     "file": "bc30.mp3",
     "speak": "배"
+  },
+  "배우다": {
+    "file": "bc30-c6b0-b2e4.mp3",
+    "speak": "배우다"
+  },
+  "백화점": {
+    "file": "bc31-d654-c810.mp3",
+    "speak": "백화점"
   },
   "뱌": {
     "file": "bc4c.mp3",
@@ -979,13 +1715,49 @@
     "file": "bc84-c2a4.mp3",
     "speak": "버스"
   },
+  "버스를 타요": {
+    "file": "bc84-c2a4-b97c-20-d0c0-c694.mp3",
+    "speak": "버스를 타요"
+  },
+  "법": {
+    "file": "bc95.mp3",
+    "speak": "법"
+  },
   "베": {
     "file": "bca0.mp3",
     "speak": "베"
   },
+  "베개": {
+    "file": "bca0-ac1c.mp3",
+    "speak": "베개"
+  },
+  "베란다": {
+    "file": "bca0-b780-b2e4.mp3",
+    "speak": "베란다"
+  },
   "벼": {
     "file": "bcbc.mp3",
     "speak": "벼"
+  },
+  "벽": {
+    "file": "bcbd.mp3",
+    "speak": "벽"
+  },
+  "벽시계": {
+    "file": "bcbd-c2dc-acc4.mp3",
+    "speak": "벽시계"
+  },
+  "별": {
+    "file": "bcc4.mp3",
+    "speak": "별"
+  },
+  "병아리": {
+    "file": "bcd1-c544-b9ac.mp3",
+    "speak": "병아리"
+  },
+  "병원": {
+    "file": "bcd1-c6d0.mp3",
+    "speak": "병원"
   },
   "볘": {
     "file": "bcd8.mp3",
@@ -994,6 +1766,34 @@
   "보": {
     "file": "bcf4.mp3",
     "speak": "보"
+  },
+  "보다": {
+    "file": "bcf4-b2e4.mp3",
+    "speak": "보다"
+  },
+  "보라색": {
+    "file": "bcf4-b77c-c0c9.mp3",
+    "speak": "보라색"
+  },
+  "복도": {
+    "file": "bcf5-b3c4.mp3",
+    "speak": "복도"
+  },
+  "복숭아": {
+    "file": "bcf5-c22d-c544.mp3",
+    "speak": "복숭아"
+  },
+  "볶음밥": {
+    "file": "bcf6-c74c-bc25.mp3",
+    "speak": "볶음밥"
+  },
+  "봄": {
+    "file": "bd04.mp3",
+    "speak": "봄"
+  },
+  "봉투": {
+    "file": "bd09-d22c.mp3",
+    "speak": "봉투"
   },
   "봐": {
     "file": "bd10.mp3",
@@ -1015,9 +1815,33 @@
     "file": "bd80.mp3",
     "speak": "부"
   },
+  "부모님": {
+    "file": "bd80-baa8-b2d8.mp3",
+    "speak": "부모님"
+  },
+  "부부": {
+    "file": "bd80-bd80.mp3",
+    "speak": "부부"
+  },
+  "부엌": {
+    "file": "bd80-c5cc.mp3",
+    "speak": "부엌"
+  },
+  "북한": {
+    "file": "bd81-d55c.mp3",
+    "speak": "북한"
+  },
+  "분홍색": {
+    "file": "bd84-d64d-c0c9.mp3",
+    "speak": "분홍색"
+  },
   "불": {
     "file": "bd88.mp3",
     "speak": "불"
+  },
+  "불고기": {
+    "file": "bd88-ace0-ae30.mp3",
+    "speak": "불고기"
   },
   "붜": {
     "file": "bd9c.mp3",
@@ -1047,25 +1871,57 @@
     "file": "be44.mp3",
     "speak": "비"
   },
+  "비가 와요": {
+    "file": "be44-ac00-20-c640-c694.mp3",
+    "speak": "비가 와요"
+  },
   "비누": {
     "file": "be44-b204.mp3",
     "speak": "비누"
+  },
+  "비디오": {
+    "file": "be44-b514-c624.mp3",
+    "speak": "비디오"
   },
   "비빔밥": {
     "file": "be44-be54-bc25.mp3",
     "speak": "비빔밥"
   },
+  "비상구": {
+    "file": "be44-c0c1-ad6c.mp3",
+    "speak": "비상구"
+  },
+  "비행기": {
+    "file": "be44-d589-ae30.mp3",
+    "speak": "비행기"
+  },
   "빔": {
     "file": "be54.mp3",
     "speak": "빔"
+  },
+  "빛": {
+    "file": "be5b.mp3",
+    "speak": "빛"
   },
   "빠": {
     "file": "be60.mp3",
     "speak": "빠"
   },
+  "빨간색": {
+    "file": "be68-ac04-c0c9.mp3",
+    "speak": "빨간색"
+  },
+  "빨래": {
+    "file": "be68-b798.mp3",
+    "speak": "빨래"
+  },
   "빵": {
     "file": "be75.mp3",
     "speak": "빵"
+  },
+  "빵집": {
+    "file": "be75-c9d1.mp3",
+    "speak": "빵집"
   },
   "빼": {
     "file": "be7c.mp3",
@@ -1119,6 +1975,10 @@
     "file": "bfcc.mp3",
     "speak": "뿌"
   },
+  "뿔": {
+    "file": "bfd4.mp3",
+    "speak": "뿔"
+  },
   "뿨": {
     "file": "bfe8.mp3",
     "speak": "뿨"
@@ -1163,25 +2023,73 @@
     "file": "c0ac-b791.mp3",
     "speak": "사랑"
   },
+  "사슴": {
+    "file": "c0ac-c2b4.mp3",
+    "speak": "사슴"
+  },
   "사자": {
     "file": "c0ac-c790.mp3",
     "speak": "사자"
+  },
+  "사탕": {
+    "file": "c0ac-d0d5.mp3",
+    "speak": "사탕"
   },
   "산": {
     "file": "c0b0.mp3",
     "speak": "산"
   },
+  "살": {
+    "file": "c0b4.mp3",
+    "speak": "살"
+  },
+  "삼": {
+    "file": "c0bc.mp3",
+    "speak": "삼"
+  },
+  "삼계탕": {
+    "file": "c0bc-acc4-d0d5.mp3",
+    "speak": "삼계탕"
+  },
+  "상": {
+    "file": "c0c1.mp3",
+    "speak": "상"
+  },
   "새": {
     "file": "c0c8.mp3",
     "speak": "새"
+  },
+  "새끼": {
+    "file": "c0c8-b07c.mp3",
+    "speak": "새끼"
+  },
+  "새벽": {
+    "file": "c0c8-bcbd.mp3",
+    "speak": "새벽"
+  },
+  "색종이": {
+    "file": "c0c9-c885-c774.mp3",
+    "speak": "색종이"
   },
   "생": {
     "file": "c0dd.mp3",
     "speak": "생"
   },
+  "생선": {
+    "file": "c0dd-c120.mp3",
+    "speak": "생선"
+  },
+  "생활": {
+    "file": "c0dd-d65c.mp3",
+    "speak": "생활"
+  },
   "샤": {
     "file": "c0e4.mp3",
     "speak": "샤"
+  },
+  "샤워": {
+    "file": "c0e4-c6cc.mp3",
+    "speak": "샤워"
   },
   "섀": {
     "file": "c100.mp3",
@@ -1195,13 +2103,29 @@
     "file": "c11c-c6b8.mp3",
     "speak": "서울"
   },
+  "서점": {
+    "file": "c11c-c810.mp3",
+    "speak": "서점"
+  },
   "선": {
     "file": "c120.mp3",
     "speak": "선"
   },
+  "선물": {
+    "file": "c120-bb3c.mp3",
+    "speak": "선물"
+  },
   "선생님": {
     "file": "c120-c0dd-b2d8.mp3",
     "speak": "선생님"
+  },
+  "설날": {
+    "file": "c124-b0a0.mp3",
+    "speak": "설날"
+  },
+  "설탕": {
+    "file": "c124-d0d5.mp3",
+    "speak": "설탕"
   },
   "세": {
     "file": "c138.mp3",
@@ -1210,6 +2134,22 @@
   "세계": {
     "file": "c138-acc4.mp3",
     "speak": "세계"
+  },
+  "세로": {
+    "file": "c138-b85c.mp3",
+    "speak": "세로"
+  },
+  "세모": {
+    "file": "c138-baa8.mp3",
+    "speak": "세모"
+  },
+  "세상": {
+    "file": "c138-c0c1.mp3",
+    "speak": "세상"
+  },
+  "세탁기": {
+    "file": "c138-d0c1-ae30.mp3",
+    "speak": "세탁기"
   },
   "셋": {
     "file": "c14b.mp3",
@@ -1227,13 +2167,53 @@
     "file": "c18c.mp3",
     "speak": "소"
   },
+  "소고기": {
+    "file": "c18c-ace0-ae30.mp3",
+    "speak": "소고기"
+  },
+  "소금": {
+    "file": "c18c-ae08.mp3",
+    "speak": "소금"
+  },
+  "소나기": {
+    "file": "c18c-b098-ae30.mp3",
+    "speak": "소나기"
+  },
+  "소녀": {
+    "file": "c18c-b140.mp3",
+    "speak": "소녀"
+  },
   "소리": {
     "file": "c18c-b9ac.mp3",
     "speak": "소리"
   },
+  "소파": {
+    "file": "c18c-d30c.mp3",
+    "speak": "소파"
+  },
+  "소화": {
+    "file": "c18c-d654.mp3",
+    "speak": "소화"
+  },
+  "속도": {
+    "file": "c18d-b3c4.mp3",
+    "speak": "속도"
+  },
   "손": {
     "file": "c190.mp3",
     "speak": "손"
+  },
+  "손가락": {
+    "file": "c190-ac00-b77d.mp3",
+    "speak": "손가락"
+  },
+  "손님": {
+    "file": "c190-b2d8.mp3",
+    "speak": "손님"
+  },
+  "손이": {
+    "file": "c190-c774.mp3",
+    "speak": "손이"
   },
   "솨": {
     "file": "c1a8.mp3",
@@ -1251,9 +2231,45 @@
     "file": "c1fc.mp3",
     "speak": "쇼"
   },
+  "쇼핑": {
+    "file": "c1fc-d551.mp3",
+    "speak": "쇼핑"
+  },
   "수": {
     "file": "c218.mp3",
     "speak": "수"
+  },
+  "수건": {
+    "file": "c218-ac74.mp3",
+    "speak": "수건"
+  },
+  "수도": {
+    "file": "c218-b3c4.mp3",
+    "speak": "수도"
+  },
+  "수박": {
+    "file": "c218-bc15.mp3",
+    "speak": "수박"
+  },
+  "수영장": {
+    "file": "c218-c601-c7a5.mp3",
+    "speak": "수영장"
+  },
+  "수요일": {
+    "file": "c218-c694-c77c.mp3",
+    "speak": "수요일"
+  },
+  "수학": {
+    "file": "c218-d559.mp3",
+    "speak": "수학"
+  },
+  "숙제": {
+    "file": "c219-c81c.mp3",
+    "speak": "숙제"
+  },
+  "숲": {
+    "file": "c232.mp3",
+    "speak": "숲"
   },
   "숴": {
     "file": "c234.mp3",
@@ -1267,6 +2283,10 @@
     "file": "c26c.mp3",
     "speak": "쉬"
   },
+  "쉬다": {
+    "file": "c26c-b2e4.mp3",
+    "speak": "쉬다"
+  },
   "슈": {
     "file": "c288.mp3",
     "speak": "슈"
@@ -1274,6 +2294,18 @@
   "스": {
     "file": "c2a4.mp3",
     "speak": "스"
+  },
+  "스카프": {
+    "file": "c2a4-ce74-d504.mp3",
+    "speak": "스카프"
+  },
+  "스키": {
+    "file": "c2a4-d0a4.mp3",
+    "speak": "스키"
+  },
+  "승강장": {
+    "file": "c2b9-ac15-c7a5.mp3",
+    "speak": "승강장"
   },
   "싀": {
     "file": "c2c0.mp3",
@@ -1283,9 +2315,53 @@
     "file": "c2dc.mp3",
     "speak": "시"
   },
+  "시간": {
+    "file": "c2dc-ac04.mp3",
+    "speak": "시간"
+  },
+  "시계": {
+    "file": "c2dc-acc4.mp3",
+    "speak": "시계"
+  },
+  "시장": {
+    "file": "c2dc-c7a5.mp3",
+    "speak": "시장"
+  },
+  "식당": {
+    "file": "c2dd-b2f9.mp3",
+    "speak": "식당"
+  },
+  "식사": {
+    "file": "c2dd-c0ac.mp3",
+    "speak": "식사"
+  },
+  "신라": {
+    "file": "c2e0-b77c.mp3",
+    "speak": "신라"
+  },
+  "신발": {
+    "file": "c2e0-bc1c.mp3",
+    "speak": "신발"
+  },
+  "싫어요": {
+    "file": "c2eb-c5b4-c694.mp3",
+    "speak": "싫어요"
+  },
+  "심장": {
+    "file": "c2ec-c7a5.mp3",
+    "speak": "심장"
+  },
+  "십만": {
+    "file": "c2ed-b9cc.mp3",
+    "speak": "십만"
+  },
   "싸": {
     "file": "c2f8.mp3",
     "speak": "싸"
+  },
+  "싸다": {
+    "file": "c2f8-b2e4.mp3",
+    "speak": "싸다"
   },
   "쌀": {
     "file": "c300.mp3",
@@ -1363,6 +2439,10 @@
     "file": "c4f0.mp3",
     "speak": "쓰"
   },
+  "쓰다": {
+    "file": "c4f0-b2e4.mp3",
+    "speak": "쓰다"
+  },
   "씌": {
     "file": "c50c.mp3",
     "speak": "씌"
@@ -1371,17 +2451,53 @@
     "file": "c528.mp3",
     "speak": "씨"
   },
+  "씨름": {
+    "file": "c528-b984.mp3",
+    "speak": "씨름"
+  },
+  "씨앗": {
+    "file": "c528-c557.mp3",
+    "speak": "씨앗"
+  },
+  "씻다": {
+    "file": "c53b-b2e4.mp3",
+    "speak": "씻다"
+  },
   "아": {
     "file": "c544.mp3",
     "speak": "아"
+  },
+  "아가": {
+    "file": "c544-ac00.mp3",
+    "speak": "아가"
   },
   "아기": {
     "file": "c544-ae30.mp3",
     "speak": "아기"
   },
+  "아까": {
+    "file": "c544-ae4c.mp3",
+    "speak": "아까"
+  },
+  "아니요": {
+    "file": "c544-b2c8-c694.mp3",
+    "speak": "아니요"
+  },
+  "아메리카노": {
+    "file": "c544-ba54-b9ac-ce74-b178.mp3",
+    "speak": "아메리카노"
+  },
   "아버지": {
     "file": "c544-bc84-c9c0.mp3",
     "speak": "아버지"
+  },
+  "아빠": {
+    "file": "c544-be60.mp3",
+    "speak": "아빠"
+  },
+  "아시아": {
+    "file": "c544-c2dc-c544.mp3",
+    "speak": "아시아"
   },
   "아이": {
     "file": "c544-c774.mp3",
@@ -1391,6 +2507,10 @@
     "file": "c544-c800-c528.mp3",
     "speak": "아저씨"
   },
+  "아줌마": {
+    "file": "c544-c90c-b9c8.mp3",
+    "speak": "아줌마"
+  },
   "아침": {
     "file": "c544-ce68.mp3",
     "speak": "아침"
@@ -1399,13 +2519,29 @@
     "file": "c544-d30c-d2b8.mp3",
     "speak": "아파트"
   },
+  "악기": {
+    "file": "c545-ae30.mp3",
+    "speak": "악기"
+  },
   "안": {
     "file": "c548.mp3",
     "speak": "안"
   },
+  "안개": {
+    "file": "c548-ac1c.mp3",
+    "speak": "안개"
+  },
+  "안내": {
+    "file": "c548-b0b4.mp3",
+    "speak": "안내"
+  },
   "안녕하세요": {
     "file": "c548-b155-d558-c138-c694.mp3",
     "speak": "안녕하세요"
+  },
+  "앞문": {
+    "file": "c55e-bb38.mp3",
+    "speak": "앞문"
   },
   "애": {
     "file": "c560.mp3",
@@ -1419,9 +2555,37 @@
     "file": "c57c-ad6c.mp3",
     "speak": "야구"
   },
+  "야외": {
+    "file": "c57c-c678.mp3",
+    "speak": "야외"
+  },
+  "야자": {
+    "file": "c57c-c790.mp3",
+    "speak": "야자"
+  },
+  "야채": {
+    "file": "c57c-cc44.mp3",
+    "speak": "야채"
+  },
+  "약": {
+    "file": "c57d.mp3",
+    "speak": "약"
+  },
+  "약국": {
+    "file": "c57d-ad6d.mp3",
+    "speak": "약국"
+  },
+  "약속": {
+    "file": "c57d-c18d.mp3",
+    "speak": "약속"
+  },
   "양": {
     "file": "c591.mp3",
     "speak": "양"
+  },
+  "양파": {
+    "file": "c591-d30c.mp3",
+    "speak": "양파"
   },
   "얘": {
     "file": "c598.mp3",
@@ -1431,29 +2595,101 @@
     "file": "c5b4.mp3",
     "speak": "어"
   },
+  "어깨": {
+    "file": "c5b4-ae68.mp3",
+    "speak": "어깨"
+  },
   "어머니": {
     "file": "c5b4-ba38-b2c8.mp3",
     "speak": "어머니"
+  },
+  "어서 오세요": {
+    "file": "c5b4-c11c-20-c624-c138-c694.mp3",
+    "speak": "어서 오세요"
   },
   "어제": {
     "file": "c5b4-c81c.mp3",
     "speak": "어제"
   },
+  "언니": {
+    "file": "c5b8-b2c8.mp3",
+    "speak": "언니"
+  },
+  "얼굴": {
+    "file": "c5bc-ad74.mp3",
+    "speak": "얼굴"
+  },
+  "얼음": {
+    "file": "c5bc-c74c.mp3",
+    "speak": "얼음"
+  },
   "에": {
     "file": "c5d0.mp3",
     "speak": "에"
+  },
+  "에어컨": {
+    "file": "c5d0-c5b4-cee8.mp3",
+    "speak": "에어컨"
+  },
+  "엘리베이터": {
+    "file": "c5d8-b9ac-bca0-c774-d130.mp3",
+    "speak": "엘리베이터"
   },
   "여": {
     "file": "c5ec.mp3",
     "speak": "여"
   },
+  "여름": {
+    "file": "c5ec-b984.mp3",
+    "speak": "여름"
+  },
   "여우": {
     "file": "c5ec-c6b0.mp3",
     "speak": "여우"
   },
+  "여유": {
+    "file": "c5ec-c720.mp3",
+    "speak": "여유"
+  },
   "여자": {
     "file": "c5ec-c790.mp3",
     "speak": "여자"
+  },
+  "여행": {
+    "file": "c5ec-d589.mp3",
+    "speak": "여행"
+  },
+  "역": {
+    "file": "c5ed.mp3",
+    "speak": "역"
+  },
+  "연락": {
+    "file": "c5f0-b77d.mp3",
+    "speak": "연락"
+  },
+  "연필": {
+    "file": "c5f0-d544.mp3",
+    "speak": "연필"
+  },
+  "염소": {
+    "file": "c5fc-c18c.mp3",
+    "speak": "염소"
+  },
+  "영수증": {
+    "file": "c601-c218-c99d.mp3",
+    "speak": "영수증"
+  },
+  "영화": {
+    "file": "c601-d654.mp3",
+    "speak": "영화"
+  },
+  "영화관": {
+    "file": "c601-d654-ad00.mp3",
+    "speak": "영화관"
+  },
+  "옆": {
+    "file": "c606.mp3",
+    "speak": "옆"
   },
   "예": {
     "file": "c608.mp3",
@@ -1467,9 +2703,49 @@
     "file": "c624-b298.mp3",
     "speak": "오늘"
   },
+  "오다": {
+    "file": "c624-b2e4.mp3",
+    "speak": "오다"
+  },
+  "오디오": {
+    "file": "c624-b514-c624.mp3",
+    "speak": "오디오"
+  },
+  "오렌지": {
+    "file": "c624-b80c-c9c0.mp3",
+    "speak": "오렌지"
+  },
+  "오로라": {
+    "file": "c624-b85c-b77c.mp3",
+    "speak": "오로라"
+  },
+  "오른쪽": {
+    "file": "c624-b978-cabd.mp3",
+    "speak": "오른쪽"
+  },
+  "오리": {
+    "file": "c624-b9ac.mp3",
+    "speak": "오리"
+  },
+  "오빠": {
+    "file": "c624-be60.mp3",
+    "speak": "오빠"
+  },
   "오이": {
     "file": "c624-c774.mp3",
     "speak": "오이"
+  },
+  "오전": {
+    "file": "c624-c804.mp3",
+    "speak": "오전"
+  },
+  "오토바이": {
+    "file": "c624-d1a0-bc14-c774.mp3",
+    "speak": "오토바이"
+  },
+  "오페라": {
+    "file": "c624-d398-b77c.mp3",
+    "speak": "오페라"
   },
   "오후": {
     "file": "c624-d6c4.mp3",
@@ -1479,9 +2755,21 @@
     "file": "c637.mp3",
     "speak": "옷"
   },
+  "옷이": {
+    "file": "c637-c774.mp3",
+    "speak": "옷이"
+  },
   "와": {
     "file": "c640.mp3",
     "speak": "와"
+  },
+  "와플": {
+    "file": "c640-d50c.mp3",
+    "speak": "와플"
+  },
+  "왕": {
+    "file": "c655.mp3",
+    "speak": "왕"
   },
   "왜": {
     "file": "c65c.mp3",
@@ -1491,25 +2779,85 @@
     "file": "c678.mp3",
     "speak": "외"
   },
+  "외교": {
+    "file": "c678-ad50.mp3",
+    "speak": "외교"
+  },
+  "왼쪽": {
+    "file": "c67c-cabd.mp3",
+    "speak": "왼쪽"
+  },
   "요": {
     "file": "c694.mp3",
     "speak": "요"
+  },
+  "요구": {
+    "file": "c694-ad6c.mp3",
+    "speak": "요구"
+  },
+  "요리": {
+    "file": "c694-b9ac.mp3",
+    "speak": "요리"
+  },
+  "욕실": {
+    "file": "c695-c2e4.mp3",
+    "speak": "욕실"
   },
   "우": {
     "file": "c6b0.mp3",
     "speak": "우"
   },
+  "우롱차": {
+    "file": "c6b0-b871-cc28.mp3",
+    "speak": "우롱차"
+  },
   "우리": {
     "file": "c6b0-b9ac.mp3",
     "speak": "우리"
+  },
+  "우유": {
+    "file": "c6b0-c720.mp3",
+    "speak": "우유"
+  },
+  "우주": {
+    "file": "c6b0-c8fc.mp3",
+    "speak": "우주"
+  },
+  "우체국": {
+    "file": "c6b0-ccb4-ad6d.mp3",
+    "speak": "우체국"
+  },
+  "우표": {
+    "file": "c6b0-d45c.mp3",
+    "speak": "우표"
+  },
+  "운": {
+    "file": "c6b4.mp3",
+    "speak": "운"
+  },
+  "운동장": {
+    "file": "c6b4-b3d9-c7a5.mp3",
+    "speak": "운동장"
   },
   "울": {
     "file": "c6b8.mp3",
     "speak": "울"
   },
+  "웃다": {
+    "file": "c6c3-b2e4.mp3",
+    "speak": "웃다"
+  },
   "워": {
     "file": "c6cc.mp3",
     "speak": "워"
+  },
+  "원숭이": {
+    "file": "c6d0-c22d-c774.mp3",
+    "speak": "원숭이"
+  },
+  "월요일": {
+    "file": "c6d4-c694-c77c.mp3",
+    "speak": "월요일"
   },
   "웨": {
     "file": "c6e8.mp3",
@@ -1519,6 +2867,10 @@
     "file": "c704.mp3",
     "speak": "위"
   },
+  "위험": {
+    "file": "c704-d5d8.mp3",
+    "speak": "위험"
+  },
   "유": {
     "file": "c720.mp3",
     "speak": "유"
@@ -1527,17 +2879,45 @@
     "file": "c720-b9ac.mp3",
     "speak": "유리"
   },
+  "유자차": {
+    "file": "c720-c790-cc28.mp3",
+    "speak": "유자차"
+  },
   "으": {
     "file": "c73c.mp3",
     "speak": "으"
+  },
+  "은색": {
+    "file": "c740-c0c9.mp3",
+    "speak": "은색"
+  },
+  "은행": {
+    "file": "c740-d589.mp3",
+    "speak": "은행"
   },
   "음": {
     "file": "c74c.mp3",
     "speak": "음"
   },
+  "음료": {
+    "file": "c74c-b8cc.mp3",
+    "speak": "음료"
+  },
+  "음악": {
+    "file": "c74c-c545.mp3",
+    "speak": "음악"
+  },
+  "음악을 들어요": {
+    "file": "c74c-c545-c744-20-b4e4-c5b4-c694.mp3",
+    "speak": "음악을 들어요"
+  },
   "의": {
     "file": "c758.mp3",
     "speak": "의"
+  },
+  "의무": {
+    "file": "c758-bb34.mp3",
+    "speak": "의무"
   },
   "의사": {
     "file": "c758-c0ac.mp3",
@@ -1551,6 +2931,10 @@
     "file": "c774.mp3",
     "speak": "이"
   },
+  "이따가": {
+    "file": "c774-b530-ac00.mp3",
+    "speak": "이따가"
+  },
   "이름": {
     "file": "c774-b984.mp3",
     "speak": "이름"
@@ -1558,6 +2942,18 @@
   "이모": {
     "file": "c774-baa8.mp3",
     "speak": "이모"
+  },
+  "이번": {
+    "file": "c774-bc88.mp3",
+    "speak": "이번"
+  },
+  "이불": {
+    "file": "c774-bd88.mp3",
+    "speak": "이불"
+  },
+  "이사": {
+    "file": "c774-c0ac.mp3",
+    "speak": "이사"
   },
   "이야기": {
     "file": "c774-c57c-ae30.mp3",
@@ -1571,9 +2967,29 @@
     "file": "c77c.mp3",
     "speak": "일"
   },
+  "일요일": {
+    "file": "c77c-c694-c77c.mp3",
+    "speak": "일요일"
+  },
+  "일하다": {
+    "file": "c77c-d558-b2e4.mp3",
+    "speak": "일하다"
+  },
   "입": {
     "file": "c785.mp3",
     "speak": "입"
+  },
+  "입구": {
+    "file": "c785-ad6c.mp3",
+    "speak": "입구"
+  },
+  "입문": {
+    "file": "c785-bb38.mp3",
+    "speak": "입문"
+  },
+  "입학": {
+    "file": "c785-d559.mp3",
+    "speak": "입학"
   },
   "있": {
     "file": "c788.mp3",
@@ -1587,13 +3003,61 @@
     "file": "c790.mp3",
     "speak": "자"
   },
+  "자다": {
+    "file": "c790-b2e4.mp3",
+    "speak": "자다"
+  },
+  "자동차": {
+    "file": "c790-b3d9-cc28.mp3",
+    "speak": "자동차"
+  },
+  "자라": {
+    "file": "c790-b77c.mp3",
+    "speak": "자라"
+  },
+  "자료": {
+    "file": "c790-b8cc.mp3",
+    "speak": "자료"
+  },
   "자유": {
     "file": "c790-c720.mp3",
     "speak": "자유"
   },
+  "자전거": {
+    "file": "c790-c804-ac70.mp3",
+    "speak": "자전거"
+  },
+  "작년": {
+    "file": "c791-b144.mp3",
+    "speak": "작년"
+  },
+  "잘했어요": {
+    "file": "c798-d588-c5b4-c694.mp3",
+    "speak": "잘했어요"
+  },
+  "잡지": {
+    "file": "c7a1-c9c0.mp3",
+    "speak": "잡지"
+  },
+  "잡채": {
+    "file": "c7a1-cc44.mp3",
+    "speak": "잡채"
+  },
+  "장난감": {
+    "file": "c7a5-b09c-ac10.mp3",
+    "speak": "장난감"
+  },
+  "장미": {
+    "file": "c7a5-bbf8.mp3",
+    "speak": "장미"
+  },
   "재": {
     "file": "c7ac.mp3",
     "speak": "재"
+  },
+  "재미": {
+    "file": "c7ac-bbf8.mp3",
+    "speak": "재미"
   },
   "쟈": {
     "file": "c7c8.mp3",
@@ -1606,6 +3070,30 @@
   "저": {
     "file": "c800.mp3",
     "speak": "저"
+  },
+  "저녁": {
+    "file": "c800-b141.mp3",
+    "speak": "저녁"
+  },
+  "전라도": {
+    "file": "c804-b77c-b3c4.mp3",
+    "speak": "전라도"
+  },
+  "전화": {
+    "file": "c804-d654.mp3",
+    "speak": "전화"
+  },
+  "점심": {
+    "file": "c810-c2ec.mp3",
+    "speak": "점심"
+  },
+  "정류장": {
+    "file": "c815-b958-c7a5.mp3",
+    "speak": "정류장"
+  },
+  "정문": {
+    "file": "c815-bb38.mp3",
+    "speak": "정문"
   },
   "제": {
     "file": "c81c.mp3",
@@ -1622,6 +3110,18 @@
   "조": {
     "file": "c870.mp3",
     "speak": "조"
+  },
+  "종": {
+    "file": "c885.mp3",
+    "speak": "종"
+  },
+  "좋다": {
+    "file": "c88b-b2e4.mp3",
+    "speak": "좋다"
+  },
+  "좋아요": {
+    "file": "c88b-c544-c694.mp3",
+    "speak": "좋아요"
   },
   "좌": {
     "file": "c88c.mp3",
@@ -1643,9 +3143,33 @@
     "file": "c8fc.mp3",
     "speak": "주"
   },
+  "주말": {
+    "file": "c8fc-b9d0.mp3",
+    "speak": "주말"
+  },
+  "주세요": {
+    "file": "c8fc-c138-c694.mp3",
+    "speak": "주세요"
+  },
   "주스": {
     "file": "c8fc-c2a4.mp3",
     "speak": "주스"
+  },
+  "주차장": {
+    "file": "c8fc-cc28-c7a5.mp3",
+    "speak": "주차장"
+  },
+  "주황색": {
+    "file": "c8fc-d669-c0c9.mp3",
+    "speak": "주황색"
+  },
+  "죽": {
+    "file": "c8fd.mp3",
+    "speak": "죽"
+  },
+  "줄": {
+    "file": "c904.mp3",
+    "speak": "줄"
   },
   "줘": {
     "file": "c918.mp3",
@@ -1675,9 +3199,37 @@
     "file": "c9c0.mp3",
     "speak": "지"
   },
+  "지갑": {
+    "file": "c9c0-ac11.mp3",
+    "speak": "지갑"
+  },
+  "지도": {
+    "file": "c9c0-b3c4.mp3",
+    "speak": "지도"
+  },
+  "지폐": {
+    "file": "c9c0-d3d0.mp3",
+    "speak": "지폐"
+  },
+  "지하철": {
+    "file": "c9c0-d558-cca0.mp3",
+    "speak": "지하철"
+  },
+  "직업": {
+    "file": "c9c1-c5c5.mp3",
+    "speak": "직업"
+  },
   "집": {
     "file": "c9d1.mp3",
     "speak": "집"
+  },
+  "집에": {
+    "file": "c9d1-c5d0.mp3",
+    "speak": "집에"
+  },
+  "집에 가요": {
+    "file": "c9d1-c5d0-20-ac00-c694.mp3",
+    "speak": "집에 가요"
   },
   "짜": {
     "file": "c9dc.mp3",
@@ -1767,13 +3319,41 @@
     "file": "cc28.mp3",
     "speak": "차"
   },
+  "차이": {
+    "file": "cc28-c774.mp3",
+    "speak": "차이"
+  },
+  "참외": {
+    "file": "cc38-c678.mp3",
+    "speak": "참외"
+  },
+  "창문": {
+    "file": "cc3d-bb38.mp3",
+    "speak": "창문"
+  },
   "채": {
     "file": "cc44.mp3",
     "speak": "채"
   },
+  "채소": {
+    "file": "cc44-c18c.mp3",
+    "speak": "채소"
+  },
   "책": {
     "file": "cc45.mp3",
     "speak": "책"
+  },
+  "책상": {
+    "file": "cc45-c0c1.mp3",
+    "speak": "책상"
+  },
+  "책을 봐요": {
+    "file": "cc45-c744-20-bd10-c694.mp3",
+    "speak": "책을 봐요"
+  },
+  "책이": {
+    "file": "cc45-c774.mp3",
+    "speak": "책이"
   },
   "챠": {
     "file": "cc60.mp3",
@@ -1803,6 +3383,14 @@
     "file": "cd08.mp3",
     "speak": "초"
   },
+  "초록색": {
+    "file": "cd08-b85d-c0c9.mp3",
+    "speak": "초록색"
+  },
+  "초콜릿": {
+    "file": "cd08-cf5c-b9bf.mp3",
+    "speak": "초콜릿"
+  },
   "촤": {
     "file": "cd24.mp3",
     "speak": "촤"
@@ -1822,6 +3410,22 @@
   "추": {
     "file": "cd94.mp3",
     "speak": "추"
+  },
+  "추위": {
+    "file": "cd94-c704.mp3",
+    "speak": "추위"
+  },
+  "축구": {
+    "file": "cd95-ad6c.mp3",
+    "speak": "축구"
+  },
+  "축하": {
+    "file": "cd95-d558.mp3",
+    "speak": "축하"
+  },
+  "출구": {
+    "file": "cd9c-ad6c.mp3",
+    "speak": "출구"
   },
   "춰": {
     "file": "cdb0.mp3",
@@ -1851,6 +3455,18 @@
     "file": "ce58.mp3",
     "speak": "치"
   },
+  "치과": {
+    "file": "ce58-acfc.mp3",
+    "speak": "치과"
+  },
+  "치마": {
+    "file": "ce58-b9c8.mp3",
+    "speak": "치마"
+  },
+  "치아": {
+    "file": "ce58-c544.mp3",
+    "speak": "치아"
+  },
   "친": {
     "file": "ce5c.mp3",
     "speak": "친"
@@ -1859,9 +3475,17 @@
     "file": "ce5c-ad6c.mp3",
     "speak": "친구"
   },
+  "친구를 만나요": {
+    "file": "ce5c-ad6c-b97c-20-b9cc-b098-c694.mp3",
+    "speak": "친구를 만나요"
+  },
   "침": {
     "file": "ce68.mp3",
     "speak": "침"
+  },
+  "침대": {
+    "file": "ce68-b300.mp3",
+    "speak": "침대"
   },
   "카": {
     "file": "ce74.mp3",
@@ -1871,9 +3495,21 @@
     "file": "ce74-b4dc.mp3",
     "speak": "카드"
   },
+  "카레": {
+    "file": "ce74-b808.mp3",
+    "speak": "카레"
+  },
   "카메라": {
     "file": "ce74-ba54-b77c.mp3",
     "speak": "카메라"
+  },
+  "카카오": {
+    "file": "ce74-ce74-c624.mp3",
+    "speak": "카카오"
+  },
+  "칼": {
+    "file": "ce7c.mp3",
+    "speak": "칼"
   },
   "캐": {
     "file": "ce90.mp3",
@@ -1891,9 +3527,17 @@
     "file": "cee4.mp3",
     "speak": "커"
   },
+  "커튼": {
+    "file": "cee4-d2bc.mp3",
+    "speak": "커튼"
+  },
   "커피": {
     "file": "cee4-d53c.mp3",
     "speak": "커피"
+  },
+  "컵": {
+    "file": "cef5.mp3",
+    "speak": "컵"
   },
   "케": {
     "file": "cf00.mp3",
@@ -1915,6 +3559,18 @@
     "file": "cf54.mp3",
     "speak": "코"
   },
+  "코끼리": {
+    "file": "cf54-b07c-b9ac.mp3",
+    "speak": "코끼리"
+  },
+  "코뿔소": {
+    "file": "cf54-bfd4-c18c.mp3",
+    "speak": "코뿔소"
+  },
+  "콩": {
+    "file": "cf69.mp3",
+    "speak": "콩"
+  },
   "콰": {
     "file": "cf70.mp3",
     "speak": "콰"
@@ -1934,6 +3590,10 @@
   "쿠": {
     "file": "cfe0.mp3",
     "speak": "쿠"
+  },
+  "쿠키": {
+    "file": "cfe0-d0a4.mp3",
+    "speak": "쿠키"
   },
   "쿼": {
     "file": "cffc.mp3",
@@ -1955,6 +3615,10 @@
     "file": "d06c.mp3",
     "speak": "크"
   },
+  "크기": {
+    "file": "d06c-ae30.mp3",
+    "speak": "크기"
+  },
   "킈": {
     "file": "d088.mp3",
     "speak": "킈"
@@ -1967,9 +3631,21 @@
     "file": "d0c0.mp3",
     "speak": "타"
   },
+  "탈": {
+    "file": "d0c8.mp3",
+    "speak": "탈"
+  },
   "태": {
     "file": "d0dc.mp3",
     "speak": "태"
+  },
+  "태풍": {
+    "file": "d0dc-d48d.mp3",
+    "speak": "태풍"
+  },
+  "택시": {
+    "file": "d0dd-c2dc.mp3",
+    "speak": "택시"
   },
   "탸": {
     "file": "d0f8.mp3",
@@ -1982,6 +3658,10 @@
   "터": {
     "file": "d130.mp3",
     "speak": "터"
+  },
+  "털": {
+    "file": "d138.mp3",
+    "speak": "털"
   },
   "테": {
     "file": "d14c.mp3",
@@ -1998,6 +3678,18 @@
   "토": {
     "file": "d1a0.mp3",
     "speak": "토"
+  },
+  "토끼": {
+    "file": "d1a0-b07c.mp3",
+    "speak": "토끼"
+  },
+  "토마토": {
+    "file": "d1a0-b9c8-d1a0.mp3",
+    "speak": "토마토"
+  },
+  "토요일": {
+    "file": "d1a0-c694-c77c.mp3",
+    "speak": "토요일"
   },
   "톼": {
     "file": "d1bc.mp3",
@@ -2039,6 +3731,10 @@
     "file": "d2b8.mp3",
     "speak": "트"
   },
+  "트럭": {
+    "file": "d2b8-b7ed.mp3",
+    "speak": "트럭"
+  },
   "틔": {
     "file": "d2d4.mp3",
     "speak": "틔"
@@ -2050,6 +3746,18 @@
   "파": {
     "file": "d30c.mp3",
     "speak": "파"
+  },
+  "파란색": {
+    "file": "d30c-b780-c0c9.mp3",
+    "speak": "파란색"
+  },
+  "파스타": {
+    "file": "d30c-c2a4-d0c0.mp3",
+    "speak": "파스타"
+  },
+  "팔": {
+    "file": "d314.mp3",
+    "speak": "팔"
   },
   "패": {
     "file": "d328.mp3",
@@ -2074,6 +3782,14 @@
   "펴": {
     "file": "d3b4.mp3",
     "speak": "펴"
+  },
+  "편의점": {
+    "file": "d3b8-c758-c810.mp3",
+    "speak": "편의점"
+  },
+  "평일": {
+    "file": "d3c9-c77c.mp3",
+    "speak": "평일"
   },
   "폐": {
     "file": "d3d0.mp3",
@@ -2107,6 +3823,10 @@
     "file": "d478.mp3",
     "speak": "푸"
   },
+  "풀": {
+    "file": "d480.mp3",
+    "speak": "풀"
+  },
   "풔": {
     "file": "d494.mp3",
     "speak": "풔"
@@ -2135,6 +3855,14 @@
     "file": "d53c.mp3",
     "speak": "피"
   },
+  "피부": {
+    "file": "d53c-bd80.mp3",
+    "speak": "피부"
+  },
+  "피아노": {
+    "file": "d53c-c544-b178.mp3",
+    "speak": "피아노"
+  },
   "피자": {
     "file": "d53c-c790.mp3",
     "speak": "피자"
@@ -2147,9 +3875,17 @@
     "file": "d558-b098.mp3",
     "speak": "하나"
   },
+  "하늘": {
+    "file": "d558-b298.mp3",
+    "speak": "하늘"
+  },
   "하마": {
     "file": "d558-b9c8.mp3",
     "speak": "하마"
+  },
+  "하얀색": {
+    "file": "d558-c580-c0c9.mp3",
+    "speak": "하얀색"
   },
   "학": {
     "file": "d559.mp3",
@@ -2159,9 +3895,17 @@
     "file": "d559-ad50.mp3",
     "speak": "학교"
   },
+  "학교에 가요": {
+    "file": "d559-ad50-c5d0-20-ac00-c694.mp3",
+    "speak": "학교에 가요"
+  },
   "학생": {
     "file": "d559-c0dd.mp3",
     "speak": "학생"
+  },
+  "학생증": {
+    "file": "d559-c0dd-c99d.mp3",
+    "speak": "학생증"
   },
   "한": {
     "file": "d55c.mp3",
@@ -2171,9 +3915,29 @@
     "file": "d55c-ad6d.mp3",
     "speak": "한국"
   },
+  "한국말": {
+    "file": "d55c-ad6d-b9d0.mp3",
+    "speak": "한국말"
+  },
+  "한국어": {
+    "file": "d55c-ad6d-c5b4.mp3",
+    "speak": "한국어"
+  },
+  "한국어를 배워요": {
+    "file": "d55c-ad6d-c5b4-b97c-20-bc30-c6cc-c694.mp3",
+    "speak": "한국어를 배워요"
+  },
   "한글": {
     "file": "d55c-ae00.mp3",
     "speak": "한글"
+  },
+  "한라산": {
+    "file": "d55c-b77c-c0b0.mp3",
+    "speak": "한라산"
+  },
+  "할인": {
+    "file": "d560-c778.mp3",
+    "speak": "할인"
   },
   "합": {
     "file": "d569.mp3",
@@ -2182,6 +3946,14 @@
   "해": {
     "file": "d574.mp3",
     "speak": "해"
+  },
+  "해돋이": {
+    "file": "d574-b3cb-c774.mp3",
+    "speak": "해돋이"
+  },
+  "햇빛": {
+    "file": "d587-be5b.mp3",
+    "speak": "햇빛"
   },
   "햐": {
     "file": "d590.mp3",
@@ -2195,6 +3967,10 @@
     "file": "d5c8.mp3",
     "speak": "허"
   },
+  "허리": {
+    "file": "d5c8-b9ac.mp3",
+    "speak": "허리"
+  },
   "헤": {
     "file": "d5e4.mp3",
     "speak": "헤"
@@ -2202,6 +3978,14 @@
   "혀": {
     "file": "d600.mp3",
     "speak": "혀"
+  },
+  "현금": {
+    "file": "d604-ae08.mp3",
+    "speak": "현금"
+  },
+  "형": {
+    "file": "d615.mp3",
+    "speak": "형"
   },
   "혜": {
     "file": "d61c.mp3",
@@ -2211,13 +3995,53 @@
     "file": "d638.mp3",
     "speak": "호"
   },
+  "호두": {
+    "file": "d638-b450.mp3",
+    "speak": "호두"
+  },
+  "호랑이": {
+    "file": "d638-b791-c774.mp3",
+    "speak": "호랑이"
+  },
   "호수": {
     "file": "d638-c218.mp3",
     "speak": "호수"
   },
+  "호텔": {
+    "file": "d638-d154.mp3",
+    "speak": "호텔"
+  },
+  "홍차": {
+    "file": "d64d-cc28.mp3",
+    "speak": "홍차"
+  },
   "화": {
     "file": "d654.mp3",
     "speak": "화"
+  },
+  "화가": {
+    "file": "d654-ac00.mp3",
+    "speak": "화가"
+  },
+  "화요일": {
+    "file": "d654-c694-c77c.mp3",
+    "speak": "화요일"
+  },
+  "화장실": {
+    "file": "d654-c7a5-c2e4.mp3",
+    "speak": "화장실"
+  },
+  "화해": {
+    "file": "d654-d574.mp3",
+    "speak": "화해"
+  },
+  "환승": {
+    "file": "d658-c2b9.mp3",
+    "speak": "환승"
+  },
+  "환자": {
+    "file": "d658-c790.mp3",
+    "speak": "환자"
   },
   "홰": {
     "file": "d670.mp3",
@@ -2231,6 +4055,14 @@
     "file": "d68c-c0ac.mp3",
     "speak": "회사"
   },
+  "회색": {
+    "file": "d68c-c0c9.mp3",
+    "speak": "회색"
+  },
+  "회의": {
+    "file": "d68c-c758.mp3",
+    "speak": "회의"
+  },
   "효": {
     "file": "d6a8.mp3",
     "speak": "효"
@@ -2238,6 +4070,14 @@
   "후": {
     "file": "d6c4.mp3",
     "speak": "후"
+  },
+  "후문": {
+    "file": "d6c4-bb38.mp3",
+    "speak": "후문"
+  },
+  "후추": {
+    "file": "d6c4-cd94.mp3",
+    "speak": "후추"
   },
   "훠": {
     "file": "d6e0.mp3",
