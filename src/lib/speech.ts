@@ -38,6 +38,11 @@ export function playPronunciation(text: string): void {
   }
 }
 
+/** Keep a spoken answer on screen until its recording ends. */
+export function pronunciationPlaying(): boolean {
+  return !!player && !player.paused && !player.ended
+}
+
 /** Last resort when a clip is missing or the device blocks playback. */
 export function speakKorean(text: string): boolean {
   if (!speechSupported() || !text) return false

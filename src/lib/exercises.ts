@@ -53,7 +53,7 @@ function charToSound(jamo: Jamo, pool: Jamo[], rng: () => number, id: string): E
   return {
     id,
     kind: "char-to-sound",
-    prompt: "Which reading matches this letter?",
+    prompt: "Which guide matches this letter?",
     character: jamo.char,
     romanization: jamo.romanization,
     choices: options.map((item) => ({
@@ -138,7 +138,7 @@ function readExercise(word: Vocab, bank: string[], rng: () => number, id: string
   return {
     id,
     kind: "read",
-    prompt: "How do you read this?",
+    prompt: "Which romanization matches this word?",
     character: word.hangul,
     romanization: word.romanization,
     meaning: word.meaning,
@@ -229,12 +229,21 @@ function hearLetter(j: Jamo, pool: Jamo[], rng: () => number, id: string): Exerc
   return {
     id,
     kind: "listen",
-    prompt: "Which letter do you hear?",
-    note: j.kind === "consonant" ? "Listen to the start of the example." : "Listen for the vowel.",
+    prompt:
+      j.kind === "consonant" ? "Which consonant starts this block?" : "Which vowel is in the first block?",
+    note:
+      j.kind === "consonant"
+        ? "The vowel is ㅏ. If you hear only the vowel, choose silent ㅇ."
+        : "Listen only to the first syllable.",
     listen: j.char,
     choices: options.map((k) => ({ id: k.id, title: k.char, hangul: true })),
     answerId: j.id,
-    explain: "The example uses " + j.char + ".",
+    explain:
+      j.char === "ㅇ"
+        ? "아 begins with silent ㅇ."
+        : j.char === "ㅠ"
+          ? "유리 starts with 유, which uses ㅠ."
+          : "The example uses " + j.char + ".",
     focusIds: [jamoCardId(j.id)],
   }
 }

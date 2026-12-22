@@ -18,7 +18,7 @@ export const JAMO: Jamo[] = [
     kind: "vowel",
     hint: "a in father",
     detail:
-      "Hangul is the Korean alphabet. Open your mouth and say “ah”. Write ㅏ to the right of silent ㅇ to form the syllable 아.",
+      "Hangul is the Korean alphabet. Open your mouth and say “ah”. In 아, the vowel ㅏ sits to the right of a silent ㅇ.",
   },
   {
     id: "eo",
@@ -133,7 +133,7 @@ export const JAMO: Jamo[] = [
     char: "ㅘ",
     romanization: "wa",
     kind: "vowel",
-    hint: "wa in waffle",
+    hint: "w + ah",
     detail: "ㅗ and ㅏ written together. Say “wa”.",
   },
   {
@@ -157,8 +157,8 @@ export const JAMO: Jamo[] = [
     char: "ㅝ",
     romanization: "wo",
     kind: "vowel",
-    hint: "wo in wonder",
-    detail: "ㅜ plus ㅓ. Say “wo” as in “wonder”.",
+    hint: "w + ㅓ",
+    detail: "ㅜ plus ㅓ. Glide quickly from rounded lips into ㅓ, all in one syllable.",
   },
   {
     id: "we",
@@ -224,9 +224,9 @@ export const JAMO: Jamo[] = [
     char: "ㄹ",
     romanization: "r/l",
     kind: "consonant",
-    hint: "tt in butter, or l",
+    hint: "American tt in butter, or l",
     detail:
-      "Between vowels, a quick flap — the American “tt” in “butter”, or a Spanish r. At the end of a word it is l, as in “feel”.",
+      "Between vowels, a quick flap — the American “tt” in “butter”, or a Spanish r. At the end of a word, keep your tongue tip at the ridge behind your upper teeth for a light l.",
   },
   {
     id: "m",

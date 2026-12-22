@@ -15,6 +15,8 @@ const hash = createHash("sha256")
   .update(worker)
   .update(readFileSync("dist/tiger.webp"))
 for (const name of sounds) hash.update(readFileSync("dist/sfx/" + name))
+// Pronunciation retakes can keep their Unicode file names.
+for (const name of readdirSync("dist/audio").sort()) hash.update(readFileSync("dist/audio/" + name))
 const version = hash.digest("hex").slice(0, 12)
 writeFileSync(
   "dist/sw.js",

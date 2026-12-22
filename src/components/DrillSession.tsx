@@ -7,7 +7,7 @@ import { Progress } from "@/components/ui/progress"
 import { AudioButton } from "@/components/AudioButton"
 import { builtSyllable, type Exercise } from "@/lib/exercises"
 import { useProgress } from "@/lib/progress"
-import { playPronunciation } from "@/lib/speech"
+import { playPronunciation, pronunciationPlaying } from "@/lib/speech"
 import { playCorrect, playWrong } from "@/lib/sfx"
 import { jamoById } from "@/data/jamo"
 
@@ -158,7 +158,15 @@ export function DrillSession({
       const syllables = (audioClips[text]?.speak ?? text).length
       delay = syllables <= 1 ? 900 : syllables <= 3 ? 1100 : 1250
     }
-    timer.current = window.setTimeout(() => advance(true), speed ? 300 : delay)
+    const deadline = Date.now() + 3000
+    function finishFeedback() {
+      if (!speed && state.sound && pronunciationPlaying() && Date.now() < deadline) {
+        timer.current = window.setTimeout(finishFeedback, 80)
+        return
+      }
+      advance(true)
+    }
+    timer.current = window.setTimeout(finishFeedback, speed ? 300 : delay)
   }
 
   function answerChoice(id: string) {

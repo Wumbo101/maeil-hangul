@@ -23,7 +23,7 @@ async function precache() {
     while (queue.length) {
       const path = queue.pop()
       try {
-        await store.add(url(path))
+        await store.add(new Request(url(path), { cache: "reload" }))
       } catch {
         /* Fetch missing clips on demand. */
       }

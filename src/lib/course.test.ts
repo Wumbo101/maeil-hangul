@@ -36,3 +36,20 @@ it("prioritizes missed letters and seeds a repeatable daily set", () => {
     expect(q.choices?.find((c) => c.id === q.answerId)?.title).toBe(q.listen)
   }
 })
+
+it("specifies the target in multi-sound examples and avoids merged vowel pairs", () => {
+  const seen = new Set<string>()
+  for (let seed = 0; seed < 150; seed++) {
+    for (const q of practice("listen", LESSONS, {}, seed)) {
+      if (!q.focusIds[0].startsWith("jamo:")) continue
+      const target = q.listen!
+      seen.add(target)
+      if (target === "ㅠ") expect(q.prompt).toContain("first block")
+      if (target === "ㅇ") expect(q.note).toContain("silent")
+      for (const group of ["ㅐㅔ", "ㅒㅖ", "ㅙㅚㅞ", "ㅏㅇ"]) {
+        if (group.includes(target)) expect(q.choices?.filter((c) => group.includes(c.title))).toHaveLength(1)
+      }
+    }
+  }
+  expect(seen.size).toBe(40)
+})

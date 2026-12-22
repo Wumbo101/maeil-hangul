@@ -88,7 +88,12 @@ def collect() -> dict[str, str]:
 
 
 async def synthesize(text: str, path: Path) -> None:
-    communicate = edge_tts.Communicate(text, VOICE, rate=RATE)
+    # Selected by comparing clips for onset clarity and sentence intonation.
+    injoon = text in "곰 봄 몸 공 여우 국수 소파 봉투 정류장".split()
+    ending = {"밥을 먹어요": "...", "음악을 들어요": "...", "한국어를 배워요": "!"}
+    spoken = text + ("." if injoon else ending.get(text, ""))
+    voice = "ko-KR-InJoonNeural" if injoon else VOICE
+    communicate = edge_tts.Communicate(spoken, voice, rate=RATE)
     await communicate.save(str(path))
 
 

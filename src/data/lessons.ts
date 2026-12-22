@@ -71,7 +71,7 @@ const originals: Lesson[] = [
     newJamo: ["ieung"],
     concept: {
       title: "One block per syllable",
-      body: "A Korean syllable starts with a consonant letter. When you only hear a vowel, write silent ㅇ first. A vertical vowel goes on the right (ㅇ + ㅏ → 아). A horizontal vowel goes below (ㅇ + ㅗ → 오).",
+      body: "A Korean syllable starts with a consonant letter. A syllable that begins with a vowel sound starts with silent ㅇ. A vertical vowel goes on the right (ㅇ + ㅏ → 아). A horizontal vowel goes below (ㅇ + ㅗ → 오).",
       examples: [
         { hangul: "아", caption: "a · ah!" },
         { hangul: "어", caption: "eo · uh…" },
@@ -165,7 +165,7 @@ const originals: Lesson[] = [
       { hangul: "하마", romanization: "hama", meaning: "hippo" },
     ],
     builds: [
-      { hangul: "하", meaning: "stem of 하다 (to do)", lexical: true },
+      { hangul: "하", meaning: "verb stem in 하다 (to do)", lexical: true },
       { hangul: "주", meaning: "week", lexical: true },
     ],
   },
@@ -181,7 +181,7 @@ const originals: Lesson[] = [
       { hangul: "코", romanization: "ko", meaning: "nose" },
       { hangul: "차", romanization: "cha", meaning: "tea; car" },
       { hangul: "커피", romanization: "keopi", meaning: "coffee" },
-      { hangul: "포도", romanization: "podo", meaning: "grape" },
+      { hangul: "포도", romanization: "podo", meaning: "grapes" },
       { hangul: "피자", romanization: "pija", meaning: "pizza" },
       { hangul: "기차", romanization: "gicha", meaning: "train" },
       { hangul: "키", romanization: "ki", meaning: "height; key" },
@@ -290,7 +290,7 @@ const originals: Lesson[] = [
     newJamo: [],
     concept: {
       title: "A consonant underneath",
-      body: "A consonant at the bottom of a block is called 받침 (batchim). At the end of a word you’ll hear one of seven sounds. Only k, t and p stop without a puff of air. Keep n, m, ng and l audible. A following syllable can change the sound.",
+      body: "A consonant at the bottom of a block is called 받침 (batchim). At a pause, a final consonant has one of seven sounds. Only k, t and p stop without a puff of air. Keep n, m, ng and l audible. A following syllable can change the sound.",
       examples: [
         { hangul: "국", caption: "guk · soup" },
         { hangul: "눈", caption: "nun · eye; snow" },
@@ -369,7 +369,7 @@ const originals: Lesson[] = [
       { hangul: "쌀", romanization: "ssal", meaning: "uncooked rice" },
       { hangul: "떡", romanization: "tteok", meaning: "rice cake" },
       { hangul: "꼬리", romanization: "kkori", meaning: "tail" },
-      { hangul: "있어요", romanization: "isseoyo", meaning: "there is; I have" },
+      { hangul: "있어요", romanization: "isseoyo", meaning: "there is / I have" },
       { hangul: "아저씨", romanization: "ajeossi", meaning: "middle-aged man" },
     ],
     builds: [
@@ -414,7 +414,7 @@ const originals: Lesson[] = [
       { hangul: "셋", romanization: "set", meaning: "three" },
     ],
     builds: [
-      { hangul: "한", meaning: "one (before a noun)", lexical: true },
+      { hangul: "한", meaning: "one (before a noun or counter)", lexical: true },
       { hangul: "글", meaning: "writing", lexical: true },
     ],
   },
