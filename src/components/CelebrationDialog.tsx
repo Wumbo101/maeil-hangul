@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { Confetti } from "@/components/Confetti"
+import { Tiger } from "@/pages/Shop"
 import { Flame } from "@/components/Flame"
 import { useProgress, type Celebration } from "@/lib/progress"
 
@@ -55,7 +56,7 @@ function copyFor(celebration: Celebration): { kicker: string; title: string; bod
 }
 
 export function CelebrationDialog() {
-  const { celebration, dismissCelebration } = useProgress()
+  const { celebration, dismissCelebration, state } = useProgress()
   const copy = celebration ? copyFor(celebration) : null
 
   return (
@@ -69,7 +70,11 @@ export function CelebrationDialog() {
         {celebration && copy ? (
           <div className="relative flex flex-col items-center px-2 py-4 text-center">
             <Confetti />
-            <Flame className="relative z-10 h-28 w-24" />
+            {celebration.type === "milestone" ? (
+              <Tiger mini worn={state.locker?.worn} />
+            ) : (
+              <Flame className="relative z-10 h-28 w-24" />
+            )}
             <p className="relative z-10 mt-2 text-xs font-extrabold tracking-[0.16em] text-flame uppercase">
               {copy.kicker}
             </p>

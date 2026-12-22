@@ -5,6 +5,7 @@ import { MonthCalendar } from "@/components/MonthCalendar"
 import { addDays, parseLocalDate } from "@/lib/dates"
 import { useProgress } from "@/lib/progress"
 import { DAILY_GOAL_XP, FREEZE_CAP, MILESTONES, goalMetOn } from "@/lib/streak"
+import { RewardLink } from "./Shop"
 import { Streak, Quests } from "./HomePage"
 export function StreakPage() {
   const { state, today } = useProgress()
@@ -17,6 +18,7 @@ export function StreakPage() {
     <div className="stats">
       <div>
         <Streak />
+        <RewardLink />
         <div className="panel numbers">
           <span>
             <b>

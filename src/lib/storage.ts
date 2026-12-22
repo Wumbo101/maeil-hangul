@@ -3,6 +3,7 @@ import type { SrsCard } from "./srs"
 
 export type ProgressState = {
   version: 1
+  locker?: import("./rewards").Locker
   dailyRound?: string
   onboarded: boolean
   xp: number

@@ -80,7 +80,7 @@ export function SettingsDialog() {
         {confirming ? (
           <div className="grid gap-2">
             <p className="text-sm font-bold text-ink">
-              This wipes your streak, XP, and lessons on this device.
+              This clears your streak, XP, lessons, gems and collection in this browser.
             </p>
             <Button
               type="button"

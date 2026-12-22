@@ -17,6 +17,7 @@ import { SfxRoot } from "@/components/SfxRoot"
 import { Bolt, Flame } from "@/components/Flame"
 import { SettingsDialog } from "@/components/SettingsDialog"
 import { ProgressProvider, useProgress } from "@/lib/progress"
+import { Shop } from "@/pages/Shop"
 import { HomePage } from "@/pages/HomePage"
 import { LessonPage } from "@/pages/LessonPage"
 import { PathPage } from "@/pages/PathPage"
@@ -63,6 +64,11 @@ function Header() {
   )
 }
 function Frame() {
+  const { state } = useProgress()
+  const theme = state.locker?.worn.theme ?? ""
+  useEffect(() => {
+    document.documentElement.dataset.palette = theme
+  }, [theme])
   const { pathname } = useLocation()
   const lesson = pathname.startsWith("/lesson/")
   useEffect(() => {
@@ -88,6 +94,7 @@ export default function App() {
         <Routes>
           <Route element={<Frame />}>
             <Route index element={<HomePage />} />
+            <Route path="/shop" element={<Shop />} />
             <Route path="/learn" element={<PathPage />} />
             <Route path="/review" element={<ReviewPage />} />
             <Route path="/streak" element={<StreakPage />} />

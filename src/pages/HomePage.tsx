@@ -1,4 +1,4 @@
-import { asset } from "@/lib/asset"
+import { Tiger, RewardLink } from "./Shop"
 import { Link } from "react-router-dom"
 import { ArrowRight, BookOpen, Check, ChevronRight, Clock3, Snowflake, Sparkles } from "lucide-react"
 import { AudioButton } from "@/components/AudioButton"
@@ -16,7 +16,8 @@ function Hero() {
   const chars = lesson?.newJamo.map((id) => jamoById(id).char).join(" ")
   return (
     <section className="hero">
-      <img src={asset("tiger.webp")} alt="" fetchPriority="high" />
+      <Tiger worn={state.locker?.worn} />
+      <Link className="dress" to="/shop" aria-label="Dress your tiger" />
       <div className="hero-copy">
         <span className="chapter">
           <BookOpen size={16} />
@@ -212,6 +213,7 @@ export function HomePage() {
             {due.length} {due.length === 1 ? "card" : "cards"} ready to review <ArrowRight size={18} />
           </Link>
         )}
+        <RewardLink />
         <PathList preview />
       </div>
       <aside>

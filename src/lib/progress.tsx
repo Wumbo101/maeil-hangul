@@ -22,7 +22,9 @@ export type Celebration = {
 
 type Grade = { id: string; correct: boolean }
 
+import { redeem } from "./rewards"
 type ProgressApi = {
+  redeemItem: (id: string) => void
   state: ProgressState
   today: string
   due: SrsCard[]
@@ -135,7 +137,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           }
           lessonAttempts = {
             ...lessonAttempts,
-            [award.lessonId]: (lessonAttempts[award.lessonId] ?? 0) + 1,
+            [award.lessonId]: (lessonAttempts[award.lessonId] ?? (firstClear ? 0 : 1)) + 1,
           }
         }
         return {
@@ -159,6 +161,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       today,
       due: selectDue(state.cards, today),
       celebration,
+      redeemItem: (id) => setState((prev) => redeem(hydrate(prev, formatLocalDate(new Date())), id)),
       finishDaily: () => setState((prev) => ({ ...prev, dailyRound: today })),
       setSound: (on) => setState((prev) => ({ ...prev, sound: on })),
       setEffects: (on) => setState((prev) => ({ ...prev, effects: on })),

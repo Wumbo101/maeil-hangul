@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { ArrowLeft, ArrowRight, CheckCircle2, X } from "lucide-react"
+import { Tiger } from "./Shop"
+import { prize, level, badges } from "@/lib/rewards"
+import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { AudioButton } from "@/components/AudioButton"
@@ -59,6 +61,7 @@ export function LessonPage() {
   const [phase, setPhase] = useState<"teach" | "drill" | "done">("teach")
   const [summary, setSummary] = useState({ correct: 0, total: 0, xp: 0 })
   const [retry, setRetry] = useState(0)
+  const [startingXp] = useState(state.xp)
   const finished = useRef(false)
   const exercises = useMemo(
     () => (lesson ? buildLessonExercises(lesson, (state.lessonAttempts[lesson.id] ?? 0) + retry) : []),
@@ -125,10 +128,21 @@ export function LessonPage() {
     const next = nextLesson(state.completedLessonIds)
     return (
       <div className="finish">
-        <CheckCircle2 size={72} color="#0dba92" />
+        <Tiger worn={state.locker?.worn} mini />
         <small>Lesson complete</small>
         <h1>{lesson.title}</h1>
         <h2>+{summary.xp} XP</h2>
+        {badges
+          .filter(([n]) => startingXp < n && n <= state.xp)
+          .map(([, title, icon]) => (
+            <b key={title}>
+              {icon} New badge · {title}
+            </b>
+          ))}
+        <Link to="/shop" className="loot">
+          💎 +{prize(!!lesson.boss, (state.lessonAttempts[lesson.id] ?? 1) - 1)}{" "}
+          {(state.lessonAttempts[lesson.id] ?? 1) > 1 ? "gem" : "gems"} · Level {level(state.xp)} · Shop →
+        </Link>
         <p>
           {summary.correct} of {summary.total} right on the first try.
         </p>

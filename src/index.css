@@ -292,7 +292,7 @@ nav sup {
   height: 100%;
   box-shadow: 0 5px 0 #5230c7;
 }
-.hero img {
+.hero .tiger-art {
   position: absolute;
   bottom: 0;
   right: -1%;
@@ -847,7 +847,7 @@ aside {
   .hero-copy {
     padding-block: 20px;
   }
-  .hero img {
+  .hero .tiger-art {
     max-height: 79%;
   }
   .hero h1 {
@@ -974,7 +974,7 @@ aside {
   .hero {
     border-radius: 20px;
   }
-  .hero img {
+  .hero .tiger-art {
     max-height: 74%;
     max-width: 109%;
     right: -5%;
@@ -1473,7 +1473,7 @@ aside {
   }
 }
 @media (max-width: 540px) {
-  .hero img {
+  .hero .tiger-art {
     bottom: 0;
     mask-image: linear-gradient(transparent, #000 6%);
   }
