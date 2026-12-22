@@ -22,9 +22,10 @@ export type Celebration = {
 
 type Grade = { id: string; correct: boolean }
 
-import { redeem } from "./rewards"
+import { redeem, undo } from "./rewards"
 type ProgressApi = {
   redeemItem: (id: string) => void
+  undoPurchase: (id: string) => void
   state: ProgressState
   today: string
   due: SrsCard[]
@@ -161,6 +162,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       today,
       due: selectDue(state.cards, today),
       celebration,
+      undoPurchase: (id) => setState((prev) => undo(hydrate(prev, formatLocalDate(new Date())), id)),
       redeemItem: (id) => setState((prev) => redeem(hydrate(prev, formatLocalDate(new Date())), id)),
       finishDaily: () => setState((prev) => ({ ...prev, dailyRound: today })),
       setSound: (on) => setState((prev) => ({ ...prev, sound: on })),

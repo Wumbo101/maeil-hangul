@@ -1,3 +1,4 @@
+import { additions } from "../data/collection"
 import { LESSONS } from "../data/lessons"
 import { FREEZE_CAP } from "./streak"
 import type { ProgressState } from "./storage"
@@ -11,6 +12,8 @@ export type Item = {
   slot: string
   price: number
   word?: string
+  icon?: string
+  tint?: string
 }
 export const catalog: Item[] = [
   { id: "berry", name: "Strawberry cap", category: "Outfits", slot: "hat", price: 20 },
@@ -28,9 +31,40 @@ export const catalog: Item[] = [
   { id: "seoul", name: "Seoul", word: "서울", category: "Postcards", slot: "pin", price: 20 },
   { id: "hallasan", name: "Mount Halla", word: "한라산", category: "Postcards", slot: "pin", price: 25 },
   { id: "snow", name: "Winter", word: "겨울", category: "Postcards", slot: "pin", price: 15 },
+  ...additions,
   { id: "sunrise", name: "Sunrise", word: "해돋이", category: "Postcards", slot: "pin", price: 20 },
 ]
-export type Locker = { spent: number; owned: string[]; worn: Record<string, string> }
+export const pins = ["pin", "pin2", "pin3", "pin4"]
+export function slotFor(worn: Record<string, string>, item: Item) {
+  if (!item.word) return item.slot
+  return pins.find((s) => worn[s] === item.id) ?? pins.find((s) => !worn[s])
+}
+export const byId = (id: string) => catalog.find((item) => item.id === id)
+type Receipt = { id: string; cost: number; previous?: string; used: number }
+export type Locker = { spent: number; owned: string[]; worn: Record<string, string>; receipts?: Receipt[] }
+export function lastPurchase(s: ProgressState) {
+  return s.locker?.receipts?.find(
+    (r) => r.id !== "freeze" || (s.streak.freezes > 0 && r.used === s.streak.frozenDates.length),
+  )
+}
+export function undo(s: ProgressState, id: string): ProgressState {
+  const locker = s.locker,
+    receipt = lastPurchase(s)
+  if (!locker || !receipt || receipt.id !== id) return s
+  const worn = { ...locker.worn }
+  const slot = Object.keys(worn).find((k) => worn[k] === id)
+  if (slot) worn[slot] = receipt.previous ?? ""
+  return {
+    ...s,
+    streak: id === "freeze" ? { ...s.streak, freezes: s.streak.freezes - 1 } : s.streak,
+    locker: {
+      spent: locker.spent - receipt.cost,
+      owned: locker.owned.filter((x) => x !== id),
+      worn,
+      receipts: locker.receipts?.filter((r) => r !== receipt),
+    },
+  }
+}
 export const empty: Locker = { spent: 0, owned: [], worn: {} }
 export const level = (xp: number) => 1 + Math.floor(xp / 250)
 export function prize(boss: boolean, previous: number) {
@@ -55,12 +89,29 @@ export function redeem(s: ProgressState, id: string): ProgressState {
   const cost = owned ? 0 : item.price
   if (balance(s) < cost) return s
   const spent = locker.spent + cost
+  const receipts = owned
+    ? locker.receipts
+    : [
+        {
+          id,
+          cost,
+          previous: item.word ? undefined : locker.worn[item.slot],
+          used: s.streak.frozenDates.length,
+        },
+        ...(locker.receipts ?? []),
+      ]
   if (id === "freeze") {
     if (s.streak.freezes >= FREEZE_CAP) return s
-    return { ...s, locker: { ...locker, spent }, streak: { ...s.streak, freezes: s.streak.freezes + 1 } }
+    return {
+      ...s,
+      locker: { ...locker, spent, receipts },
+      streak: { ...s.streak, freezes: s.streak.freezes + 1 },
+    }
   }
-  const worn = { ...locker.worn, [item.slot]: locker.worn[item.slot] === id ? "" : id }
-  return { ...s, locker: { spent, owned: owned ? locker.owned : [...locker.owned, id], worn } }
+  const slot = slotFor(locker.worn, item)
+  if (!slot) return s
+  const worn = { ...locker.worn, [slot]: locker.worn[slot] === id ? "" : id }
+  return { ...s, locker: { spent, receipts, owned: owned ? locker.owned : [...locker.owned, id], worn } }
 }
 export const badges = [
   [100, "First steps", "🌱"],

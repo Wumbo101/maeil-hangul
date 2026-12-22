@@ -14,9 +14,11 @@ import {
 import { House, BookOpen, Dumbbell, ChartNoAxesColumn } from "lucide-react"
 import { CelebrationDialog } from "@/components/CelebrationDialog"
 import { SfxRoot } from "@/components/SfxRoot"
-import { Bolt, Flame } from "@/components/Flame"
+import { BadgeGoal } from "@/components/BadgeGoal"
+import { Flame } from "@/components/Flame"
 import { SettingsDialog } from "@/components/SettingsDialog"
 import { ProgressProvider, useProgress } from "@/lib/progress"
+import { byId } from "@/lib/rewards"
 import { Shop } from "@/pages/Shop"
 import { HomePage } from "@/pages/HomePage"
 import { LessonPage } from "@/pages/LessonPage"
@@ -53,9 +55,8 @@ function Header() {
             <Flame lit={state.streak.current > 0} />
             {state.streak.current}
           </Link>
-          <Link to="/streak" aria-label={state.xp + " total XP"}>
-            <Bolt />
-            {state.xp.toLocaleString()} XP
+          <Link to="/shop#badges" className="xp-corner">
+            <BadgeGoal compact xp={state.xp} />
           </Link>
           <SettingsDialog />
         </div>
@@ -68,12 +69,15 @@ function Frame() {
   const theme = state.locker?.worn.theme ?? ""
   useEffect(() => {
     document.documentElement.dataset.palette = theme
+    document.documentElement.dataset.motif = byId(theme)?.icon ?? ""
+    document.documentElement.style.setProperty("--pigment", byId(theme)?.tint ?? "")
   }, [theme])
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const lesson = pathname.startsWith("/lesson/")
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (hash === "#badges") document.getElementById("badges")?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return (
     <>
       {!lesson && <Header />}

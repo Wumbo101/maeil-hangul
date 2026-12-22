@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { Confetti } from "@/components/Confetti"
-import { Tiger } from "@/pages/Shop"
+import { Tiger } from "@/components/Tiger"
 import { Flame } from "@/components/Flame"
 import { useProgress, type Celebration } from "@/lib/progress"
 

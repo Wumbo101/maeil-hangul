@@ -1,4 +1,5 @@
-import { Tiger, RewardLink } from "./Shop"
+import { Tiger } from "@/components/Tiger"
+import { RewardLink } from "./Shop"
 import { Link } from "react-router-dom"
 import { ArrowRight, BookOpen, Check, ChevronRight, Clock3, Snowflake, Sparkles } from "lucide-react"
 import { AudioButton } from "@/components/AudioButton"

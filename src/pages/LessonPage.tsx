@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { Tiger } from "./Shop"
+import { Tiger } from "@/components/Tiger"
 import { prize, level, badges } from "@/lib/rewards"
 import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"

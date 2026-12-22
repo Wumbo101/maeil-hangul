@@ -6,6 +6,7 @@ const assets = {
   "favicon.svg": uri("favicon.svg", "image/svg+xml"),
 }
 for (const [folder, extension, type] of [
+  ["room", "webp", "image/webp"],
   ["audio", "mp3", "audio/mpeg"],
   ["sfx", "wav", "audio/wav"],
 ]) {

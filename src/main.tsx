@@ -4,6 +4,7 @@ import App from "./App.tsx"
 import "@fontsource-variable/nunito/index.css"
 import "@fontsource/jua/korean.css"
 import "./index.css"
+import "./pages/collection.css"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

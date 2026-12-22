@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 import { Link } from "react-router-dom"
 import { Gem, ChevronRight, Check, ArrowLeft, ShoppingBag } from "lucide-react"
 import { asset } from "@/lib/asset"
@@ -9,65 +9,89 @@ import { AudioButton } from "@/components/AudioButton"
 import "./shop.css"
 
 type Worn = Record<string, string>
-export function Tiger({ worn = {}, mini = false }: { worn?: Worn; mini?: boolean }) {
+import { Tiger } from "@/components/Tiger"
+import { BadgeGoal } from "@/components/BadgeGoal"
+import { pins, slotFor, lastPurchase, byId } from "@/lib/rewards"
+import { Snowflake, Undo2 } from "lucide-react"
+import type { CSSProperties } from "react"
+function pinned(w: Worn) {
+  return pins.map((key) => byId(w[key])).filter((item): item is Item => !!item)
+}
+function Props({ worn }: { worn: Worn }) {
   return (
-    <svg
-      aria-hidden="true"
-      className={mini ? "tiger-mini" : "tiger-art"}
-      viewBox={mini ? "970 0 985 778" : "0 0 2021 778"}
-      width={mini ? 985 : 2021}
-      height="778"
-    >
-      <image href={asset("tiger.webp")} width="2021" height="778" />
-      <g stroke="#4c122a" strokeWidth="14" strokeLinejoin="round" strokeLinecap="round">
-        {worn.hat === "berry" && (
-          <g transform="rotate(10 1430 108)">
-            <path fill="#f03b59" d="M1245 132Q1290 10 1430 11Q1570 10 1615 132Q1430 76 1245 132Z" />
-            <path
-              fill="#70cc67"
-              d="M1430 20Q1360 5 1335 49L1410 42L1430 76L1453 41L1520 44Q1480 7 1430 20Z"
-            />
-            <path stroke="#ffda95" d="M1328 85l4 6m45-28 3 5m100-4 3 6m42 10 6 7" />
-            <path d="M1242 132Q1420 78 1615 132" stroke="#731632" strokeWidth="33" />
-            <path d="M1242 132Q1420 78 1615 132" stroke="#ff8a92" strokeWidth="17" />
-          </g>
-        )}
-        {worn.hat === "crown" && (
-          <g transform="rotate(9 1440 80)">
-            <path fill="#ffcc33" d="M1340 112L1300 27L1385 55L1430 9L1482 54L1560 26L1520 112Z" />
-            <path stroke="#fff7af" d="M1362 86h136" />
-            <circle fill="#10d6c5" cx="1430" cy="61" r="19" />
-          </g>
-        )}
-        {worn.eyes && (
-          <g
-            transform="rotate(11 1400 245)"
-            fill="#cdefff"
-            fillOpacity=".15"
-            stroke="#242447"
-            strokeWidth="17"
-          >
-            <circle cx="1304" cy="245" r="81" />
-            <circle cx="1496" cy="245" r="81" />
-            <path fill="none" d="M1385 234q15-14 30 0M1223 225l-50-19m403 19 67-12" />
-            <path stroke="white" strokeWidth="11" d="M1249 218l20-22m172 22 20-22" />
-          </g>
-        )}
-        {worn.tie && (
-          <g transform="rotate(8 1365 480)">
-            <path
-              fill="#fa4267"
-              d="M1365 474Q1208 334 1269 548Q1310 560 1365 500Q1526 606 1460 414Q1434 402 1365 474Z"
-            />
-            <circle fill="#ffe298" cx="1365" cy="481" r="34" />
-          </g>
-        )}
-      </g>
-    </svg>
+    <div className="objects">
+      {["plant", "books", "lamp"].map((key) =>
+        worn[key] ? (
+          <img
+            key={key}
+            data-place={key}
+            src={asset("room/" + worn[key] + ".webp")}
+            alt={byId(worn[key])?.name}
+          />
+        ) : null,
+      )}
+    </div>
   )
 }
-
 function CardArt({ item }: { item: Item }) {
+  if (item.tint)
+    return (
+      <svg className="card-art" viewBox="0 0 240 150" role="img" aria-label={item.name}>
+        <rect width="240" height="150" fill={item.tint} />
+        <circle cx="185" cy="48" r="60" fill="#fff" opacity=".15" />
+        {[0, 1, 2].map((n) => (
+          <path
+            key={n}
+            fill={n === 2 ? "#1d1842" : "#fff"}
+            opacity={n === 2 ? ".28" : ".16"}
+            d={"M0 " + (94 + n * 14) + "q60 -40 120 -8t120 -5v80H0Z"}
+          />
+        ))}
+        <text x="16" y="43" fontFamily="Jua" fontSize="30" fill="white">
+          {item.word}
+        </text>
+        <text
+          x="16"
+          y="63"
+          fontFamily="Nunito Variable,sans-serif"
+          fontWeight="900"
+          fill="#fff"
+          fontSize="12"
+        >
+          {item.name}
+        </text>
+        <g transform="rotate(10 178 76)">
+          <rect
+            x="132"
+            y="29"
+            width="94"
+            height="96"
+            rx="5"
+            fill="#fff1c9"
+            stroke="#fff1c9"
+            strokeDasharray="4 4"
+            strokeWidth="6"
+          />
+          <rect x="137" y="34" width="84" height="86" rx="5" fill={item.tint} opacity=".21" />
+          <text
+            x="179"
+            y="99"
+            textAnchor="middle"
+            fontFamily="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji"
+            fontSize="61"
+          >
+            {item.icon}
+          </text>
+        </g>
+        <g opacity=".85" fill="none" stroke="#fff" strokeWidth="2">
+          <circle cx="99" cy="107" r="22" />
+          <circle cx="99" cy="107" r="17" />
+          {[0, 7, 14].map((n) => (
+            <path key={n} d={"M10 " + (101 + n) + "q12 -6 28 0t33 0"} />
+          ))}
+        </g>
+      </svg>
+    )
   const snow = item.id === "snow",
     city = item.id === "seoul",
     dawn = item.id === "sunrise"
@@ -104,9 +128,17 @@ function CardArt({ item }: { item: Item }) {
 }
 
 function Shelf({ worn, xp }: { worn: Worn; xp: number }) {
+  const frame = byId(worn.shelf)
   const earned = badges.filter(([n]) => xp >= n).slice(-4)
   return (
-    <div className="shelf" data-shelf={worn.shelf}>
+    <div
+      className="shelf"
+      data-shelf={worn.shelf}
+      data-style={
+        frame?.tint ? catalog.filter((i) => i.category === "Displays").indexOf(frame) % 9 : undefined
+      }
+      style={{ "--trim": frame?.tint } as CSSProperties}
+    >
       {earned.length ? (
         earned.map(([, title, icon]) => (
           <span key={title} title={title} aria-label={title}>
@@ -120,25 +152,27 @@ function Shelf({ worn, xp }: { worn: Worn; xp: number }) {
   )
 }
 function Room({ worn, xp }: { worn: Worn; xp: number }) {
-  const pin = catalog.find((c) => c.id === worn.pin)
+  const cards = pinned(worn)
   return (
-    <div className="studio" data-scene={worn.theme}>
-      <div className="wall">
-        <Shelf worn={worn} xp={xp} />
-        {pin ? (
-          <div className="pin">
-            <CardArt item={pin} />
-          </div>
+    <div className="studio" style={{ backgroundImage: "url(" + asset("room/room.webp") + ")" }}>
+      <div className="board" data-count={cards.length}>
+        {cards.length ? (
+          cards.map((card) => (
+            <div className="print" key={card.id}>
+              <CardArt item={card} />
+            </div>
+          ))
         ) : (
-          <span className="empty-pin">매일</span>
+          <div className="poster">
+            매일<small>한글</small>
+          </div>
         )}
       </div>
-      <Tiger mini worn={worn} />
-      <div className="desk">
-        {worn.plant && <span>🪴</span>}
-        {worn.books && <span>📚</span>}
-        {worn.lamp && <span>🌙</span>}
+      <div className="ledge">
+        <Shelf worn={worn} xp={xp} />
       </div>
+      <Tiger mini worn={worn} />
+      <Props worn={worn} />
     </div>
   )
 }
@@ -146,7 +180,7 @@ function Room({ worn, xp }: { worn: Worn; xp: number }) {
 export function RewardLink() {
   const { state } = useProgress()
   const worn = state.locker?.worn ?? {}
-  const pin = catalog.find((c) => c.id === worn.pin)
+  const cards = pinned(worn)
   return (
     <Link to="/shop" className="reward-link">
       <div className="reward-line">
@@ -165,14 +199,13 @@ export function RewardLink() {
         </div>
         <small>{250 - (state.xp % 250)} XP to go</small>
       </div>
-      {(pin || worn.plant || worn.books || worn.lamp || worn.shelf) && (
+      <BadgeGoal xp={state.xp} />
+      {(cards.length > 0 || worn.plant || worn.books || worn.lamp || worn.shelf) && (
         <div className="collection">
-          {pin && <CardArt item={pin} />}
-          <span>
-            {worn.plant && "🪴"}
-            {worn.books && "📚"}
-            {worn.lamp && "🌙"}
-          </span>
+          {cards.map((card) => (
+            <CardArt key={card.id} item={card} />
+          ))}
+          <Props worn={worn} />
           {worn.shelf && <Shelf worn={worn} xp={state.xp} />}
         </div>
       )}
@@ -181,33 +214,73 @@ export function RewardLink() {
 }
 
 const help: Record<Category, string> = {
-  Outfits: "Mix hats, glasses and bows. Tap the tiger on Home to come back here.",
-  Room: "Add pieces to your desk. Each one can be moved in or out for free once owned.",
+  Outfits: "Dress your tiger from ears to paws. Mix one piece from each slot.",
+  Room: "Style the left, center and right of your desk. Equip one piece in each spot.",
   Themes: "Change the app colors. Light and dark mode still work with every palette.",
   Freezes:
     "Each freeze automatically covers one missed day if you have enough for the gap. Get one free every 7 streak days.",
   Displays: "Frame your four newest badges. Earn badges with XP and change the shelf here.",
-  Postcards: "Tap the speaker to hear the Korean name. Pin one card at a time above your desk.",
+  Postcards: "Tap the speaker to hear the Korean name. Pin up to four cards. Remove one to free a spot.",
 }
 export function Shop() {
-  const { state, redeemItem } = useProgress()
+  const { state, redeemItem, undoPurchase } = useProgress()
   const [category, setCategory] = useState<Category>("Outfits")
   const [preview, setPreview] = useState<Item | null>(null)
   const [notice, setNotice] = useState("")
   const locker = state.locker ?? empty
   const gems = balance(state)
-  const worn = preview ? { ...locker.worn, [preview.slot]: preview.id } : locker.worn
+  const receipt = lastPurchase(state)
+  const [filter, setFilter] = useState("All")
+  const [slot, setSlot] = useState("")
+  const slots: Record<string, string> = {
+    hat: "Hats",
+    tie: "Scarves",
+    eyes: "Glasses",
+    feet: "Shoes",
+    top: "Tops",
+    plant: "Left",
+    books: "Center",
+    lamp: "Right",
+  }
+  const available = catalog.filter((i) => i.category === category)
+  const choices = available.filter(
+    (i) =>
+      (!slot || slot === i.slot) &&
+      (filter === "All" ||
+        (filter === "Owned"
+          ? locker.owned.includes(i.id)
+          : filter === "Affordable"
+            ? i.price <= gems && !locker.owned.includes(i.id)
+            : filter === "5–15"
+              ? i.price <= 15
+              : filter === "16–74"
+                ? i.price > 15 && i.price < 75
+                : i.price >= 75)),
+  )
+  const pos = preview && slotFor(locker.worn, preview)
+  const worn = preview && pos ? { ...locker.worn, [pos]: preview.id } : locker.worn
   useEffect(() => {
     if (preview?.slot !== "theme") return
     document.documentElement.dataset.palette = preview.id
+    document.documentElement.dataset.motif = preview.icon ?? ""
+    document.documentElement.style.setProperty("--pigment", preview.tint ?? "")
     return () => {
       document.documentElement.dataset.palette = locker.worn.theme ?? ""
+      document.documentElement.dataset.motif = byId(locker.worn.theme)?.icon ?? ""
+      document.documentElement.style.setProperty("--pigment", byId(locker.worn.theme)?.tint ?? "")
     }
   }, [preview, locker.worn])
+  const scroll = useRef(0)
   const full = state.streak.freezes >= FREEZE_CAP
   function select(item: Item) {
     const owned = locker.owned.includes(item.id)
+    const target = slotFor(locker.worn, item)
+    if (!target) {
+      setNotice("Your wall is full. Remove a pinned postcard first.")
+      return
+    }
     if (!owned && preview !== item) {
+      scroll.current = window.scrollY
       setPreview(item)
       document.querySelector(".studio")?.scrollIntoView({ block: "start" })
       setNotice("")
@@ -218,7 +291,7 @@ export function Shop() {
     setNotice(
       item.id === "freeze"
         ? "Freeze added"
-        : locker.worn[item.slot] === item.id
+        : locker.worn[target] === item.id
           ? item.name + " removed"
           : item.name + (owned ? " equipped" : " unlocked and equipped"),
     )
@@ -237,35 +310,7 @@ export function Shop() {
         </strong>
       </div>
       <Room worn={worn} xp={state.xp} />
-      <div className="reward-line">
-        <b>Level {level(state.xp)}</b>
-        <div className="xp-meter">
-          <i style={{ width: (state.xp % 250) / 2.5 + "%" }} />
-        </div>
-        <small>{state.xp.toLocaleString()} XP</small>
-      </div>
-      <div className="shop-tabs">
-        {categories.map((c) => (
-          <button
-            key={c}
-            aria-pressed={c === category}
-            onClick={() => {
-              setCategory(c)
-              setPreview(null)
-              setNotice("")
-            }}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      <p>{help[category]}</p>
-      {category === "Freezes" && (
-        <b>
-          {state.streak.freezes} / {FREEZE_CAP} freezes stored
-        </b>
-      )}
-      <div role="status">
+      <div role="status" className="shop-notice">
         {preview ? (
           <div className="preview">
             <span>{preview.name}</span>
@@ -278,21 +323,122 @@ export function Shop() {
                 ? preview.price - gems + " more needed"
                 : "Buy · " + preview.price + " gems"}
             </button>
-            <button onClick={() => setPreview(null)}>Cancel</button>
+            <button
+              onClick={() => {
+                setPreview(null)
+                requestAnimationFrame(() => window.scrollTo(0, scroll.current))
+              }}
+            >
+              Cancel
+            </button>
           </div>
         ) : (
           notice
         )}
       </div>
+
+      <div className="reward-line">
+        <b>Level {level(state.xp)}</b>
+        <div className="xp-meter">
+          <i style={{ width: (state.xp % 250) / 2.5 + "%" }} />
+        </div>
+        <small>{state.xp.toLocaleString()} XP</small>
+      </div>
+      <BadgeGoal xp={state.xp} />
+      {!preview && receipt && (
+        <button
+          className="refund"
+          onClick={() => {
+            undoPurchase(receipt.id)
+            setPreview(null)
+            setNotice(receipt.cost + " gems refunded")
+          }}
+        >
+          <Undo2 size={16} /> Undo purchase · {byId(receipt.id)?.name} (+{receipt.cost})
+        </button>
+      )}
+      <div className="shop-tabs">
+        {categories.map((c) => (
+          <button
+            key={c}
+            aria-pressed={c === category}
+            onClick={() => {
+              setCategory(c)
+              setFilter("All")
+              setSlot("")
+              setPreview(null)
+              setNotice("")
+            }}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <p>{help[category]}</p>
+      {category !== "Freezes" && (
+        <div className="filterline">
+          <b>
+            {choices.length} / {available.length}
+          </b>
+          {["Outfits", "Room"].includes(category) && (
+            <select
+              aria-label="Item type"
+              value={slot}
+              onChange={(e) => {
+                setSlot(e.target.value)
+                setPreview(null)
+              }}
+            >
+              <option value="">All styles</option>
+              {[...new Set(available.map((i) => i.slot))].map((s) => (
+                <option key={s} value={s}>
+                  {slots[s]}
+                </option>
+              ))}
+            </select>
+          )}
+          <select
+            aria-label="Price and ownership"
+            value={filter}
+            onChange={(e) => {
+              setFilter(e.target.value)
+              setPreview(null)
+            }}
+          >
+            {["All", "Owned", "Affordable", "5–15", "16–74", "75+"].map((f) => (
+              <option value={f} key={f}>
+                {f === "All" ? "All prices" : /^[0-9]/.test(f) ? f + " gems" : f}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      {category === "Postcards" && (
+        <div className="pinned-tools">
+          <b>{pinned(locker.worn).length} / 4 pinned</b>
+          {pinned(locker.worn).map((c) => (
+            <button key={c.id} onClick={() => select(c)}>
+              Remove {c.word}
+            </button>
+          ))}
+        </div>
+      )}
+      {!choices.length && <p>No matching items. Try another filter.</p>}
+      {category === "Freezes" && (
+        <b>
+          {state.streak.freezes} / {FREEZE_CAP} freezes stored
+        </b>
+      )}
       <div className="wares">
-        {catalog
-          .filter((c) => c.category === category)
-          .map((item) => {
-            const active = locker.worn[item.slot] === item.id
-            const owned = locker.owned.includes(item.id)
-            const trying = preview === item
-            const capped = item.id === "freeze" && full
-            const label = capped
+        {choices.map((item) => {
+          const active = Object.values(locker.worn).includes(item.id)
+          const owned = locker.owned.includes(item.id)
+          const trying = preview === item
+          const capped = item.id === "freeze" && full
+          const filled = !slotFor(locker.worn, item)
+          const label = filled
+            ? "Wall full"
+            : capped
               ? "Storage full"
               : active
                 ? "Remove"
@@ -303,48 +449,59 @@ export function Shop() {
                       ? "Buy · " + item.price + " gems"
                       : item.price - gems + " more needed"
                     : "Preview"
-            return (
-              <article key={item.id} className="ware" data-selected={trying || active}>
-                {item.word ? (
-                  <CardArt item={item} />
-                ) : item.category === "Outfits" ? (
-                  <Tiger mini worn={{ ...locker.worn, [item.slot]: item.id }} />
-                ) : item.category === "Displays" ? (
-                  <Shelf worn={{ shelf: item.id }} xp={1000} />
-                ) : (
-                  <span className="merch">
-                    {
-                      { plant: "🪴", light: "🌙", books: "📚", cherry: "🌸", sea: "🌊", freeze: "❄️" }[
-                        item.id
-                      ]
-                    }
-                  </span>
-                )}
-                <b>{item.name}</b>
-                {item.word && <AudioButton text={item.word} />}
-                {item.category === "Themes" && <div className={"swatch " + item.id} />}
-                {!owned && (
-                  <span className="gem-price">
-                    <Gem size={15} />
-                    {item.price} gems
-                  </span>
-                )}
-                {owned && <small>{active ? "✓ In use" : "Owned"}</small>}
-                <button
-                  aria-label={label + " · " + item.name}
-                  className="shop-button"
-                  disabled={capped || (trying && gems < item.price)}
-                  onClick={() => select(item)}
+          return (
+            <article key={item.id} className="ware" data-selected={trying || active}>
+              {item.word ? (
+                <CardArt item={item} />
+              ) : item.category === "Outfits" ? (
+                <Tiger mini worn={{ ...locker.worn, [item.slot]: item.id }} />
+              ) : item.category === "Displays" ? (
+                <Shelf worn={{ shelf: item.id }} xp={1000} />
+              ) : item.category === "Room" ? (
+                <img
+                  loading="lazy"
+                  className="prop-preview"
+                  alt=""
+                  src={asset("room/" + item.id + ".webp")}
+                />
+              ) : item.category === "Themes" ? (
+                <div
+                  className="theme-demo"
+                  data-pattern={item.icon}
+                  style={
+                    { "--pigment": item.tint ?? (item.id === "sea" ? "#006e7f" : "#b12965") } as CSSProperties
+                  }
                 >
-                  {trying && gems >= item.price && <Check size={16} />}
-                  {label}
-                </button>
-              </article>
-            )
-          })}
+                  한<span>가 나 다</span>
+                </div>
+              ) : (
+                <Snowflake size={42} />
+              )}
+              <b>{item.name}</b>
+              {item.word && <AudioButton text={item.word} />}
+              {slots[item.slot] && <small>{slots[item.slot]}</small>}
+              {!owned && (
+                <span className="gem-price">
+                  <Gem size={15} />
+                  {item.price} gems
+                </span>
+              )}
+              {owned && <small>{active ? "✓ In use" : "Owned"}</small>}
+              <button
+                aria-label={label + " · " + item.name}
+                className="shop-button"
+                disabled={filled || capped || (trying && gems < item.price)}
+                onClick={() => select(item)}
+              >
+                {trying && gems >= item.price && <Check size={16} />}
+                {label}
+              </button>
+            </article>
+          )
+        })}
       </div>
       <section className="panel">
-        <h2>My badges</h2>
+        <h2 id="badges">My badges</h2>
         <p>Earn a level every 250 XP. Your XP stays with you when you spend gems.</p>
         <div className="badge-grid">
           {badges.map(([n, name, icon]) => (
